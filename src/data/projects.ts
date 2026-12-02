@@ -824,6 +824,10 @@ const DRAFT_TRIALS = [
   "/ai-extinction-conversation/pages",
   "/doom-score-v02",
 ];
+// The reverse: pages that are public although their project is a draft. The Odds is a draft, but its
+// stats and research pages are linked from the live Max Tegmark's AI futures game, so they must answer.
+// Exact paths, not prefixes.
+const PUBLIC_UNDER_DRAFT = ["/theodds/stats", "/theodds/research"];
 export const draftPaths: string[] = [...draftProjects.flatMap((p) => (p.path ? [p.path] : [])), ...DRAFT_TRIALS];
 
 /**
@@ -831,6 +835,8 @@ export const draftPaths: string[] = [...draftProjects.flatMap((p) => (p.path ? [
  * under it). Runs in Edge middleware, so it stays plain string work.
  */
 export function isDraftPath(pathname: string): boolean {
+  const bare = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (PUBLIC_UNDER_DRAFT.includes(bare)) return false;
   return draftPaths.some((base) => pathname === base || pathname.startsWith(`${base}/`));
 }
 

@@ -368,6 +368,9 @@
       out.push('<div class="fa-sheet__sec">');
       out.push('<p class="fa-sheet__title" style="--i:' + (i++) + '">' + cur.name + "</p>");
       cur.pages.forEach(function (pg) {
+        // A draft project's own home is absent on production, though some of its
+        // pages are public (The Odds' stats and research); never link the home there.
+        if (cur.draft && IS_PRODUCTION && pg.path === cur.path) return;
         var act = p === pg.path || (pg.path !== cur.path && p.indexOf(pg.path) === 0);
         out.push('<a class="fa-sheet__sublink' + (act ? " is-active" : "") + '" href="' + pg.path + '" style="--i:' + (i++) + '">' + pg.name + "</a>");
       });
@@ -628,6 +631,9 @@
       sh.className = "fa-share";
       sh.innerHTML =
         '<div class="fa-share__panel" role="menu">' +
+          // The Social Composer is a draft, absent on production, so its
+          // options are only offered where it exists.
+          (IS_PRODUCTION ? "" :
           '<a class="fa-share__opt fa-share__opt--accent" data-act="composer" href="#">⚗ Open in Social Composer</a>' +
           '<div class="fa-share__ig">' +
             '<span class="fa-share__iglbl">⌗ Instagram</span>' +
@@ -635,7 +641,7 @@
             '<a class="fa-share__chip" data-igf="square" href="#">Square</a>' +
             '<a class="fa-share__chip" data-igf="reel" href="#">Reel</a>' +
           "</div>" +
-          '<span class="fa-share__sep"></span>' +
+          '<span class="fa-share__sep"></span>') +
           '<button class="fa-share__opt" data-act="copy" type="button">Copy link</button>' +
           (navigator.share ? '<button class="fa-share__opt" data-act="native" type="button">Share…</button>' : "") +
           '<a class="fa-share__opt" data-act="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>' +
@@ -688,7 +694,8 @@
       var sCopy = sh.querySelector('[data-act="copy"]');
       var refreshShare = function () {
         var u = location.href, t = document.title || "Futures Atlas";
-        sh.querySelector('[data-act="composer"]').href = "/social-composer?transmutate=" + enc(u);
+        var comp = sh.querySelector('[data-act="composer"]');
+        if (comp) comp.href = "/social-composer?transmutate=" + enc(u);
         sh.querySelectorAll("[data-igf]").forEach(function (a) {
           a.href = "/social-composer?transmutate=" + enc(u) + "&format=" + a.getAttribute("data-igf");
         });
@@ -697,6 +704,9 @@
         sh.querySelector('[data-act="li"]').href = "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(u);
         sh.querySelector('[data-act="email"]').href = "mailto:?subject=" + enc(t) + "&body=" + enc(u);
       };
+      // Real hrefs from the start: a bare "#" resolves against a bundle's
+      // <base href> (The Odds), which is a page that does not exist.
+      refreshShare();
       var setShare = function (o) {
         if (o) refreshShare();
         sBtn.setAttribute("aria-expanded", o);

@@ -1406,7 +1406,6 @@ export const CHRONICLE: ChronicleSection[] = [
         ],
         links: [
           { title: "Magnifica humanitas: On Safeguarding the Human Person in the Time of Artificial Intelligence", url: "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html", outlet: "The Holy See" },
-          { title: "Hypothetica Magnifica", url: "/magnifica", outlet: "Futures Atlas" },
         ],
       },
       {
