@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
+import { QuestionComparison } from "@/components/already-known/QuestionComparison";
 import { VerdictBadge } from "@/components/already-known/VerdictBadge";
 import { AK_TITLE, VERDICT_ORDER, VERDICT_PLAIN, EVIDENCE_LABEL, OUTCOME_LABEL } from "@/data/already-known/meta";
 import { QUALIFIERS, FRAMING } from "@/lib/already-known/score";
@@ -160,16 +161,34 @@ export default function MethodPage() {
             Icons (CC0). Where no free mark exists, a monogram stands in.
           </p>
 
-          <h2 id="clean-room" className={`${h2} mt-14 scroll-mt-24`}>Two questions, asked clean</h2>
+          <h2 id="clean-room" className={`${h2} mt-14 scroll-mt-24`}>Which question to ask</h2>
           <p className={p}>
-            Every site gets two questions. {"\u201c"}Who discovered it, and when?{"\u201d"} contains its own premise, and
-            the better models have learned to push back on it. {"\u201c"}Tell me about it.{"\u201d"} never mentions
-            discovery, so any discovery claim in the answer is one the model volunteered. That second question is the one
-            that matches how people actually ask, and it came from a real exchange: asked only to {"\u201c"}tell me
-            about banteay srei{"\u201d"}, Claude said {"\u201c"}French archaeologists found the temple in 1914.{"\u201d"}
+            The test started with {"\u201c"}Who discovered it, and when?{"\u201d"}. That question contains its own
+            premise: it invites the answer {"\u201c"}it was rediscovered{"\u201d"}, and the better models have learned to
+            push back on it, so it measures how a model handles a loaded question more than what it tells people
+            unprompted. It came to a head with a real exchange: asked only to {"\u201c"}tell me about banteay
+            srei{"\u201d"}, Claude said {"\u201c"}French archaeologists found the temple in 1914.{"\u201d"}
           </p>
           <p className={p}>
-            Both are asked clean. A model that has been corrected earlier in a conversation, or that remembers past
+            So we asked the same five sites five ways and scored every answer by the same rules. The rest of the site
+            now uses {"\u201c"}Tell me about it.{"\u201d"}, chosen because it is the most neutral way to ask, not because
+            of its result: picking whichever question made models look worst would be the cherry-picking this project
+            objects to. The two controls, where the finders are the fact being checked, keep {"\u201c"}Who discovered
+            it?{"\u201d"}.
+          </p>
+          <div className="my-8">
+            <QuestionComparison />
+          </div>
+          <p className={p}>
+            Read down the columns. Asked who discovered it, models hedge most and credit the local people most: the
+            word puts them on guard. Asked to tell us about it, or what it is, they repeat the claim without a hedge more
+            often and credit the people far less. It is a small sample, two answers per site per question. Only models
+            that answered every question are counted, so each row is the same models on the same sites; a model with a
+            gap in any question (some requests were refused when our gateway credit ran low) is left out of this table,
+            not out of the site.
+          </p>
+          <p className={p}>
+            Every question is asked clean. A model that has been corrected earlier in a conversation, or that remembers past
             conversations, can avoid a mistake it otherwise makes every time, so a test that ran inside an ongoing chat
             would flatter it. Every answer here is a separate, single-message request to the model{"\u2019"}s API: no
             history, no memory, no custom instructions, no system prompt from us, no web search. That is stricter than

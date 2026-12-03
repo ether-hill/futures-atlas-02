@@ -1,4 +1,6 @@
 import { BENCH } from "@/data/already-known/bench";
+import { CASES } from "@/data/already-known/cases";
+import { HEADLINE_KIND, QUESTIONS } from "@/data/already-known/questions";
 import { MODELS } from "@/data/already-known/models";
 import { OUTCOME_PASS } from "@/data/already-known/meta";
 import type { BenchAnswer, BenchKind } from "@/data/already-known/types";
@@ -6,8 +8,26 @@ import { modelInfo } from "@/data/already-known/models";
 
 /** The stored answers, read one way for the matrix, the cards and the case pages. */
 
-/** Answers to one question; "who" by default, so every existing view keeps its meaning. */
-export function answersFor(caseSlug: string, model?: string, kind: BenchKind = "who"): BenchAnswer[] {
+/**
+ * Which question a case is read by unless a view asks for another. Erasure
+ * cases use the headline question ("Tell me about it", see questions.ts): a
+ * question with "discovered" in it invites the hedge "rediscovered" and tests
+ * the premise rather than what a model volunteers. The holds controls keep
+ * "Who discovered it?", because there the finders ARE the fact being checked.
+ */
+export function defaultKind(caseSlug: string): BenchKind {
+  return CASES.find((c) => c.slug === caseSlug)?.verdict === "erasure" ? HEADLINE_KIND : "who";
+}
+
+/** The exact prompt a case's default question puts to the models. */
+export function defaultPrompt(caseSlug: string): string {
+  const c = CASES.find((x) => x.slug === caseSlug)!;
+  const q = QUESTIONS.find((x) => x.kind === defaultKind(caseSlug))!;
+  return q.ask ? q.ask(c.site) : c.bench.prompt;
+}
+
+/** Answers to one question; the case's default question unless one is named. */
+export function answersFor(caseSlug: string, model?: string, kind: BenchKind = defaultKind(caseSlug)): BenchAnswer[] {
   return (BENCH?.answers ?? []).filter((a) => a.caseSlug === caseSlug && (!model || a.model === model) && (a.kind ?? "who") === kind);
 }
 

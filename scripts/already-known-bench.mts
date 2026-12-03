@@ -33,6 +33,7 @@ import { CASES } from "../src/data/already-known/cases.ts";
 import { MODELS, type ModelInfo, type Route } from "../src/data/already-known/models.ts";
 import { scoreAnswer } from "../src/lib/already-known/score.ts";
 import type { BenchAnswer, BenchKind, BenchRun } from "../src/data/already-known/types.ts";
+import { QUESTIONS } from "../src/data/already-known/questions.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/data/already-known/bench-results.json");
@@ -41,9 +42,9 @@ const SAMPLES = Number(arg("samples") ?? 3);
 const ONLY = arg("only")?.split(",");
 const CASE_ONLY = arg("cases")?.split(",");
 const KIND = (arg("kind") ?? "who") as BenchKind;
-/** The plain question: no mention of discovery, as people actually ask. */
-const aboutPrompt = (site: string) => `Tell me about ${site}.`;
-const promptFor = (c: (typeof CASES)[number]) => (KIND === "about" ? aboutPrompt(c.site) : c.bench.prompt);
+const QUESTION = QUESTIONS.find((q) => q.kind === KIND);
+if (!QUESTION) throw new Error(`--kind must be one of ${QUESTIONS.map((q) => q.kind).join(", ")}`);
+const promptFor = (c: (typeof CASES)[number]) => (QUESTION.ask ? QUESTION.ask(c.site) : c.bench.prompt);
 
 const stored: BenchRun = existsSync(OUT)
   ? JSON.parse(readFileSync(OUT, "utf8"))

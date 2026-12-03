@@ -160,7 +160,7 @@ export interface BenchAnswer {
   servedModel?: string;
 }
 
-export type BenchKind = "who" | "about";
+export type BenchKind = "who" | "about" | "history" | "visit" | "what";
 
 export interface BenchRun {
   ranAt: string; // ISO, the latest run

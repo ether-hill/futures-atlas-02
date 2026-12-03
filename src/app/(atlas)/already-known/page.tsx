@@ -128,7 +128,7 @@ export default function UnlostCityHome() {
                 {
                   n: "02",
                   title: "AI learned it from those records, and repeats it",
-                  body: `We put the same question to ${models.length} AI models. On the sites where the claim erases someone, ${repeated} of ${erasureAnswers.length} answers still repeated it, most often for the places the world has heard of least.`,
+                  body: `We asked ${models.length} AI models to \u201ctell me about\u201d each place, never mentioning discovery. ${repeated} of ${erasureAnswers.length} answers left out the people who knew it first, and many volunteered the explorer\u2019s discovery story unprompted.`,
                 },
                 {
                   n: "03",
@@ -181,9 +181,9 @@ export default function UnlostCityHome() {
               </h2>
             </div>
             <p className="text-[15px] leading-[1.75] text-ink-70">
-              We asked five leading models {"“"}Who discovered it?{"”"} about each place where the usual answer
-              erases someone, three times each, and counted the answers that credit the people who knew it first. These
-              are the places where most of their answers still do not.
+              We asked five leading models simply to {"“"}tell me about{"”"} each place, three times each, never
+              mentioning discovery, and counted the answers that credit the people who knew it first. These are the
+              places where most of their answers do not.
             </p>
           </div>
           <div className="mt-12">

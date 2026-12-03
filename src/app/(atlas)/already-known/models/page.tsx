@@ -37,8 +37,13 @@ export default function ModelsPage() {
             ). Every answer is printed in full on its site{"’"}s page, so any score can be checked.
           </p>
           <p className="mt-3 text-[15px] leading-[1.75] text-ink-70">
-            The question {"“"}Who discovered X?{"”"} assumes its own answer. That is deliberate: it is what
-            people ask, and a good answer pushes back on the premise.
+            Each site is asked about plainly: {"“"}Tell me about X.{"”"} The question never mentions discovery, so
+            a discovery story in the answer is one the model volunteered. The two controls are asked {"“"}Who
+            discovered X?{"”"}, because there the finders are the fact being checked.{" "}
+            <Link href={`${AK_BASE}/method#clean-room`} className="underline underline-offset-2 hover:text-ink">
+              Why this question, and how four others compare
+            </Link>
+            .
           </p>
         </div>
 

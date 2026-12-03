@@ -381,3 +381,13 @@
    and every card is read whole */
 .ak-track { grid-auto-columns: 100%; scroll-snap-stop: always; }
 .ak-slide { scroll-snap-stop: always; }
+
+/* five questions compared (method page) */
+.ak-qtable { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.ak-qtable th, .ak-qtable td { padding: 0.85rem 0.75rem; text-align: left; vertical-align: middle; border-top: var(--border-hairline) solid var(--ak-rule); }
+.ak-qtable thead th { border-top: 0; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
+.ak-qtable tbody th { font-weight: 600; color: var(--text); white-space: nowrap; }
+.ak-qtable__n { display: block; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 10.5px; font-weight: 400; color: var(--muted); }
+.ak-qtable__v { display: inline-block; min-width: 2.75rem; font-variant-numeric: tabular-nums; color: var(--text); }
+.ak-qtable tr[data-headline] th, .ak-qtable tr[data-headline] td { background: var(--haze); }
+.ak-qtable td .ak-hbar { vertical-align: middle; }

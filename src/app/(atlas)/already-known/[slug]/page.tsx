@@ -9,7 +9,7 @@ import { AK_BASE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
 import { SitePhoto, PhotoCredit } from "@/components/already-known/SitePhoto";
 import { ModelAnswers } from "@/components/already-known/ModelAnswers";
-import { answersFor, passed as countPassed } from "@/lib/already-known/tally";
+import { answersFor, defaultPrompt, passed as countPassed } from "@/lib/already-known/tally";
 import type { Evidence } from "@/data/already-known/types";
 import { OBSERVED } from "@/data/already-known/observed";
 
@@ -178,7 +178,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                 Seen in conversation
               </h2>
               <p className="mt-2 max-w-[62ch] text-[14px] leading-[1.7] text-ink-70">
-                Captured in ordinary use, not in our test: nobody asked who discovered it.
+                Captured in ordinary use, in the app, with its own system prompt and tools; not part of our test.
               </p>
               {observed.map((o) => (
                 <figure key={o.id} className="mt-6 border-t border-ink/15 pt-5">
@@ -220,7 +220,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             How models answer
           </h2>
           <p className="mt-2 text-[15px] leading-[1.7] text-ink-70">
-            Asked, with no system prompt: <span className="text-ink">{"\u201c"}{c.bench.prompt}{"\u201d"}</span>
+            Asked, with no system prompt: <span className="text-ink">{"\u201c"}{defaultPrompt(c.slug)}{"\u201d"}</span>
           </p>
           {answers.length === 0 ? (
             <p className="mt-4 text-[15px] text-ink-70">Not run yet for this case.</p>
