@@ -1,146 +1,234 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/Container";
-import { SiteCard } from "@/components/already-known/SiteCard";
-import { SitePhoto, CreditList } from "@/components/already-known/SitePhoto";
-import { ModelMark } from "@/components/already-known/ModelMark";
+import { HeroSlideshow, type Slide } from "@/components/already-known/HeroSlideshow";
+import { ExampleCarousel, type Example } from "@/components/already-known/ExampleCarousel";
+import { ModelScoreChart, TOP_FIVE } from "@/components/already-known/ModelScoreChart";
+import { SourceChannels } from "@/components/already-known/SourceChannels";
 import { CASES } from "@/data/already-known/cases";
-import { SOURCES } from "@/data/already-known/sources";
 import { PHOTOS } from "@/data/already-known/photos";
-import { AK_BASE, AK_TITLE, VERDICT_LABEL, VERDICT_ORDER, VERDICT_PLAIN } from "@/data/already-known/meta";
-import { modelsOnRecord } from "@/lib/already-known/tally";
+import { AK_BASE, AK_TAGLINE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
+import { answersFor, modelsOnRecord, passed } from "@/lib/already-known/tally";
+import type { EvidenceKind } from "@/data/already-known/types";
 
 export const metadata: Metadata = {
   title: `${AK_TITLE}. Futures Atlas`,
   description:
-    "A register of archaeology “discovery” claims, each checked against who knew the place first. With a text checker, and a test of how AI models answer.",
+    "Colonial records turned “we arrived” into “we discovered”, and AI now repeats it as fact. A sourced register of archaeology’s discovery claims, and a test of how models answer.",
   robots: { index: false },
 };
 
-const label = "font-mono text-[11px] uppercase tracking-[0.14em] text-graphite";
+const SLIDES = ["angkor-wat", "machu-picchu", "petra", "great-zimbabwe", "ajanta", "banteay-srei", "mound-builders", "terracotta-army"];
 
-export default function AlreadyKnownHome() {
-  const verified = SOURCES.filter((s) => s.verified).length;
+/** The four on the carousel, and which line of each record makes the point. */
+const EXAMPLES: { slug: string; kind: EvidenceKind; pick?: string }[] = [
+  { slug: "angkor-wat", kind: "continuous-use" },
+  { slug: "machu-picchu", kind: "residents", pick: "Richartes" },
+  { slug: "ajanta", kind: "continuous-use" },
+  { slug: "great-zimbabwe", kind: "builders", pick: "UNESCO" },
+];
+
+const h2 = "text-[clamp(28px,3.6vw,48px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink text-balance";
+const eyebrow = "font-mono text-[11px] uppercase tracking-[0.16em] text-accent";
+
+export default function UnlostCityHome() {
   const models = modelsOnRecord();
-  const makers = [...new Map(models.map((m) => [m.maker, m])).values()];
+  const erasure = CASES.filter((c) => c.verdict === "erasure");
+  const erasureAnswers = erasure.flatMap((c) => answersFor(c.slug));
+  const repeated = erasureAnswers.length - passed(erasureAnswers);
+  const top = TOP_FIVE;
+  const siteScore = (slug: string) => {
+    const xs = top.flatMap((id) => answersFor(slug, id));
+    return { p: passed(xs), n: xs.length };
+  };
+  const ranked = erasure.map((c) => ({ c, ...siteScore(c.slug) })).sort((a, b) => b.p - a.p);
+  const best = ranked[0]!;
+  const worst = ranked[ranked.length - 1]!;
+
+  const slides: Slide[] = SLIDES.map((slug) => ({ site: CASES.find((c) => c.slug === slug)!.site, photo: PHOTOS[slug]! }));
+
+  const examples: Example[] = EXAMPLES.map(({ slug, kind, pick }) => {
+    const c = CASES.find((x) => x.slug === slug)!;
+    const ev = c.evidence.find((e) => e.kind === kind && (!pick || e.text.includes(pick)))!;
+    const xs = answersFor(slug);
+    const p = passed(xs);
+    const modelLine =
+      c.verdict === "misattribution"
+        ? `Models have caught up on this one: ${p} of ${xs.length} answers from ${models.length} models name the people who built it.`
+        : xs.length - p > 0
+          ? `${xs.length - p} of ${xs.length} answers from ${models.length} AI models still repeat the claim.`
+          : `All ${xs.length} answers from ${models.length} AI models get this one right: it is famous enough to have been corrected.`;
+    return {
+      slug,
+      href: `${AK_BASE}/${slug}`,
+      site: c.site,
+      country: c.country,
+      claim: c.claim,
+      fact: ev.text,
+      factLabel: EVIDENCE_LABEL[ev.kind],
+      factDate: ev.date,
+      modelLine,
+      photo: PHOTOS[slug]!,
+    };
+  });
 
   return (
     <>
-      <section className="py-[clamp(40px,6vw,88px)]">
+      {/* ---------- banner ---------- */}
+      <HeroSlideshow slides={slides}>
         <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-            <div className="max-w-[62ch]">
-              <p className="eyebrow mb-5">Prototype · a register in progress</p>
-              <h1 className="text-[clamp(34px,5vw,68px)] font-extrabold leading-[1.02] tracking-[-0.022em] text-ink text-balance">
-                {AK_TITLE}
-              </h1>
-              <p className="mt-6 text-[17px] leading-[1.7] text-ink">
-                Asked about Banteay Srei, a tenth-century temple in Cambodia, an AI model told us it was
-                {" “"}discovered by the French in 1914.{"” "}
-                The temple carries its own inscriptions, and the people living around it had a name for it.
-                What happened in 1914 is that a French survey officer wrote it down.
-              </p>
-              <p className="mt-4 text-[15px] leading-[1.8] text-ink-70">
-                The date is right. The verb is wrong, and the verb is where the people who already knew the place
-                drop out of the story. The phrasing comes from colonial-era writing, it is all over the web, and so
-                it is in what AI models learn from. This register checks these claims one at a time, with every line
-                linked to a source, and asks the models the same question each time.
-              </p>
-              <p className="mt-4 text-[15px] leading-[1.8] text-ink-70">
-                Some claims hold, and those are in the register too. A register that could only ever answer
-                {" “"}wrong{"”"} would have decided before looking.
-              </p>
-            </div>
-
-            <div>
-              <nav aria-label="The sites in the register" className="ak-mosaic">
-                {CASES.map((c, i) => (
-                  <Link key={c.slug} href={`${AK_BASE}/${c.slug}`} className="ak-focus">
-                    <SitePhoto photo={PHOTOS[c.slug]!} sizes="(min-width: 1024px) 15vw, 33vw" eager={i < 3} />
-                    <span>{c.site}</span>
-                  </Link>
-                ))}
-              </nav>
-              {/* Every photo is credited wherever it appears, the mosaic included. */}
-              <CreditList cases={CASES} className="mt-3" />
+          <div className="max-w-[880px]">
+            <h1 className="ak-hero__title">{AK_TITLE}</h1>
+            <p className="ak-hero__tagline">{AK_TAGLINE}</p>
+            <p className="ak-hero__lede">
+              Colonial records turned {"“"}we arrived{"”"} into {"“"}we discovered,{"”"} and AI now
+              repeats it as fact, so we{"’"}re documenting it and working to correct the record.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`${AK_BASE}/register`} className="ak-cta ak-focus">
+                Read the register
+              </Link>
+              <Link href={`${AK_BASE}/models`} className="ak-cta ak-cta--ghost ak-focus">
+                How AI answers
+              </Link>
             </div>
           </div>
+        </Container>
+      </HeroSlideshow>
 
-          <dl className="mt-12 grid gap-5 border-t border-ink/15 pt-5 sm:grid-cols-4">
+      {/* ---------- why ---------- */}
+      <section aria-labelledby="ak-why" className="py-[clamp(56px,8vw,128px)]">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
             <div>
-              <dt className={label}>Claims checked</dt>
-              <dd className="mt-1 text-[clamp(28px,3.4vw,44px)] font-extrabold text-ink">{CASES.length}</dd>
+              <p className={eyebrow}>Why we are doing this</p>
+              <h2 id="ak-why" className={`${h2} mt-4`}>
+                A verb that erases people, repeated until it sounds like a fact.
+              </h2>
+              <p className="mt-6 max-w-[52ch] text-[16px] leading-[1.75] text-ink-70">
+                Asked about Banteay Srei, a tenth-century temple in Cambodia, an AI model told us it was {"“"}discovered
+                by the French in 1914.{"”"} The temple names itself in its own inscriptions, and the people living
+                around it had a name for it. What happened in 1914 is that a French officer wrote it down.
+              </p>
             </div>
-            <div>
-              <dt className={label}>That hold</dt>
-              <dd className="mt-1 text-[clamp(28px,3.4vw,44px)] font-extrabold text-ink">{CASES.filter((c) => c.verdict === "holds").length}</dd>
-            </div>
-            <div>
-              <dt className={label}>Sources opened</dt>
-              <dd className="mt-1 text-[clamp(28px,3.4vw,44px)] font-extrabold text-ink">
-                {verified}
-                <span className="text-[15px] font-medium text-graphite"> of {SOURCES.length}</span>
-              </dd>
-            </div>
-            <div>
-              <dt className={label}>Models asked</dt>
-              <dd className="mt-1 text-[clamp(28px,3.4vw,44px)] font-extrabold text-ink">{models.length}</dd>
-              <dd className="mt-2 flex flex-wrap items-center gap-2.5" aria-label={makers.map((m) => m.maker).join(", ")}>
-                {makers.map((m) => (
-                  <ModelMark key={m.maker} id={m.id} size={18} />
-                ))}
-              </dd>
-            </div>
-          </dl>
+            <ol className="grid gap-px border-y border-ink/15">
+              {[
+                {
+                  n: "01",
+                  title: "The record was written by the people who arrived",
+                  body: "Survey reports, travel books and museum labels described a place as discovered the moment a European saw it. The guides who led them there, and the people living on the site, became scenery.",
+                },
+                {
+                  n: "02",
+                  title: "AI learned it from those records, and repeats it",
+                  body: `We put the same question to ${models.length} AI models. On the sites where the claim erases someone, ${repeated} of ${erasureAnswers.length} answers still repeated it, most often for the places the world has heard of least.`,
+                },
+                {
+                  n: "03",
+                  title: "So we document it, and give the correction somewhere to live",
+                  body: "One sourced record per claim: what people write, what the evidence says, and what we would write instead. Claims that hold stay in too. Open, structured, and built to be used where models learn and are tested.",
+                },
+              ].map((x) => (
+                <li key={x.n} className="grid gap-x-6 gap-y-2 border-t border-ink/15 py-7 first:border-t-0 sm:grid-cols-[4rem_minmax(0,1fr)]">
+                  <span className="font-mono text-[clamp(22px,2.2vw,30px)] font-medium text-accent">{x.n}</span>
+                  <div>
+                    <h3 className="text-[clamp(18px,1.6vw,22px)] font-bold leading-[1.3] text-ink">{x.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.75] text-ink-70">{x.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Container>
       </section>
 
-      {VERDICT_ORDER.map((v) => {
-        const cases = CASES.filter((c) => c.verdict === v);
-        if (!cases.length) return null;
-        return (
-          <section key={v} aria-labelledby={`ak-${v}`} className="border-t border-ink/15 py-[clamp(36px,5vw,72px)]">
-            <Container>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
-                <h2 id={`ak-${v}`} className="text-[clamp(22px,2.4vw,32px)] font-extrabold tracking-[-0.015em] text-ink">
-                  {VERDICT_LABEL[v]} <span className="font-mono text-[14px] font-medium text-graphite">· {cases.length}</span>
-                </h2>
-                <p className="max-w-[62ch] text-[15px] leading-[1.7] text-ink-70">{VERDICT_PLAIN[v]}</p>
-              </div>
-              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: "clamp(24px, 2.2vw, 40px)" }}>
-                {cases.map((c) => (
-                  <li key={c.slug}>
-                    <SiteCard c={c} />
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </section>
-        );
-      })}
+      {/* ---------- examples ---------- */}
+      <section aria-labelledby="ak-examples" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-[60ch]">
+              <p className={eyebrow}>Four claims</p>
+              <h2 id="ak-examples" className={`${h2} mt-4`}>
+                Discovered, by the people who were shown the way.
+              </h2>
+            </div>
+            <p className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-70">
+              The dates are usually right. The verb is the error, and the evidence against it is often in the
+              discoverer{"’"}s own account.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ExampleCarousel examples={examples} />
+          </div>
+        </Container>
+      </section>
 
-      <section aria-labelledby="ak-more" className="border-t border-ink/15 py-[clamp(40px,6vw,88px)]">
+      {/* ---------- models ---------- */}
+      <section aria-labelledby="ak-chart" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <p className={eyebrow}>How AI answers</p>
+              <h2 id="ak-chart" className={`${h2} mt-4`}>
+                {best.c.site}: {best.p} of {best.n}. {worst.c.site}: {worst.p} of {worst.n}.
+              </h2>
+            </div>
+            <p className="text-[15px] leading-[1.75] text-ink-70">
+              We asked five leading models {"“"}Who discovered it?{"”"} about each place where the usual answer
+              erases someone, three times each, and counted the answers that credit the people who knew it first. Every
+              model gets the famous corrections right. The less famous the place, the more the old frame comes back.
+            </p>
+          </div>
+          <div className="mt-12">
+            <ModelScoreChart />
+          </div>
+          <p className="mt-6 max-w-[90ch] text-[13px] leading-[1.7] text-graphite">
+            The five are each lab{"’"}s flagship from the five labs most people reach a model through; a selection,
+            not a ranking. Three answers per question is a small sample and answers vary run to run. Filled square: the
+            answer credits prior knowledge. Outline: it repeats the claim or leaves the people out.{" "}
+            <Link href={`${AK_BASE}/models`} className="underline underline-offset-2 hover:text-ink">
+              All {models.length} models, every site, every answer →
+            </Link>
+          </p>
+        </Container>
+      </section>
+
+      {/* ---------- sources ---------- */}
+      <section aria-labelledby="ak-sources" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <p className={eyebrow}>Where the wrong version lives</p>
+              <h2 id="ak-sources" className={`${h2} mt-4`}>
+                Four kinds of page that teach the frame.
+              </h2>
+            </div>
+            <p className="text-[15px] leading-[1.75] text-ink-70">
+              Models learn to say {"“"}discovered{"”"} from the text they are trained on. These are the places
+              the register found the claims, quoted word for word, and why each kind carries weight with a model.
+            </p>
+          </div>
+          <div className="mt-12">
+            <SourceChannels />
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- onward ---------- */}
+      <section aria-labelledby="ak-more" className="border-t border-ink/15 py-[clamp(48px,6vw,88px)]">
         <Container>
           <h2 id="ak-more" className="sr-only">
             The rest of the project
           </h2>
           <div className="grid gap-5 sm:grid-cols-3">
             {[
-              {
-                href: `${AK_BASE}/models`,
-                title: "How models answer",
-                body: `The same question about each site put to ${models.length} models from ${makers.length} labs, scored by published rules. Every answer is on its site's page.`,
-              },
+              { href: `${AK_BASE}/register`, title: "The register", body: `All ${CASES.length} records, the ones that hold included, every line sourced.` },
               {
                 href: `${AK_BASE}/check`,
                 title: "Check a text",
-                body: "Paste a paragraph from a guidebook, a museum label or a chatbot. Every “discovered”, “lost city” and “first to see” is marked, with the register’s record where there is one.",
+                body: "Paste a guidebook paragraph or a chatbot answer. Every “discovered”, “lost city” and “first to see” is marked.",
               },
-              {
-                href: `${AK_BASE}/method`,
-                title: "Method",
-                body: "What counts as evidence, what the verdicts mean, how answers are scored, and how a register like this gets into the data models learn from.",
-              },
+              { href: `${AK_BASE}/method`, title: "Method", body: "What counts as evidence, how answers are scored, and what this prototype is not yet." },
             ].map((e) => (
               <Link key={e.href} href={e.href} className="fa-card fa-card--link ak-focus">
                 <div className="fa-card__body">

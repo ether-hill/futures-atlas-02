@@ -202,8 +202,9 @@
       { name: "Simulator", path: "/standing-waves/simulator" },
       { name: "Sources", path: "/standing-waves/sources" },
     ] },
-    { name: "Already Known", path: "/already-known", draft: true, pages: [
-      { name: "Register", path: "/already-known" },
+    { name: "Unlost City", path: "/already-known", draft: true, pages: [
+      { name: "Overview", path: "/already-known" },
+      { name: "Register", path: "/already-known/register" },
       { name: "Check a text", path: "/already-known/check" },
       { name: "How models answer", path: "/already-known/models" },
       { name: "Method", path: "/already-known/method" },

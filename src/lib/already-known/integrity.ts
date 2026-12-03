@@ -2,6 +2,7 @@ import { CASES } from "@/data/already-known/cases";
 import { SOURCES } from "@/data/already-known/sources";
 import { RESERVED_SLUGS } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
+import { CHANNELS } from "@/data/already-known/channels";
 
 /**
  * The build check, run from the project layout so a record with a hole in it
@@ -64,6 +65,21 @@ export function integrityProblems(): string[] {
     if (c.figure && !PHOTOS[c.figure]) out.push(`case "${c.slug}" names a missing figure "${c.figure}"`);
   }
 
+  for (const ch of CHANNELS) {
+    for (const id of ch.weightSourceIds ?? []) {
+      cited.add(id);
+      if (!sourceIds.has(id)) out.push(`channel "${ch.id}" cites missing source "${id}"`);
+    }
+    for (const ex of ch.examples) {
+      cited.add(ex.sourceId);
+      const c = CASES.find((x) => x.slug === ex.caseSlug);
+      if (!c) out.push(`channel "${ch.id}" names a missing case "${ex.caseSlug}"`);
+      // An example must be one of that case's recorded sightings, word for word.
+      else if (!c.sightings.some((s) => s.sourceId === ex.sourceId && s.wording === ex.wording))
+        out.push(`channel "${ch.id}" quotes "${ex.wording.slice(0, 40)}" which is not a sighting of ${ex.caseSlug}`);
+    }
+  }
+
   for (const s of SOURCES) if (!cited.has(s.id)) out.push(`source "${s.id}" is cited by nothing`);
   return out;
 }
@@ -71,6 +87,6 @@ export function integrityProblems(): string[] {
 export function assertIntegrity(): void {
   const problems = integrityProblems();
   if (problems.length) {
-    throw new Error(`Already Known integrity check failed:\n  - ${problems.join("\n  - ")}`);
+    throw new Error(`Unlost City integrity check failed:\n  - ${problems.join("\n  - ")}`);
   }
 }

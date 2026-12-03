@@ -8,9 +8,10 @@ import { AK_BASE, AK_PAGES, AK_TITLE, RESERVED_SLUGS } from "@/data/already-know
 export function AkSubNav() {
   const path = usePathname();
   const current = (href: string) => {
-    if (href === AK_BASE) {
+    if (href === AK_BASE) return path === AK_BASE;
+    if (href === `${AK_BASE}/register`) {
       const rest = path.slice(AK_BASE.length + 1).split("/")[0] ?? "";
-      return path === AK_BASE || (rest !== "" && !RESERVED_SLUGS.includes(rest));
+      return rest === "register" || (rest !== "" && !RESERVED_SLUGS.includes(rest));
     }
     return path === href || path.startsWith(`${href}/`);
   };

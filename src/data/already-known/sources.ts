@@ -476,4 +476,20 @@ export const SOURCES: Source[] = [
     quote: "At its peak, around 1100",
     verified: true,
   },
+
+  /* ---------- What models are trained on (the homepage's "where it lives") ---------- */
+  {
+    id: "gpt3-mix",
+    citation: "Brown et al., \u201cLanguage Models are Few-Shot Learners\u201d (GPT-3), OpenAI, 2020, Table 2.2 and \u00a72.2",
+    url: "https://arxiv.org/pdf/2005.14165",
+    quote: "datasets we view as higher-quality are sampled more frequently",
+    verified: true,
+  },
+  {
+    id: "llama-mix",
+    citation: "Touvron et al., \u201cLLaMA: Open and Efficient Foundation Language Models\u201d, Meta AI, 2023, Table 1 and \u00a72.1",
+    url: "https://arxiv.org/pdf/2302.13971",
+    quote: "classify pages used as references in Wikipedia",
+    verified: true,
+  },
 ];

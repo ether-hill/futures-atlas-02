@@ -4,11 +4,13 @@ import type { BenchOutcome, EvidenceKind, Verdict } from "./types";
  * The working title lives here and nowhere else, so a rename is one edit. The
  * slug is separate on purpose: renaming should not move the URLs.
  */
-export const AK_TITLE = "Already Known";
+export const AK_TITLE = "Unlost City";
+export const AK_TAGLINE = "Excavating the empire\u2019s myth of discovery.";
 export const AK_BASE = "/already-known";
 
 export const AK_PAGES = [
-  { label: "Register", href: AK_BASE },
+  { label: "Overview", href: AK_BASE },
+  { label: "Register", href: `${AK_BASE}/register` },
   { label: "Check a text", href: `${AK_BASE}/check` },
   { label: "How models answer", href: `${AK_BASE}/models` },
   { label: "Method", href: `${AK_BASE}/method` },
@@ -16,7 +18,7 @@ export const AK_PAGES = [
 ] as const;
 
 /** Case slugs may not take these: they are the project's own pages. */
-export const RESERVED_SLUGS = ["check", "models", "method", "sources"];
+export const RESERVED_SLUGS = ["register", "check", "models", "method", "sources"];
 
 export const VERDICT_ORDER: Verdict[] = ["erasure", "misattribution", "holds"];
 

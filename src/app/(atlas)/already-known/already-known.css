@@ -196,3 +196,175 @@
 .ak-pip { width: 12px; height: 12px; border: 1.5px solid var(--accent-deep); background: transparent; }
 .ak-pip[data-pass="true"] { background: var(--accent); border-color: var(--accent); }
 .ak-pip[data-none="true"] { border-style: dotted; border-color: var(--muted); }
+
+/* ======================= homepage ======================= */
+
+/* ---------- banner slideshow ---------- */
+.ak-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(560px, 86vh, 900px);
+  background: var(--fa-ink);
+  color: var(--paper);
+}
+.ak-hero__img {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1400ms ease, transform 7000ms linear;
+}
+.ak-hero__img[data-on="true"] { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .ak-hero__img { transition: opacity 400ms ease; transform: none; }
+  .ak-hero__img[data-on="true"] { transform: none; }
+}
+/* documented texture: a scrim over a photograph, as the hero scrims elsewhere */
+.ak-hero__scrim {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.1) 75%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 60%);
+}
+.ak-hero__body { padding-bottom: clamp(28px, 4vw, 56px); }
+.ak-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 10vw, 152px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.ak-hero__tagline {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(22px, 2.6vw, 36px);
+  line-height: 1.2;
+}
+.ak-hero__lede {
+  margin-top: 1.4rem;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.ak-cta {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.4rem;
+  background: var(--paper); color: var(--fa-ink);
+  border: 1px solid var(--paper);
+  font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase;
+  transition: background 200ms, color 200ms;
+}
+.ak-cta:hover { background: transparent; color: var(--paper); }
+.ak-cta--ghost { background: transparent; color: var(--paper); }
+.ak-cta--ghost:hover { background: var(--paper); color: var(--fa-ink); }
+.ak-hero .ak-focus:focus-visible { outline-color: var(--paper); }
+
+.ak-hero__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+  padding: 0.85rem clamp(16px, 2vw, 28px);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+}
+.ak-hero__controls { display: flex; align-items: center; gap: 1rem; }
+.ak-hero__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent); border-radius: var(--radius-full);
+  color: var(--paper); background: transparent; cursor: pointer;
+}
+.ak-hero__btn:disabled { opacity: 0.4; cursor: default; }
+.ak-hero__dots { display: flex; gap: 2px; }
+.ak-hero__dot {
+  display: block; width: 28px; height: 28px; position: relative; background: none; border: 0; cursor: pointer;
+}
+.ak-hero__dot::after {
+  content: ""; position: absolute; left: 4px; right: 4px; top: 13px; height: 2px;
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
+}
+.ak-hero__dot[aria-current="true"]::after { background: var(--paper); height: 3px; top: 12px; }
+.ak-hero__credit {
+  font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.05em;
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+.ak-hero__credit a { text-decoration: underline; text-underline-offset: 2px; }
+.ak-hero__credit a:hover { color: var(--paper); }
+.ak-hero__site { text-transform: uppercase; letter-spacing: var(--track-label); color: var(--paper); }
+
+/* ---------- example carousel ---------- */
+.ak-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(100%, 1040px);
+  gap: clamp(16px, 2vw, 28px);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.ak-track::-webkit-scrollbar { display: none; }
+.ak-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ak-slide { scroll-snap-align: start; }
+.ak-slide .fa-card { background: var(--bg); }
+.ak-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 1px solid var(--text); border-radius: var(--radius-full);
+  background: transparent; color: var(--text); font-size: 18px; cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+.ak-arrow:hover:not(:disabled) { background: var(--text); color: var(--bg); }
+.ak-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* ---------- five-model chart ---------- */
+.ak-chart { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; }
+.ak-chart th, .ak-chart td { padding: 0; font-weight: inherit; }
+.ak-chart thead th, .ak-chart thead td { vertical-align: bottom; padding-bottom: 1rem; }
+.ak-chart__col { width: 15%; padding: 0 0.6rem 1rem; text-align: center; }
+.ak-chart__value {
+  display: block; margin-bottom: 0.4rem;
+  font-family: var(--font-mono); font-size: clamp(18px, 1.8vw, 24px); color: var(--text);
+}
+.ak-chart__track {
+  position: relative; display: block; height: clamp(140px, 18vw, 220px);
+  margin: 0 auto; width: min(100%, 76px);
+  background: var(--haze);
+}
+.ak-chart__fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); }
+.ak-chart__site { display: block; margin: 0.8rem auto 0; width: min(100%, 96px); }
+.ak-chart__site img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.ak-chart__site span {
+  display: block; margin-top: 0.4rem;
+  font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); line-height: 1.3;
+}
+.ak-chart__site:hover span { color: var(--text); }
+.ak-chart tbody th, .ak-chart tbody td { border-top: var(--border-hairline) solid var(--ak-rule); height: 64px; vertical-align: middle; }
+.ak-chart__model { display: flex; align-items: center; gap: 0.75rem; height: 64px; text-align: left; white-space: nowrap; padding-right: 1rem !important; }
+.ak-chart__cell { text-align: center; }
+.ak-chart__hit { position: relative; display: flex; align-items: center; justify-content: center; height: 64px; }
+.ak-chart__hit:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.ak-chart__totalhead { text-align: left; padding-left: 1rem !important; }
+.ak-chart__total { padding-left: 1rem !important; white-space: nowrap; }
+.ak-chart__total > * { vertical-align: middle; }
+.ak-hbar { display: inline-block; width: 96px; height: 8px; margin-right: 0.6rem; background: var(--haze); }
+.ak-hbar > span { display: block; height: 100%; background: var(--accent); }
+.ak-pip--lg { width: 16px; height: 16px; }
+
+/* hover / focus tooltip, the chart's per-mark detail */
+.ak-tip {
+  position: absolute; bottom: calc(100% - 6px); left: 50%; z-index: 5;
+  transform: translate(-50%, 4px);
+  width: max-content; max-width: 220px; padding: 0.5rem 0.65rem;
+  background: var(--text); color: var(--bg);
+  font-size: 12px; line-height: 1.45; text-align: left;
+  opacity: 0; pointer-events: none; transition: opacity 120ms, transform 120ms;
+}
+.ak-chart__hit:hover .ak-tip, .ak-chart__hit:focus-visible .ak-tip { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- sources ---------- */
+.ak-hl { background: var(--accent-soft); color: var(--text); padding: 0 0.1em; }
+.ak-card.ak-example, .fa-card.ak-example { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .fa-card.ak-example { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+.ak-slide, .fa-card.ak-example > * { min-width: 0; }

@@ -133,9 +133,9 @@ export const projects: Project[] = [
    */
   {
     id: "already-known",
-    title: "Already Known",
+    title: "Unlost City",
     tagline:
-      "“Discovered by the French in 1914.” A register of archaeology’s discovery claims, each checked against who knew the place first, and a test of how AI models repeat them.",
+      "Excavating the empire’s myth of discovery. Colonial records turned “we arrived” into “we discovered,” and AI now repeats it as fact, so we’re documenting it and working to correct the record.",
     year: "2026",
     date: "2026-12-03",
     field: "Data & evidence",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     status: "live",
     visibility: "draft",
     path: "/already-known",
-    cta: "Open the register",
+    cta: "Open the project",
   },
   /*
    * Cymatics and quantum mechanics: the shared wave maths, the walking

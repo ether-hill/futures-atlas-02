@@ -474,10 +474,27 @@ where the analogy breaks. Draft. Title is `SW_TITLE` in
   was 2 s of blocking time on a throttled phone. Read its comment before
   touching it.
 
-## Already Known (`/already-known`)
+## Unlost City (`/already-known`)
 
 A register of archaeology "discovery" claims, each checked against who knew the
-place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`.
+place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`;
+renamed from "Already Known" on 2026-12-03, and the slug, the `ak-` prefix and
+the file paths deliberately kept the old name (renaming must not move URLs).
+
+- **The overview (`/already-known`) is the visual introduction**; the register
+  itself is `/already-known/register`. Banner slideshow (`HeroSlideshow`:
+  pausable, no autoplay under reduced motion, every slide credited), the why,
+  a four-example carousel, a five-model chart, and "where the wrong version
+  lives". Every number on it is computed from the stored answers, none typed.
+- **"Where it lives" is not a training-data ranking**, and must not be retitled
+  as one: no frontier lab publishes its mix. `channels.ts` holds four KINDS of
+  source, each example a verbatim sighting (the integrity check matches the
+  wording), and the only weights quoted are GPT-3's and LLaMA's published
+  tables (`gpt3-mix`, `llama-mix`). `crawl` on an example is set only from an
+  actual index.commoncrawl.org lookup of that exact URL; the index 504s a lot,
+  and a failed lookup is "unknown", never "absent".
+- `TOP_FIVE` in `ModelScoreChart.tsx` is a selection (each big lab's
+  flagship), not a ranking, and the page says so.
 
 - **One record per CLAIM** (`src/data/already-known/cases.ts`): the sentence
   people publish, a verdict (`erasure` | `misattribution` | `holds`), a
