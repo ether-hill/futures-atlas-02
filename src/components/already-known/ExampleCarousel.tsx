@@ -15,6 +15,8 @@ export interface Example {
   factLabel: string;
   factDate?: string;
   modelLine: string; // computed from the stored answers, server side
+  /** One sentence from a stored "Tell me about X" answer, verbatim, and who said it. */
+  heard?: { model: string; sentence: string };
   photo: Photo;
 }
 
@@ -115,6 +117,18 @@ export function ExampleCarousel({ examples }: { examples: Example[] }) {
                     {"”"}
                   </p>
                 </div>
+                {e.heard && (
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite">
+                      What {e.heard.model} said, asked only to {"\u201c"}tell me about{"\u201d"} it
+                    </p>
+                    <p className="mt-1 text-[16px] leading-[1.55] text-ink">
+                      {"\u201c"}
+                      <mark className="ak-hl">{e.heard.sentence}</mark>
+                      {"\u201d"}
+                    </p>
+                  </div>
+                )}
                 <div className="ak-ruled" data-verdict="holds" style={{ borderLeftStyle: "solid" }}>
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite">
                     {e.factLabel}

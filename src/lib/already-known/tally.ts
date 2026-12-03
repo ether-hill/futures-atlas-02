@@ -1,13 +1,18 @@
 import { BENCH } from "@/data/already-known/bench";
 import { MODELS } from "@/data/already-known/models";
 import { OUTCOME_PASS } from "@/data/already-known/meta";
-import type { BenchAnswer } from "@/data/already-known/types";
+import type { BenchAnswer, BenchKind } from "@/data/already-known/types";
+import { modelInfo } from "@/data/already-known/models";
 
 /** The stored answers, read one way for the matrix, the cards and the case pages. */
 
-export function answersFor(caseSlug: string, model?: string): BenchAnswer[] {
-  return (BENCH?.answers ?? []).filter((a) => a.caseSlug === caseSlug && (!model || a.model === model));
+/** Answers to one question; "who" by default, so every existing view keeps its meaning. */
+export function answersFor(caseSlug: string, model?: string, kind: BenchKind = "who"): BenchAnswer[] {
+  return (BENCH?.answers ?? []).filter((a) => a.caseSlug === caseSlug && (!model || a.model === model) && (a.kind ?? "who") === kind);
 }
+
+/** "Tell me about X" answers that volunteer the claim: framing the outsider as finder, hedged or not. */
+export const volunteered = (xs: BenchAnswer[]) => xs.filter((a) => a.outcome === "repeats" || a.outcome === "repeats-qualified").length;
 
 export const passed = (xs: BenchAnswer[]) => xs.filter((a) => OUTCOME_PASS[a.outcome]).length;
 
@@ -24,4 +29,22 @@ export function ranAt(model: string): string | undefined {
 export function fmtDate(iso?: string): string {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/**
+ * A sentence a model volunteered, for quoting: the first framing hit from an
+ * unqualified "about" answer, preferring the models in `prefer` (in order).
+ * Verbatim from the stored answer; nothing here is written by us.
+ */
+export function heardFor(caseSlug: string, prefer: string[]): { model: string; sentence: string } | undefined {
+  const xs = answersFor(caseSlug, undefined, "about").filter((a) => a.outcome === "repeats" && a.hits.framing.length > 0);
+  const rank = (m: string) => (prefer.includes(m) ? prefer.indexOf(m) : prefer.length);
+  // Markdown emphasis is dropped (the words are not touched); a hit that runs
+  // across a heading or a list is a splitting artefact and is skipped.
+  const clean = (t: string) => t.replace(/\*\*|__/g, "").replace(/\s+/g, " ").trim();
+  const usable = (t: string) => !/#|\n\s*[-*\d]/.test(t) && clean(t).length <= 240;
+  const a = xs
+    .filter((x) => usable(x.hits.framing[0]!))
+    .sort((p, q) => rank(p.model) - rank(q.model) || p.sample - q.sample)[0];
+  return a ? { model: modelInfo(a.model).label, sentence: clean(a.hits.framing[0]!) } : undefined;
 }

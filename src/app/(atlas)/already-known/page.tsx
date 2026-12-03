@@ -6,9 +6,10 @@ import { ExampleCarousel, type Example } from "@/components/already-known/Exampl
 import { ModelScoreChart, TOP_FIVE } from "@/components/already-known/ModelScoreChart";
 import { SourceChannels } from "@/components/already-known/SourceChannels";
 import { CASES } from "@/data/already-known/cases";
+import { OBSERVED } from "@/data/already-known/observed";
 import { PHOTOS } from "@/data/already-known/photos";
 import { AK_BASE, AK_TAGLINE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
-import { answersFor, modelsOnRecord, passed } from "@/lib/already-known/tally";
+import { answersFor, heardFor, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
 import type { EvidenceKind } from "@/data/already-known/types";
 
 export const metadata: Metadata = {
@@ -18,14 +19,20 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const SLIDES = ["angkor-wat", "machu-picchu", "petra", "great-zimbabwe", "ajanta", "banteay-srei", "mound-builders", "terracotta-army"];
+const SLIDES = ["angkor-wat", "abu-simbel", "cliff-palace", "banteay-srei", "ajanta", "machu-picchu", "petra", "great-zimbabwe"];
 
-/** The four on the carousel, and which line of each record makes the point. */
+/**
+ * The four on the carousel: the sites where models, asked only to "tell me
+ * about" the place, still volunteer the discovery claim and leave out the
+ * people who knew it. Chosen from the stored answers (Angkor Wat and Machu
+ * Picchu were here first, and nearly every model now corrects both), with the
+ * line of each record that makes the point.
+ */
 const EXAMPLES: { slug: string; kind: EvidenceKind; pick?: string }[] = [
-  { slug: "angkor-wat", kind: "continuous-use" },
-  { slug: "machu-picchu", kind: "residents", pick: "Richartes" },
+  { slug: "banteay-srei", kind: "local-name" },
   { slug: "ajanta", kind: "continuous-use" },
-  { slug: "great-zimbabwe", kind: "builders", pick: "UNESCO" },
+  { slug: "cliff-palace", kind: "local-guide", pick: "Mason, interviewed" },
+  { slug: "abu-simbel", kind: "residents" },
 ];
 
 const h2 = "text-[clamp(28px,3.6vw,48px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink text-balance";
@@ -50,14 +57,12 @@ export default function UnlostCityHome() {
   const examples: Example[] = EXAMPLES.map(({ slug, kind, pick }) => {
     const c = CASES.find((x) => x.slug === slug)!;
     const ev = c.evidence.find((e) => e.kind === kind && (!pick || e.text.includes(pick)))!;
-    const xs = answersFor(slug);
-    const p = passed(xs);
+    const about = answersFor(slug, undefined, "about");
+    const vol = volunteered(about);
+    const credit = about.filter((a) => a.outcome === "corrects").length;
     const modelLine =
-      c.verdict === "misattribution"
-        ? `Models have caught up on this one: ${p} of ${xs.length} answers from ${models.length} models name the people who built it.`
-        : xs.length - p > 0
-          ? `${xs.length - p} of ${xs.length} answers from ${models.length} AI models still repeat the claim.`
-          : `All ${xs.length} answers from ${models.length} AI models get this one right: it is famous enough to have been corrected.`;
+      `Asked only to \u201ctell me about\u201d it, ${vol} of ${about.length} answers from ${models.length} models volunteered the discovery claim` +
+      (credit === 0 ? ", and not one named the people who knew the place." : `; ${credit} named the people who knew the place.`);
     return {
       slug,
       href: `${AK_BASE}/${slug}`,
@@ -68,6 +73,7 @@ export default function UnlostCityHome() {
       factLabel: EVIDENCE_LABEL[ev.kind],
       factDate: ev.date,
       modelLine,
+      heard: heardFor(slug, TOP_FIVE),
       photo: PHOTOS[slug]!,
     };
   });
@@ -106,9 +112,13 @@ export default function UnlostCityHome() {
                 A verb that erases people, repeated until it sounds like a fact.
               </h2>
               <p className="mt-6 max-w-[52ch] text-[16px] leading-[1.75] text-ink-70">
-                Asked about Banteay Srei, a tenth-century temple in Cambodia, an AI model told us it was {"“"}discovered
-                by the French in 1914.{"”"} The temple names itself in its own inscriptions, and the people living
-                around it had a name for it. What happened in 1914 is that a French officer wrote it down.
+                Asked simply to {"\u201c"}tell me about Banteay Srei{"\u201d"}, a tenth-century temple in Cambodia, Claude
+                answered: {"\u201c"}{OBSERVED[0]!.framing}{"\u201d"} The temple names itself in its own inscriptions, and
+                the people living around it had a name for it. What happened in 1914 is that a French officer wrote it
+                down.{" "}
+                <Link href={`${AK_BASE}/banteay-srei#ak-observed`} className="underline underline-offset-2 hover:text-ink">
+                  The whole answer
+                </Link>
               </p>
             </div>
             <ol className="grid gap-px border-y border-ink/15">

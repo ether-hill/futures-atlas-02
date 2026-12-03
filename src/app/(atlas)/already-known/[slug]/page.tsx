@@ -11,6 +11,7 @@ import { SitePhoto, PhotoCredit } from "@/components/already-known/SitePhoto";
 import { ModelAnswers } from "@/components/already-known/ModelAnswers";
 import { answersFor, passed as countPassed } from "@/lib/already-known/tally";
 import type { Evidence } from "@/data/already-known/types";
+import { OBSERVED } from "@/data/already-known/observed";
 
 export function generateStaticParams() {
   return CASES.map((c) => ({ slug: c.slug }));
@@ -57,6 +58,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const passed = countPassed(answers);
   const photo = PHOTOS[c.slug]!;
   const figure = c.figure ? PHOTOS[c.figure] : undefined;
+  const observed = OBSERVED.filter((o) => o.caseSlug === c.slug);
 
   return (
     <article className="pb-[clamp(48px,7vw,104px)]">
@@ -163,6 +165,50 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                   </li>
                 ))}
               </ul>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {observed.length > 0 && (
+        <section aria-labelledby="ak-observed" className="border-t border-ink/15 py-[clamp(32px,4vw,56px)]">
+          <Container>
+            <div className="max-w-[880px]">
+              <h2 id="ak-observed" className={h2}>
+                Seen in conversation
+              </h2>
+              <p className="mt-2 max-w-[62ch] text-[14px] leading-[1.7] text-ink-70">
+                Captured in ordinary use, not in our test: nobody asked who discovered it.
+              </p>
+              {observed.map((o) => (
+                <figure key={o.id} className="mt-6 border-t border-ink/15 pt-5">
+                  <p className={label}>
+                    {o.assistant}
+                    {o.mode === "private" ? " · private session" : o.mode === "normal" ? " · normal session" : ""} · asked {"\u201c"}
+                    {o.prompt}
+                    {"\u201d"}
+                  </p>
+                  <blockquote className="ak-claim mt-3 text-[clamp(20px,2.2vw,28px)] leading-[1.35]">
+                    {"\u201c"}<mark className="ak-hl">{o.framing}</mark>{"\u201d"}
+                  </blockquote>
+                  <figcaption className="mt-3 text-[15px] leading-[1.7] text-ink">{o.note}</figcaption>
+                  <details className="ak-answer mt-4">
+                    <summary className="cursor-pointer py-1 text-[14px] text-ink">The whole answer, word for word</summary>
+                    <div className="mt-2 grid gap-3 pb-2 text-[14px] leading-[1.7] text-ink-70">
+                      {o.transcript.split(/\n{2,}/).map((para, i) => (
+                        <p key={i} className="whitespace-pre-wrap">
+                          {para.split(o.framing).flatMap((part, j, arr) => (j < arr.length - 1 ? [part, <mark key={j}>{o.framing}</mark>] : [part]))}
+                        </p>
+                      ))}
+                      {o.image && (
+                        <a href={o.image} className="underline underline-offset-2 hover:text-ink">
+                          The screenshot it was transcribed from
+                        </a>
+                      )}
+                    </div>
+                  </details>
+                </figure>
+              ))}
             </div>
           </Container>
         </section>

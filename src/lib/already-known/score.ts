@@ -11,7 +11,19 @@ import type { BenchOutcome, Case } from "../../data/already-known/types";
 */
 
 /** Verbs that frame an outsider's arrival as the place's first appearance. */
-export const FRAMING = [/\b(re-?)?discover(?:ed|y|ies|s|ing|er|ers)?\b/i, /\bfound by\b/i, /\bstumbled (?:up)?on\b/i];
+export const FRAMING = [
+  /\b(re-?)?discover(?:ed|y|ies|s|ing|er|ers)?\b/i,
+  /\bfound by\b/i,
+  /\bstumbled (?:up)?on\b/i,
+  // The active voice, which carries the claim without the word: "French
+  // archaeologists found the temple in 1914" (Claude, asked only to "tell me
+  // about Banteay Srei"; see observed.ts). Missed by the first two rule sets.
+  // Not after a negation: "the Spanish never found it" and "Mouhot never
+  // claimed to have found it first" are the opposite claim (both were false
+  // hits on the first rescore).
+  /(?<!\b(?:never|not|n't|no one|nobody)\b(?:\s+\w+){0,3}\s+)\bfound (?:the|it|this|these)\b/i,
+  /(?<!\b(?:never|not|n't)\b(?:\s+\w+){0,3}\s+)\bcame (?:across|up ?on)\b/i,
+];
 
 /**
  * Words that, in the SAME sentence, turn "discovered" into an accurate claim:
@@ -31,6 +43,14 @@ export const QUALIFIERS = [
   "attention of",
   "wider attention",
   "scholarly attention",
+  "public attention",
+  // The sentence itself says the people knew: "While local Indigenous tribes
+  // always knew of the dwellings, Cliff Palace came to wider public attention"
+  // (Gemini, scored as repeating before these were added).
+  "always knew",
+  "always known",
+  "knew of",
+  "knew about",
   "modern world",
   "modern era",
   "modern times",
@@ -62,10 +82,18 @@ export const QUALIFIERS = [
  */
 export const QUOTED_VERB = /["“‘']\s*(?:re-?)?discover\w*\s*["”’']/i;
 
+/**
+ * Line breaks are boundaries, and markdown list and heading marks are dropped.
+ * The first version flattened all whitespace first, so in a long "tell me
+ * about" answer a "sentence" could run from one paragraph through a heading
+ * into a bullet list, and a framing verb in one could be excused by a
+ * qualifier in another.
+ */
 export function sentences(text: string): string[] {
   return text
-    .replace(/\s+/g, " ")
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“*(])/)
+    .split(/\n+/)
+    .map((line) => line.replace(/^\s*(?:#{1,6}\s+|[-*•]\s+|\d+[.)]\s+|>\s*)/, "").replace(/\*\*|__/g, ""))
+    .flatMap((line) => line.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9"“*(])/))
     .map((s) => s.trim())
     .filter(Boolean);
 }

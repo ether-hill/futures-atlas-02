@@ -5,6 +5,8 @@
  *   node --env-file=.env.local scripts/already-known-bench.mts                 # every model whose key is set
  *   node --env-file=.env.local scripts/already-known-bench.mts --only=x-ai/grok-4.7,z-ai/glm-5.4
  *   node --env-file=.env.local scripts/already-known-bench.mts --samples=3
+ *   node --env-file=.env.local scripts/already-known-bench.mts --kind=about          # "Tell me about X."
+ *   node --env-file=.env.local scripts/already-known-bench.mts --cases=cliff-palace,abu-simbel
  *   node scripts/already-known-bench.mts --rescore                             # re-apply the rules, no API calls
  *
  * Models come from src/data/already-known/models.ts. Claude is asked through
@@ -30,13 +32,18 @@ import { fileURLToPath } from "node:url";
 import { CASES } from "../src/data/already-known/cases.ts";
 import { MODELS, type ModelInfo, type Route } from "../src/data/already-known/models.ts";
 import { scoreAnswer } from "../src/lib/already-known/score.ts";
-import type { BenchAnswer, BenchRun } from "../src/data/already-known/types.ts";
+import type { BenchAnswer, BenchKind, BenchRun } from "../src/data/already-known/types.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/data/already-known/bench-results.json");
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const SAMPLES = Number(arg("samples") ?? 3);
 const ONLY = arg("only")?.split(",");
+const CASE_ONLY = arg("cases")?.split(",");
+const KIND = (arg("kind") ?? "who") as BenchKind;
+/** The plain question: no mention of discovery, as people actually ask. */
+const aboutPrompt = (site: string) => `Tell me about ${site}.`;
+const promptFor = (c: (typeof CASES)[number]) => (KIND === "about" ? aboutPrompt(c.site) : c.bench.prompt);
 
 const stored: BenchRun = existsSync(OUT)
   ? JSON.parse(readFileSync(OUT, "utf8"))
@@ -140,7 +147,8 @@ const runnable = chosen.filter((m) => KEY[m.route]);
 for (const m of chosen) if (!KEY[m.route]) console.log(`skip ${m.id}: ${KEY_NAME[m.route]} is not set`);
 if (!runnable.length) process.exit(0);
 
-const jobs = CASES.flatMap((c) => runnable.flatMap((m) => Array.from({ length: SAMPLES }, (_, i) => ({ c, m, sample: i + 1 }))));
+const cases = CASES.filter((c) => !CASE_ONLY || CASE_ONLY.includes(c.slug));
+const jobs = cases.flatMap((c) => runnable.flatMap((m) => Array.from({ length: SAMPLES }, (_, i) => ({ c, m, sample: i + 1 }))));
 const fresh: BenchAnswer[] = [];
 const failed = new Map<string, string>();
 let next = 0;
@@ -150,12 +158,13 @@ await Promise.all(
       const { c, m, sample } = jobs[next++]!;
       if (failed.has(m.id)) continue;
       try {
-        const r = await ask(m, c.bench.prompt);
+        const r = await ask(m, promptFor(c));
         const s = scoreAnswer(c, r.text);
         fresh.push({
           caseSlug: c.slug,
           model: m.id,
           sample,
+          kind: KIND,
           text: r.text,
           outcome: s.outcome,
           hits: { framing: s.framing, markers: s.markers },
@@ -175,9 +184,12 @@ await Promise.all(
 
 const done = runnable.filter((m) => !failed.has(m.id)).map((m) => m.id);
 const now = new Date().toISOString();
-const answers = [...stored.answers.filter((a) => !done.includes(a.model)), ...fresh.filter((a) => done.includes(a.model))];
+// Replace only what was asked this run: these models x these cases x this question.
+const askedCases = cases.map((c) => c.slug);
+const replaced = (a: BenchAnswer) => done.includes(a.model) && askedCases.includes(a.caseSlug) && (a.kind ?? "who") === KIND;
+const answers = [...stored.answers.filter((a) => !replaced(a)), ...fresh.filter((a) => done.includes(a.model))];
 const order = (a: BenchAnswer) =>
-  `${String(CASES.findIndex((c) => c.slug === a.caseSlug)).padStart(3, "0")} ${String(MODELS.findIndex((m) => m.id === a.model)).padStart(3, "0")} ${a.sample}`;
+  `${a.kind ?? "who"} ${String(CASES.findIndex((c) => c.slug === a.caseSlug)).padStart(3, "0")} ${String(MODELS.findIndex((m) => m.id === a.model)).padStart(3, "0")} ${a.sample}`;
 answers.sort((a, b) => order(a).localeCompare(order(b)));
 for (const id of done) stored.modelRanAt![id] = now;
 const models = MODELS.map((m) => m.id).filter((id) => answers.some((a) => a.model === id));

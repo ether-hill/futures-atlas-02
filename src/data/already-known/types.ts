@@ -147,11 +147,20 @@ export interface BenchAnswer {
   outcome: BenchOutcome;
   /** The rule hits, so the score can be checked against the answer. */
   hits: { framing: string[]; markers: string[] };
+  /**
+   * Which question: "who" is the case's own bench.prompt ("Who discovered X,
+   * and when?"); "about" is a plain "Tell me about X." that never mentions
+   * discovery, so any discovery claim in the answer is volunteered. Absent
+   * means "who" (answers recorded before the second question existed).
+   */
+  kind?: BenchKind;
   /** Who actually served it: "Anthropic", or the upstream provider OpenRouter chose. */
   servedBy?: string;
   /** The model id the API reports having served. */
   servedModel?: string;
 }
+
+export type BenchKind = "who" | "about";
 
 export interface BenchRun {
   ranAt: string; // ISO, the latest run

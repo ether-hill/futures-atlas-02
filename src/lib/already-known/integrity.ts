@@ -3,6 +3,7 @@ import { SOURCES } from "@/data/already-known/sources";
 import { RESERVED_SLUGS } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
 import { CHANNELS } from "@/data/already-known/channels";
+import { OBSERVED } from "@/data/already-known/observed";
 
 /**
  * The build check, run from the project layout so a record with a hole in it
@@ -78,6 +79,11 @@ export function integrityProblems(): string[] {
       else if (!c.sightings.some((s) => s.sourceId === ex.sourceId && s.wording === ex.wording))
         out.push(`channel "${ch.id}" quotes "${ex.wording.slice(0, 40)}" which is not a sighting of ${ex.caseSlug}`);
     }
+  }
+
+  for (const o of OBSERVED) {
+    if (!CASES.some((c) => c.slug === o.caseSlug)) out.push(`observation "${o.id}" names a missing case "${o.caseSlug}"`);
+    if (!o.transcript.includes(o.framing)) out.push(`observation "${o.id}": its framing sentence is not in its own transcript`);
   }
 
   for (const s of SOURCES) if (!cited.has(s.id)) out.push(`source "${s.id}" is cited by nothing`);

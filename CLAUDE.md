@@ -493,6 +493,16 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   tables (`gpt3-mix`, `llama-mix`). `crawl` on an example is set only from an
   actual index.commoncrawl.org lookup of that exact URL; the index 504s a lot,
   and a failed lookup is "unknown", never "absent".
+- **Two questions, asked clean.** `who` is the case's `bench.prompt`; `about`
+  is a plain "Tell me about X." (`--kind=about`) that never mentions discovery,
+  so a discovery claim in the answer is volunteered (`volunteered()` in
+  tally.ts). Every call is a fresh single-message API request: no history,
+  memory, instructions, system prompt or tools. Never run the test inside an
+  ongoing chat: a model corrected earlier, or with memory on, stops making the
+  mistake and the number flatters it (the team found Claude repeats it every
+  time in ghost mode). App captures go in `observed.ts` with their `mode`.
+- `answersFor()` defaults to `who`, so every older view keeps its meaning;
+  ask for `about` explicitly. Runs merge per model x case x question.
 - `TOP_FIVE` in `ModelScoreChart.tsx` is a selection (each big lab's
   flagship), not a ranking, and the page says so.
 

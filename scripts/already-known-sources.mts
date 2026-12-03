@@ -90,6 +90,11 @@ for (const s of list) {
         const f = join(dir, `${s.id}.pdf`);
         writeFileSync(f, Buffer.from(await res.arrayBuffer()));
         text = execFileSync("python3", ["-c", PDF_TO_TEXT, f], { cwd: dir, maxBuffer: 64 << 20 }).toString();
+      } else if (type.includes("text/plain")) {
+        // Plain text (archive.org OCR, Gutenberg) is NOT run through the tag
+        // stripper: a stray "<" in OCR noise would eat everything up to the
+        // next ">", and the Burckhardt quotes vanished that way.
+        text = await res.text();
       } else {
         text = htmlToText(await res.text());
       }

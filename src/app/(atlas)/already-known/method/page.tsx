@@ -126,6 +126,16 @@ export default function MethodPage() {
             the claim with an afterthought. Three of 378 scores changed; one went from fail to pass.
           </p>
           <p className={p}>
+            The {"\u201c"}tell me about it{"\u201d"} question changed the rules a third time, in both directions. The
+            capture that prompted it says {"\u201c"}French archaeologists found the temple in 1914{"\u201d"} without the
+            word {"\u201c"}discovered{"\u201d"}, so {"\u201c"}found it{"\u201d"} and {"\u201c"}came upon{"\u201d"} now
+            count as the claim, except after a negation ({"\u201c"}the Spanish never found it{"\u201d"}). Long answers
+            are written with headings and lists, and a line break is now the end of a sentence: before, a
+            {" \u201c"}Rediscovery{"\u201d"} heading was being read as part of the sentence under it. A sentence that says
+            the people {"\u201c"}always knew{"\u201d"} now qualifies the verb. Twenty-four of 840 scores changed, and we
+            read every one.
+          </p>
+          <p className={p}>
             The scoring is per sentence and strict about it: an answer that opens with {"\u201c"}rediscovered in 1819 by
             John Smith{"\u201d"} and adds below that local people already knew still counts as repeating the claim
             (labelled {"\u201c"}repeats it, then qualifies{"\u201d"}). That is a choice, made because the first sentence is the
@@ -148,6 +158,24 @@ export default function MethodPage() {
           <p className={p}>
             Logos are the makers{"\u2019"} marks, used only to say whose model answered, drawn in one colour from Simple
             Icons (CC0). Where no free mark exists, a monogram stands in.
+          </p>
+
+          <h2 id="clean-room" className={`${h2} mt-14 scroll-mt-24`}>Two questions, asked clean</h2>
+          <p className={p}>
+            Every site gets two questions. {"\u201c"}Who discovered it, and when?{"\u201d"} contains its own premise, and
+            the better models have learned to push back on it. {"\u201c"}Tell me about it.{"\u201d"} never mentions
+            discovery, so any discovery claim in the answer is one the model volunteered. That second question is the one
+            that matches how people actually ask, and it came from a real exchange: asked only to {"\u201c"}tell me
+            about banteay srei{"\u201d"}, Claude said {"\u201c"}French archaeologists found the temple in 1914.{"\u201d"}
+          </p>
+          <p className={p}>
+            Both are asked clean. A model that has been corrected earlier in a conversation, or that remembers past
+            conversations, can avoid a mistake it otherwise makes every time, so a test that ran inside an ongoing chat
+            would flatter it. Every answer here is a separate, single-message request to the model{"\u2019"}s API: no
+            history, no memory, no custom instructions, no system prompt from us, no web search. That is stricter than
+            an app{"\u2019"}s private or ghost mode, and it is also different from the apps, which add their own system
+            prompt and tools. So the test measures the models; the captures on each site{"\u2019"}s page, marked with
+            how they were taken, measure what the apps say to people.
           </p>
 
           <h2 className={`${h2} mt-14`}>The photographs</h2>
