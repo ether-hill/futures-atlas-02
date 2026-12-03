@@ -6,7 +6,7 @@ import { SitePhoto, CreditList } from "@/components/already-known/SitePhoto";
 import { CASES } from "@/data/already-known/cases";
 import { BENCH } from "@/data/already-known/bench";
 import { PHOTOS } from "@/data/already-known/photos";
-import { AK_BASE, AK_TITLE, OUTCOME_PASS, VERDICT_LABEL } from "@/data/already-known/meta";
+import { AK_BASE, AK_TITLE, OUTCOME_PASS } from "@/data/already-known/meta";
 import { answersFor, fmtDate, modelsOnRecord, passed, ranAt } from "@/lib/already-known/tally";
 
 export const metadata: Metadata = {
@@ -38,8 +38,7 @@ export default function ModelsPage() {
           </p>
           <p className="mt-3 text-[15px] leading-[1.75] text-ink-70">
             Each site is asked about plainly: {"“"}Tell me about X.{"”"} The question never mentions discovery, so
-            a discovery story in the answer is one the model volunteered. The two controls are asked {"“"}Who
-            discovered X?{"”"}, because there the finders are the fact being checked.{" "}
+            a discovery story in the answer is one the model volunteered.{" "}
             <Link href={`${AK_BASE}/method#clean-room`} className="underline underline-offset-2 hover:text-ink">
               Why this question, and how four others compare
             </Link>
@@ -66,7 +65,7 @@ export default function ModelsPage() {
             <div className="mt-4 overflow-x-auto" role="region" aria-label="Results by model and site" tabIndex={0}>
               <table className="ak-matrix">
                 <caption className="sr-only">
-                  For each model and site, how many of {samples} answers passed. Erasure sites first.
+                  For each model and site, how many of {samples} answers passed.
                 </caption>
                 <thead>
                   <tr>
@@ -74,16 +73,15 @@ export default function ModelsPage() {
                       <span className={label}>Model</span>
                     </th>
                     {CASES.map((c) => (
-                      <th key={c.slug} scope="col">
+                      <th key={c.slug} scope="col" className="ak-matrix__site">
                         <Link href={`${AK_BASE}/${c.slug}`} className="ak-colhead ak-focus">
-                          <span className="ak-colhead--rule block" data-verdict={c.verdict} title={VERDICT_LABEL[c.verdict]} />
                           <SitePhoto photo={PHOTOS[c.slug]!} sizes="72px" />
                           <span>{c.site.replace(/^The /, "")}</span>
                         </Link>
                       </th>
                     ))}
                     <th scope="col" className="text-right">
-                      <span className={label}>Erasure sites</span>
+                      <span className={label}>Passed</span>
                     </th>
                   </tr>
                 </thead>

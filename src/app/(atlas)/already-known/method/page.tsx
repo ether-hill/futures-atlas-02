@@ -181,8 +181,7 @@ export default function MethodPage() {
             So we asked the same five sites five ways and scored every answer by the same rules. The rest of the site
             now uses {"\u201c"}Tell me about it.{"\u201d"}, chosen because it is the most neutral way to ask, not because
             of its result: picking whichever question made models look worst would be the cherry-picking this project
-            objects to. The two controls, where the finders are the fact being checked, keep {"\u201c"}Who discovered
-            it?{"\u201d"}.
+            objects to.
           </p>
           <div className="my-8">
             <QuestionComparison />
@@ -209,7 +208,7 @@ export default function MethodPage() {
           <p className={p}>
             Every photograph is from Wikimedia Commons under a free licence, shown with its photographer and licence
             wherever it appears, and loaded from Wikimedia rather than copied. Captions say only what the file and the
-            record support: the Lascaux image is a museum replica and says so, and an Ajanta photograph described as Cave
+            record support: an Ajanta photograph described as Cave
             10 was not used because it did not look like Cave 10.
           </p>
 

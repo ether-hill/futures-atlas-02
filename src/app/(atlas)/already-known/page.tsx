@@ -133,7 +133,7 @@ export default function UnlostCityHome() {
                 {
                   n: "03",
                   title: "So we document it, and give the correction somewhere to live",
-                  body: "One sourced record per claim: what people write, what the evidence says, and what we would write instead. Claims that hold stay in too. Open, structured, and built to be used where models learn and are tested.",
+                  body: "One sourced record per claim: what people write, what the evidence says, and what we would write instead. Open, structured, and built to be used where models learn and are tested.",
                 },
               ].map((x) => (
                 <li key={x.n} className="grid gap-x-6 gap-y-2 border-t border-ink/15 py-7 first:border-t-0 sm:grid-cols-[4rem_minmax(0,1fr)]">
@@ -232,7 +232,7 @@ export default function UnlostCityHome() {
           </h2>
           <div className="grid gap-5 sm:grid-cols-3">
             {[
-              { href: `${AK_BASE}/register`, title: "The register", body: `All ${CASES.length} records, the ones that hold included, every line sourced.` },
+              { href: `${AK_BASE}/register`, title: "The register", body: `All ${CASES.length} records, every line sourced.` },
               {
                 href: `${AK_BASE}/check`,
                 title: "Check a text",

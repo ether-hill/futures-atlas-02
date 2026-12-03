@@ -29,20 +29,16 @@ export default function RegisterPage() {
           <div className="max-w-[66ch]">
             <h1 className="text-[clamp(30px,4vw,52px)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">The register</h1>
             <p className="mt-4 text-[16px] leading-[1.75] text-ink">
-              Every claim we have checked, one record each, with every line linked to a source. Some claims hold, and
-              those are here too: a register that could only ever answer {"\u201c"}wrong{"\u201d"} would have decided
-              before looking.
+              Every claim we have checked that AI models still repeat, one record each, with every line linked to a
+              source. Claims models already get right are not kept here: the register is a list of what still needs
+              correcting.
             </p>
           </div>
 
-          <dl className="mt-12 grid gap-5 border-t border-ink/15 pt-5 sm:grid-cols-4">
+          <dl className="mt-12 grid gap-5 border-t border-ink/15 pt-5 sm:grid-cols-3">
             <div>
               <dt className={label}>Claims checked</dt>
               <dd className="mt-1 text-[clamp(28px,3.4vw,44px)] font-extrabold text-ink">{CASES.length}</dd>
-            </div>
-            <div>
-              <dt className={label}>That hold</dt>
-              <dd className="mt-1 text-[clamp(28px,3.4vw,44px)] font-extrabold text-ink">{CASES.filter((c) => c.verdict === "holds").length}</dd>
             </div>
             <div>
               <dt className={label}>Sources opened</dt>

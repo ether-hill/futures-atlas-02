@@ -493,7 +493,9 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   erasure case is a screen first (`--kind=about`, a cheap sample) and the
   record only if models volunteer the claim. The chart and the banner take
   their sites from `chartSites()` (below 2/3 for the five), so they follow
-  the data. The two `holds` controls stay (see below).
+  the data. The two `holds` controls (Lascaux, Terracotta Army) were cut
+  the same day at the team's request: the register is erasure cases only.
+  The `holds` verdict and its code paths remain if one is ever added back.
 - **"Where it lives" is not a training-data ranking**, and must not be retitled
   as one: no frontier lab publishes its mix. `channels.ts` holds four KINDS of
   source, each example a verbatim sighting (the integrity check matches the
@@ -532,9 +534,8 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   people publish, a verdict (`erasure` | `misattribution` | `holds`), a
   rewrite, sourced evidence, `complications`, verbatim `sightings`, `scope`.
   Most of these errors are framing, not false dates: "recorded in 1914" is
-  true, "discovered in 1914" is the error. **`holds` cases are controls and
-  stay in** (Lascaux, Terracotta Army): a register that can only say "wrong"
-  has decided before looking.
+  true, "discovered in 1914" is the error. There are no `holds` cases at
+  present (see above); the type still allows them.
 - **`verified: true` means the stored `quote` was found on the live page** by
   `node scripts/already-known-sources.mts` (pypdf for PDFs), which also checks
   every sighting. Set it by hand, only on FOUND. Agent research arrives via a

@@ -36,8 +36,8 @@ export default function CheckPage() {
             to see why it was flagged and, if the sentence names a site in the register, what the record says.
           </p>
           <p className="mt-3 text-[15px] leading-[1.75] text-ink-70">
-            It is pattern matching against the list below, not a judgement. A flag means: check this phrase. Lascaux
-            really was discovered, and the checker will say so.
+            It is pattern matching against the list below, not a judgement. A flag means: check this phrase, not that
+            the sentence is wrong.
           </p>
         </div>
 

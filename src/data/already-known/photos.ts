@@ -9,23 +9,12 @@ import type { Photo } from "./types";
  *
  * Captions say only what the file page and the record support. The Ajanta
  * photo is Cave 26 because the "Cave 10" candidate's description did not match
- * what it showed; Lascaux is a replica and says so.
+ * what it showed.
  *
  * \`src\` is the 960px thumbnail; \`srcFor(photo, w)\` swaps in 500 / 1280 / 1920,
  * which are standard Wikimedia thumbnail steps (others are refused).
  */
 export const PHOTOS: Record<string, Photo> = {
-  "terracotta-army": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
-    width: 3000,
-    height: 1987,
-    alt: "Rows of terracotta soldiers standing in an excavated pit near Xi'an",
-    caption: "The excavated pits, near Xi'an.",
-    credit: "xiquinhosilva",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
-  },
   "cliff-palace": {
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Cliff_Palace-Colorado-Mesa_Verde_NP.jpg/960px-Cliff_Palace-Colorado-Mesa_Verde_NP.jpg",
     width: 4000,
@@ -121,28 +110,6 @@ export const PHOTOS: Record<string, Photo> = {
     license: "CC BY-SA 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Cave_26,_Ajanta.jpg",
-  },
-  "lascaux": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Lascaux%2C_replica_03.JPG/960px-Lascaux%2C_replica_03.JPG",
-    width: 2816,
-    height: 2112,
-    alt: "A replica of a Lascaux cave painting: a red horse and other animals outlined in black on pale rock",
-    caption: "A replica of Lascaux paintings, in the Anthropos museum, Brno. Not the original cave.",
-    credit: "HTO",
-    license: "Public domain",
-    licenseUrl: undefined,
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Lascaux,_replica_03.JPG",
-  },
-  "yang-zhifa": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Zhifa_Yang_2011.jpg/960px-Zhifa_Yang_2011.jpg",
-    width: 4320,
-    height: 3240,
-    alt: "Yang Zhifa, an elderly man in glasses, seated at a table with his hands clasped",
-    caption: "Yang Zhifa, one of the farmers who found the army, photographed in 2011.",
-    credit: "Rose Abrams",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Zhifa_Yang_2011.jpg",
   },
 };
 

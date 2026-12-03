@@ -180,6 +180,7 @@
 .ak-matrix { border-collapse: collapse; width: 100%; min-width: 920px; }
 .ak-matrix th, .ak-matrix td { border-bottom: var(--border-hairline) solid var(--ak-rule); padding: 0.55rem 0.4rem; vertical-align: middle; }
 .ak-matrix thead th { vertical-align: bottom; font-weight: inherit; }
+.ak-matrix thead th.ak-matrix__site { vertical-align: top; padding-top: 0.9rem; }
 .ak-matrix tbody tr:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
 .ak-matrix .ak-colhead { display: block; width: 72px; margin: 0 auto; }
 .ak-matrix .ak-colhead img { display: block; width: 72px; height: 48px; object-fit: cover; }
@@ -188,10 +189,6 @@
   font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); text-align: center; line-height: 1.3;
 }
-.ak-matrix .ak-colhead--rule { border-top: 3px solid var(--text); padding-top: 0.3rem; }
-.ak-matrix .ak-colhead--rule[data-verdict="erasure"] { border-top-color: var(--accent-deep); }
-.ak-matrix .ak-colhead--rule[data-verdict="misattribution"] { border-top-style: dashed; border-top-color: var(--accent-deep); }
-.ak-matrix .ak-colhead--rule[data-verdict="holds"] { border-top-style: dotted; border-top-color: var(--muted); }
 .ak-pips { display: flex; gap: 3px; justify-content: center; }
 .ak-pip { width: 12px; height: 12px; border: 1.5px solid var(--accent-deep); background: transparent; }
 .ak-pip[data-pass="true"] { background: var(--accent); border-color: var(--accent); }
