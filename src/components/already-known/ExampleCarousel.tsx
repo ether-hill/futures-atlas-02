@@ -21,29 +21,47 @@ export interface Example {
 /**
  * Four records where the error is plain once you see the evidence. A native
  * scroll-snap track (swipe, trackpad and keyboard all work without script)
- * with buttons on top; the counter follows whichever card is in view.
+ * with buttons on top that move exactly one card.
  */
 export function ExampleCarousel({ examples }: { examples: Example[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [cur, setCur] = useState(0);
 
+  /*
+   * The position is read from the track's own scroll offset, never from an
+   * observer. An IntersectionObserver fires part-way through a smooth scroll,
+   * so a press landed on a half-updated index and the track skipped a card.
+   * Step = one card plus the gap, measured from the first two cards.
+   */
+  const step = () => {
+    const el = track.current;
+    const [a, b] = el ? Array.from(el.children as HTMLCollectionOf<HTMLElement>) : [];
+    return a && b ? b.offsetLeft - a.offsetLeft : el?.clientWidth || 1;
+  };
+  const indexNow = () => Math.round((track.current?.scrollLeft ?? 0) / step());
+
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCur(Number((e.target as HTMLElement).dataset.n));
-      },
-      { root: el, threshold: 0.6 },
-    );
-    el.querySelectorAll("[data-n]").forEach((li) => io.observe(li));
-    return () => io.disconnect();
-  }, []);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setCur(Math.min(examples.length - 1, indexNow())));
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [examples.length]);
 
-  const go = (n: number) => {
+  const go = (dir: -1 | 1) => {
     const el = track.current;
-    const li = el?.querySelector<HTMLElement>(`[data-n="${n}"]`);
-    if (el && li) el.scrollTo({ left: li.offsetLeft - el.offsetLeft, behavior: "smooth" });
+    if (!el) return;
+    const n = Math.max(0, Math.min(examples.length - 1, indexNow() + dir));
+    el.scrollTo({ left: n * step(), behavior: "smooth" });
+    setCur(n);
   };
 
   return (
@@ -52,13 +70,13 @@ export function ExampleCarousel({ examples }: { examples: Example[] }) {
         <span className="font-mono text-[12px] tracking-[0.1em] text-graphite" aria-live="polite">
           {String(cur + 1).padStart(2, "0")} / {String(examples.length).padStart(2, "0")}
         </span>
-        <button type="button" className="ak-arrow ak-focus" onClick={() => go(Math.max(0, cur - 1))} disabled={cur === 0} aria-label="Previous example">
+        <button type="button" className="ak-arrow ak-focus" onClick={() => go(-1)} disabled={cur === 0} aria-label="Previous example">
           ←
         </button>
         <button
           type="button"
           className="ak-arrow ak-focus"
-          onClick={() => go(Math.min(examples.length - 1, cur + 1))}
+          onClick={() => go(1)}
           disabled={cur === examples.length - 1}
           aria-label="Next example"
         >

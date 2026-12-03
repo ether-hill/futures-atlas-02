@@ -368,3 +368,16 @@
   .fa-card.ak-example { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 }
 .ak-slide, .fa-card.ak-example > * { min-width: 0; }
+
+/* The banner is a dark photograph in BOTH themes, so its type must not flip.
+   The global `h1..h6 { color: var(--text) }` turns the title to ink in light
+   mode (the same trap globals.css documents for .fa-reportcard), so every
+   text element here is pinned to --paper, the on-dark token that never flips. */
+.ak-hero .ak-hero__title,
+.ak-hero .ak-hero__tagline,
+.ak-hero .ak-hero__site { color: var(--paper); }
+.ak-hero .ak-hero__lede { color: color-mix(in srgb, var(--paper) 88%, transparent); }
+/* one card per view: the next card no longer peeks in, so a step is one card
+   and every card is read whole */
+.ak-track { grid-auto-columns: 100%; scroll-snap-stop: always; }
+.ak-slide { scroll-snap-stop: always; }
