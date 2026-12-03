@@ -142,3 +142,57 @@
   height: 0.6rem;
   background: var(--haze);
 }
+
+/* ---------- site cards ---------- */
+.ak-card { display: flex; flex-direction: column; }
+/* the title link covers the card; the credit (with its own links) sits above it */
+.ak-stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.ak-above { position: relative; z-index: 2; }
+.ak-card:focus-within { border-color: var(--accent); }
+/* the badge on a photo needs its own ground, or it reads as part of the picture */
+.ak-plate-tag .ak-badge { background: var(--bg); }
+.ak-plate-tag .ak-badge[data-verdict="misattribution"] { background: var(--accent-soft); }
+
+/* ---------- hero mosaic ---------- */
+.ak-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.ak-mosaic a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--haze); }
+.ak-mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms; }
+.ak-mosaic a:hover img { transform: scale(1.05); }
+.ak-mosaic span {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.6rem 0.6rem 0.5rem;
+  font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: var(--track-label); text-transform: uppercase;
+  color: var(--paper);
+  /* documented texture: a scrim over a photograph, as the hero scrims elsewhere */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+}
+
+/* ---------- model marks ---------- */
+.ak-mark-icon { flex: none; color: var(--text); }
+.ak-monogram {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--text); border-radius: var(--radius-full);
+  font-family: var(--font-mono); font-weight: var(--weight-strong); line-height: 1; letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ---------- the matrix ---------- */
+.ak-matrix { border-collapse: collapse; width: 100%; min-width: 920px; }
+.ak-matrix th, .ak-matrix td { border-bottom: var(--border-hairline) solid var(--ak-rule); padding: 0.55rem 0.4rem; vertical-align: middle; }
+.ak-matrix thead th { vertical-align: bottom; font-weight: inherit; }
+.ak-matrix tbody tr:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.ak-matrix .ak-colhead { display: block; width: 72px; margin: 0 auto; }
+.ak-matrix .ak-colhead img { display: block; width: 72px; height: 48px; object-fit: cover; }
+.ak-matrix .ak-colhead span {
+  display: block; margin-top: 0.35rem;
+  font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); text-align: center; line-height: 1.3;
+}
+.ak-matrix .ak-colhead--rule { border-top: 3px solid var(--text); padding-top: 0.3rem; }
+.ak-matrix .ak-colhead--rule[data-verdict="erasure"] { border-top-color: var(--accent-deep); }
+.ak-matrix .ak-colhead--rule[data-verdict="misattribution"] { border-top-style: dashed; border-top-color: var(--accent-deep); }
+.ak-matrix .ak-colhead--rule[data-verdict="holds"] { border-top-style: dotted; border-top-color: var(--muted); }
+.ak-pips { display: flex; gap: 3px; justify-content: center; }
+.ak-pip { width: 12px; height: 12px; border: 1.5px solid var(--accent-deep); background: transparent; }
+.ak-pip[data-pass="true"] { background: var(--accent); border-color: var(--accent); }
+.ak-pip[data-none="true"] { border-style: dotted; border-color: var(--muted); }

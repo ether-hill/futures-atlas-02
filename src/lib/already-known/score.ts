@@ -24,7 +24,16 @@ export const QUALIFIERS = [
   "european",
   "international",
   "scientific",
-  "attention",
+  // "attention" alone excused "discovered by X in 1914, but it gained more
+  // attention later", which is the claim with an afterthought. Only the
+  // phrases that put the verb in context count.
+  "to the attention",
+  "attention of",
+  "wider attention",
+  "scholarly attention",
+  "modern world",
+  "modern era",
+  "modern times",
   "already",
   "so-called",
   "credited",

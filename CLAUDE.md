@@ -509,6 +509,21 @@ place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`.
   The headline tally counts erasure questions only.
 - The text checker (`/check`) is pattern matching in the browser, no model and
   nothing sent anywhere. Its rules are printed on the page from `flag.ts`.
+- **Models** live in `src/data/already-known/models.ts`. Claude goes direct
+  (Anthropic API); everything else through OpenRouter (`OPENROUTER_API_KEY`,
+  in `.env.local` only, never Vercel: the bench runs by hand). Each answer
+  stores `servedBy` / `servedModel` so the routing can be checked, and the page
+  discloses the gateway. **Pick ids from OpenRouter's live `/api/v1/models`**,
+  never from memory: the first draft guessed `gpt-5` / `gemini-2.5-pro` and the
+  real lineup was GPT-6.2 / Gemini 4. Runs MERGE (`--only=` re-asks just those
+  models). No attribution headers go to OpenRouter.
+- **Logos** are Simple Icons paths (CC0 files; the marks are the makers'
+  trademarks, used only to say whose model answered), monochrome in the text
+  token. No OpenAI/Zhipu/xAI icon exists there (its `x.svg` is the social
+  network, not Grok): those get a monogram. Don't lift marks from company sites.
+- **Photos** (`photos.ts`) are Commons, hot-linked with `crossOrigin`, credit
+  and licence rendered wherever one appears, mosaic and matrix included
+  (`CreditList`). Captions claim only what the file page supports.
 
 ## Hypothetica Magnifica (`/magnifica`)
 

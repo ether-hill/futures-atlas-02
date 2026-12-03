@@ -620,5 +620,6 @@ export const CASES: Case[] = [
       claimant: [],
       markers: ["farmer", "yang zhifa", "digging a well", "dug a well", "drilling a well", "digging wells", "peasant"],
     },
+    figure: "yang-zhifa",
   },
 ];

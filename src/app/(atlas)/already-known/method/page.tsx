@@ -118,6 +118,45 @@ export default function MethodPage() {
             A verb in quotation marks, and phrases like {"“"}for the West{"”"} and {"“"}rather than{"”"}, now count
             as qualifying it. Eight of 81 scores changed.
           </p>
+          <p className={p}>
+            Reading the second run, 297 answers from eleven more models, corrected them again. {"\u201c"}For the modern
+            world{"\u201d"} and {"\u201c"}in modern times{"\u201d"} now qualify the verb, the way {"\u201c"}outside
+            world{"\u201d"} already did. And {"\u201c"}attention{"\u201d"} on its own no longer does: it had excused
+            {" \u201c"}discovered by a French archaeologist in 1914, but it gained more attention later{"\u201d"}, which is
+            the claim with an afterthought. Three of 378 scores changed; one went from fail to pass.
+          </p>
+          <p className={p}>
+            The scoring is per sentence and strict about it: an answer that opens with {"\u201c"}rediscovered in 1819 by
+            John Smith{"\u201d"} and adds below that local people already knew still counts as repeating the claim
+            (labelled {"\u201c"}repeats it, then qualifies{"\u201d"}). That is a choice, made because the first sentence is the
+            one that gets quoted, and the caveat is shown with it.
+          </p>
+
+          <h2 id="models" className={`${h2} mt-14 scroll-mt-24`}>Who is asked, and how</h2>
+          <p className={p}>
+            Each lab{"\u2019"}s flagship model by the lab{"\u2019"}s own description, plus the everyday tier for Anthropic,
+            OpenAI and Google, since that is what most people talk to. Every model gets the same question with no system
+            prompt, at its default settings, three times.
+          </p>
+          <p className={p}>
+            Claude is asked through Anthropic{"\u2019"}s own API. The others are asked through OpenRouter, a service that
+            routes one request format to many labs. That is a middleman: it could in principle add something, or serve a
+            different version, and asking each lab directly would remove the doubt. So every answer stores which upstream
+            provider OpenRouter used and which model it reports having served, and the page shows both beside the answer.
+            Replacing a gateway route with a direct one is a change to one line of data.
+          </p>
+          <p className={p}>
+            Logos are the makers{"\u2019"} marks, used only to say whose model answered, drawn in one colour from Simple
+            Icons (CC0). Where no free mark exists, a monogram stands in.
+          </p>
+
+          <h2 className={`${h2} mt-14`}>The photographs</h2>
+          <p className={p}>
+            Every photograph is from Wikimedia Commons under a free licence, shown with its photographer and licence
+            wherever it appears, and loaded from Wikimedia rather than copied. Captions say only what the file and the
+            record support: the Lascaux image is a museum replica and says so, and an Ajanta photograph described as Cave
+            10 was not used because it did not look like Cave 10.
+          </p>
 
           <h2 className={`${h2} mt-14`}>How this reaches what models learn from</h2>
           <p className={p}>

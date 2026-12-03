@@ -1,6 +1,7 @@
 import { CASES } from "@/data/already-known/cases";
 import { SOURCES } from "@/data/already-known/sources";
 import { RESERVED_SLUGS } from "@/data/already-known/meta";
+import { PHOTOS } from "@/data/already-known/photos";
 
 /**
  * The build check, run from the project layout so a record with a hole in it
@@ -50,6 +51,17 @@ export function integrityProblems(): string[] {
       cited.add(s.sourceId);
       if (!sourceIds.has(s.sourceId)) out.push(`${where} sighting cites missing source "${s.sourceId}"`);
     }
+  }
+
+  for (const [id, p] of Object.entries(PHOTOS)) {
+    if (!p.alt.trim()) out.push(`photo "${id}" has no alt text`);
+    if (!p.credit.trim() || !p.license.trim()) out.push(`photo "${id}" is missing its credit or licence`);
+    if (!/^https:\/\/upload\.wikimedia\.org\//.test(p.src)) out.push(`photo "${id}" is not hot-linked from upload.wikimedia.org`);
+    if (!/^https:\/\/commons\.wikimedia\.org\//.test(p.sourceUrl)) out.push(`photo "${id}" has no Commons file page`);
+  }
+  for (const c of CASES) {
+    if (!PHOTOS[c.slug]) out.push(`case "${c.slug}" has no photo`);
+    if (c.figure && !PHOTOS[c.figure]) out.push(`case "${c.slug}" names a missing figure "${c.figure}"`);
   }
 
   for (const s of SOURCES) if (!cited.has(s.id)) out.push(`source "${s.id}" is cited by nothing`);

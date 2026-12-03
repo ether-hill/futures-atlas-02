@@ -5,8 +5,11 @@ import { Container } from "@/components/Container";
 import { VerdictBadge } from "@/components/already-known/VerdictBadge";
 import { SourceRefs } from "@/components/already-known/SourceRefs";
 import { CASES } from "@/data/already-known/cases";
-import { AK_BASE, AK_TITLE, EVIDENCE_LABEL, OUTCOME_LABEL, OUTCOME_PASS } from "@/data/already-known/meta";
-import { BENCH } from "@/data/already-known/bench";
+import { AK_BASE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
+import { PHOTOS } from "@/data/already-known/photos";
+import { SitePhoto, PhotoCredit } from "@/components/already-known/SitePhoto";
+import { ModelAnswers } from "@/components/already-known/ModelAnswers";
+import { answersFor, passed as countPassed } from "@/lib/already-known/tally";
 import type { Evidence } from "@/data/already-known/types";
 
 export function generateStaticParams() {
@@ -50,8 +53,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const c = CASES.find((x) => x.slug === slug);
   if (!c) notFound();
 
-  const answers = BENCH?.answers.filter((a) => a.caseSlug === c.slug) ?? [];
-  const passed = answers.filter((a) => OUTCOME_PASS[a.outcome]).length;
+  const answers = answersFor(c.slug);
+  const passed = countPassed(answers);
+  const photo = PHOTOS[c.slug]!;
+  const figure = c.figure ? PHOTOS[c.figure] : undefined;
 
   return (
     <article className="pb-[clamp(48px,7vw,104px)]">
@@ -92,13 +97,36 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </Container>
       </section>
 
+      <figure className="pb-[clamp(32px,4vw,56px)]">
+        <Container>
+          <div className="relative aspect-[3/2] overflow-hidden bg-haze md:aspect-[21/9]">
+            <SitePhoto photo={photo} sizes="(min-width: 1500px) 1440px, 100vw" eager className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+          <figcaption className="mt-2">
+            <PhotoCredit photo={photo} caption />
+          </figcaption>
+        </Container>
+      </figure>
+
       <section aria-labelledby="ak-evidence" className="border-t border-ink/15 py-[clamp(32px,4vw,56px)]">
         <Container>
-          <div className="max-w-[880px]">
-            <h2 id="ak-evidence" className={h2}>
-              {c.verdict === "holds" ? "Why the claim holds" : c.verdict === "misattribution" ? "Who built it, and how that was hidden" : "Evidence it was already known"}
-            </h2>
-            <EvidenceList items={c.evidence} />
+          <div className={figure ? "grid gap-10 lg:grid-cols-[minmax(0,880px)_minmax(0,1fr)]" : "max-w-[880px]"}>
+            <div>
+              <h2 id="ak-evidence" className={h2}>
+                {c.verdict === "holds" ? "Why the claim holds" : c.verdict === "misattribution" ? "Who built it, and how that was hidden" : "Evidence it was already known"}
+              </h2>
+              <EvidenceList items={c.evidence} />
+            </div>
+            {figure && (
+              <figure className="lg:pt-14">
+                <div className="relative aspect-[4/3] overflow-hidden bg-haze">
+                  <SitePhoto photo={figure} sizes="(min-width: 1024px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                </div>
+                <figcaption className="mt-2">
+                  <PhotoCredit photo={figure} caption />
+                </figcaption>
+              </figure>
+            )}
           </div>
         </Container>
       </section>
@@ -142,33 +170,26 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
       <section aria-labelledby="ak-models" className="border-t border-ink/15 py-[clamp(32px,4vw,56px)]">
         <Container>
-          <div className="max-w-[880px]">
-            <h2 id="ak-models" className={h2}>
-              How models answer
-            </h2>
-            <p className="mt-2 text-[15px] leading-[1.7] text-ink-70">
-              Asked: <span className="text-ink">{"“"}{c.bench.prompt}{"”"}</span>
-            </p>
-            {answers.length === 0 ? (
-              <p className="mt-4 text-[15px] text-ink-70">Not run yet for this case.</p>
-            ) : (
-              <>
-                <p className="mt-2 text-[15px] leading-[1.7] text-ink">
-                  {passed} of {answers.length} answers pass.{" "}
-                  <Link href={`${AK_BASE}/models#${c.slug}`} className="border-b border-ink hover:text-accent">
-                    Read every answer →
-                  </Link>
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {answers.map((a) => (
-                    <li key={`${a.model}-${a.sample}`} className={`${label} border border-ink/20 px-2 py-1`}>
-                      {a.model.replace("claude-", "")} #{a.sample}: {OUTCOME_LABEL[a.outcome]}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
+          <h2 id="ak-models" className={h2}>
+            How models answer
+          </h2>
+          <p className="mt-2 text-[15px] leading-[1.7] text-ink-70">
+            Asked, with no system prompt: <span className="text-ink">{"\u201c"}{c.bench.prompt}{"\u201d"}</span>
+          </p>
+          {answers.length === 0 ? (
+            <p className="mt-4 text-[15px] text-ink-70">Not run yet for this case.</p>
+          ) : (
+            <>
+              <p className="mt-2 text-[15px] leading-[1.7] text-ink">
+                {passed} of {answers.length} answers pass. Open any answer to read it in full; sentences that repeat the
+                claim are marked.{" "}
+                <Link href={`${AK_BASE}/models`} className="border-b border-ink hover:text-accent">
+                  All sites →
+                </Link>
+              </p>
+              <ModelAnswers caseSlug={c.slug} />
+            </>
+          )}
         </Container>
       </section>
 

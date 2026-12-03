@@ -86,6 +86,19 @@ export interface BenchSpec {
   markers: string[];
 }
 
+/** A photograph from Wikimedia Commons, hot-linked. Credit and licence are rendered with it. */
+export interface Photo {
+  src: string; // 960px thumbnail on upload.wikimedia.org
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  credit: string;
+  license: string;
+  licenseUrl?: string;
+  sourceUrl: string; // the Commons file page
+}
+
 export interface Case {
   slug: string;
   site: string; // the name most English readers know
@@ -110,6 +123,8 @@ export interface Case {
   /** Lowercase strings the text checker treats as a mention of this site. */
   aliases: string[];
   bench: BenchSpec;
+  /** A second photograph for the case page, by key in PHOTOS (the card photo is keyed by slug). */
+  figure?: string;
 }
 
 /* ---------- the benchmark's stored results ---------- */
@@ -132,10 +147,16 @@ export interface BenchAnswer {
   outcome: BenchOutcome;
   /** The rule hits, so the score can be checked against the answer. */
   hits: { framing: string[]; markers: string[] };
+  /** Who actually served it: "Anthropic", or the upstream provider OpenRouter chose. */
+  servedBy?: string;
+  /** The model id the API reports having served. */
+  servedModel?: string;
 }
 
 export interface BenchRun {
-  ranAt: string; // ISO
+  ranAt: string; // ISO, the latest run
+  /** When each model was actually asked: runs merge, so models can differ. */
+  modelRanAt?: Record<string, string>;
   models: string[];
   samples: number;
   answers: BenchAnswer[];
