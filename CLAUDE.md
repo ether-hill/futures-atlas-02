@@ -474,6 +474,42 @@ where the analogy breaks. Draft. Title is `SW_TITLE` in
   was 2 s of blocking time on a throttled phone. Read its comment before
   touching it.
 
+## Already Known (`/already-known`)
+
+A register of archaeology "discovery" claims, each checked against who knew the
+place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`.
+
+- **One record per CLAIM** (`src/data/already-known/cases.ts`): the sentence
+  people publish, a verdict (`erasure` | `misattribution` | `holds`), a
+  rewrite, sourced evidence, `complications`, verbatim `sightings`, `scope`.
+  Most of these errors are framing, not false dates: "recorded in 1914" is
+  true, "discovered in 1914" is the error. **`holds` cases are controls and
+  stay in** (Lascaux, Terracotta Army): a register that can only say "wrong"
+  has decided before looking.
+- **`verified: true` means the stored `quote` was found on the live page** by
+  `node scripts/already-known-sources.mts` (pypdf for PDFs), which also checks
+  every sighting. Set it by hand, only on FOUND. Agent research arrives via a
+  summarising fetch tool, so its "quotes" can be paraphrase: run the checker
+  before trusting any. UNESCO and Britannica 403 automated fetches; the
+  Wayback copy works for UNESCO, not Britannica.
+- **Write the gap down, don't fill it.** Banteay Srei, the case that started
+  the project, turned out weaker than assumed: no source found saying villagers
+  guided the French. The record says so under complications. Same rule for
+  anything we looked for and could not find.
+- `assertIntegrity()` runs in the layout: dangling or uncited source, verified
+  without a quote, no scope/evidence, reserved slug → page and build fail.
+- **The benchmark** (`scripts/already-known-bench.mts`, needs
+  `ANTHROPIC_API_KEY`, run by hand, never in the build) writes a dated snapshot
+  to `bench-results.json`. `--rescore` re-applies `lib/already-known/score.ts`
+  to the stored answers for free. **Read the answers after any rule change**:
+  v1 marked down the answers that pushed back hardest ("the popular claim that
+  it was 'discovered'"); 8 of 81 moved when quoted verbs and hedges became
+  qualifiers. `max_tokens` is 4096 because these models think by default:
+  at 500 a third of answers came back cut off or empty and scored as misses.
+  The headline tally counts erasure questions only.
+- The text checker (`/check`) is pattern matching in the browser, no model and
+  nothing sent anywhere. Its rules are printed on the page from `flag.ts`.
+
 ## Hypothetica Magnifica (`/magnifica`)
 
 Renamed from "Magnifica" (display title only — the slug, URLs and build paths
