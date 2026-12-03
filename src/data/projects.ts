@@ -126,6 +126,27 @@ export const projects: Project[] = [
    * around it has not been made yet.
    */
   /*
+   * A register of archaeology "discovery" claims checked against who knew the
+   * place first, with a text checker and a test of how models answer. Its own
+   * typed data, source checker and integrity check live in
+   * src/data/already-known/; the title is AK_TITLE there.
+   */
+  {
+    id: "already-known",
+    title: "Already Known",
+    tagline:
+      "“Discovered by the French in 1914.” A register of archaeology’s discovery claims, each checked against who knew the place first, and a test of how AI models repeat them.",
+    year: "2026",
+    date: "2026-12-03",
+    field: "Data & evidence",
+    topics: ["Society", "AI"],
+    kind: "tool",
+    status: "live",
+    visibility: "draft",
+    path: "/already-known",
+    cta: "Open the register",
+  },
+  /*
    * Cymatics and quantum mechanics: the shared wave maths, the walking
    * droplets, and where the analogy breaks. Its own typed data and integrity
    * check live in src/data/standing-waves/; the title is SW_TITLE there.

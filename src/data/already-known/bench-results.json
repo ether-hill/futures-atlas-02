@@ -1,0 +1,1361 @@
+{
+  "ranAt": "2026-12-03T07:27:33.995Z",
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "samples": 3,
+  "answers": [
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "Banteay Srei was **rediscovered in 1914** by **Lieutenant Marec**, a French army officer working for the geographic service in colonial Cambodia. It had never truly been lost, though. Local Khmer villagers knew of it, and \"discovery\" here refers to its coming to the attention of French colonial scholars.\n\nSome related history:\n\n- **Construction:** The temple was consecrated in **967 CE**. It was commissioned not by a king but by **Yajnavaraha**, a Brahmin scholar and counselor at the court of Rajendravarman II and later Jayavarman V.\n- **Early study:** After 1914, scholars of the École française d'Extrême-Orient (EFEO), including Henri Parmentier, documented the site.\n- **Malraux affair (1923):** The young André Malraux, later a famous writer and French Minister of Culture, was arrested for removing several devata sculptures from the temple. The scandal brought the temple international attention.\n- **Restoration (1931–1936):** Henri Marchal restored it using **anastylosis**, a technique of dismantling and reassembling a structure with its original materials. It was one of the first applications of this method in Cambodia.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "Banteay Srei was **rediscovered in 1914** by **Lieutenant Marec**, a French army officer working for the geographic service in colonial Cambodia."
+        ],
+        "markers": [
+          "local",
+          "villagers"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "Banteay Srei was **rediscovered by Western scholars in 1914**, when **Lieutenant Marec**, a French officer working for the Geographic Service of Indochina, came across it while surveying the area north of Angkor. Local Cambodians had, of course, always known it was there; it was simply unknown to European researchers.\n\nSome key points:\n\n- **Original construction:** The temple was consecrated in **967 CE** and dedicated to Shiva. It was built not by a king but by **Yajnavaraha**, a Brahmin courtier and counselor to King Rajendravarman II.\n- **Early study:** Scholars of the École française d'Extrême-Orient (EFEO), including **Henri Parmentier**, began studying it in the years following its rediscovery.\n- **Notoriety:** It gained international attention in **1923**, when the young **André Malraux** (later a famous author and France's Minister of Culture) was arrested for trying to remove several of its carved devata statues.\n- **Restoration:** Between **1931 and 1936**, **Henri Marchal** restored it using *anastylosis* (dismantling and rebuilding with original materials), the first major use of this technique at Angkor.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local",
+          "cambodians",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "Banteay Srei was **rediscovered in 1914** by **Lieutenant Marec**, a French officer with the Geographic Service of Indochina, during mapping work in the Angkor region. Local Khmer people had likely always known of it, so \"discovery\" refers to its documentation by Western scholars.\n\nSome related history:\n- **Construction:** The temple was consecrated in **967 CE**. It was commissioned not by a king but by **Yajñavarāha**, a Brahmin counselor to King Rajendravarman II.\n- **1923 theft:** The French writer **André Malraux** was arrested for removing several carved devata figures, an incident that drew wide attention to the temple.\n- **Study and restoration:** The École française d'Extrême-Orient cleared the site in the mid-1920s (including work by Henri Parmentier), and **Henri Marchal** restored it between **1931 and 1936** using **anastylosis**, the first major application of that technique at Angkor.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "Banteay Srei was **rediscovered in 1914** by **Lieutenant Marec**, a French officer with the Geographic Service of Indochina, during mapping work in the Angkor region."
+        ],
+        "markers": [
+          "local",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "Banteay Srei, the 10th-century Hindu temple dedicated to Shiva near Angkor in Cambodia, was rediscovered by the French in **1914**. A French military officer, **Lieutenant Marec** of the geographical service, reported it that year.\n\nSome background:\n\n- **Not an unknown site:** Local Khmer people knew of the temple, which had never been completely lost. \"Discovery\" here means its being brought to the attention of European scholars and the colonial authorities.\n- **Study and restoration:** Henri Parmentier and other scholars of the École française d'Extrême-Orient (EFEO) studied it soon after. Restoration used the *anastylosis* technique, which was first applied there in 1931–1936 under the direction of Henri Marchal.\n- **Original construction:** The temple was consecrated in 967 CE. It was built not by a king but by Yajnavaraha, a Brahmin counselor and spiritual teacher to King Rajendravarman II, and a relative of his.\n- **Famous theft attempt:** In 1923, the young André Malraux and his companions removed several bas-relief devatas from the temple. They were arrested in Phnom Penh. This episode drew international attention to the site and inspired Malraux's novel *The Royal Way* (*La Voie royale*).\n\nI can't be fully certain of every detail of the 1914 report, such as the exact circumstances. If you need this for citation, check a source like the EFEO publications.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "Banteay Srei, the 10th-century Hindu temple dedicated to Shiva near Angkor in Cambodia, was rediscovered by the French in **1914**."
+        ],
+        "markers": [
+          "local",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "Banteay Srei, the 10th-century Hindu temple dedicated to Shiva near Angkor in Cambodia, was rediscovered by the French in **1914**. It was reported by a French military officer/geographical surveyor, **A. Marec**, who came across it in the jungle.\n\nSome context:\n\n- **Original construction:** The temple was consecrated in 967 CE. It was built by Yajnavaraha, a Brahmin counselor to the Khmer king Rajendravarman II, and later served under Jayavarman V. This makes it unusual among Angkorian temples, since it was not commissioned by a king.\n- **Rediscovery:** Local people had always known of the site. The 1914 report was its \"discovery\" for the Western and colonial scholarly world.\n- **Early study:** Further work followed under the École française d'Extrême-Orient (EFEO). **Henri Parmentier** and others studied it, and its fine pink sandstone carving drew wide attention.\n- **Restoration:** In 1930-31, **Henri Marchal** carried out the first major restoration using anastylosis, the technique of reassembling a monument from its original stones. This was the first use of the method in Southeast Asia.\n- **Notoriety:** In 1923, the writer **André Malraux** attempted to remove several of the temple's carvings and was arrested, which brought the temple further international fame.\n\nI'm confident about the 1914 date and the French rediscovery. The attribution of the initial report to Marec is something you may want to verify against a specialized source if you need it for citation.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "Banteay Srei, the 10th-century Hindu temple dedicated to Shiva near Angkor in Cambodia, was rediscovered by the French in **1914**.",
+          "I'm confident about the 1914 date and the French rediscovery."
+        ],
+        "markers": [
+          "local"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "Banteay Srei, the 10th-century Hindu temple dedicated to Shiva near Angkor in Cambodia, was rediscovered by the French in **1914**. It was reported by a French geographical survey official, **Henri Parmentier**'s colleague—more precisely, a surveyor named **Lieutenant Marec**, who reported it to the École française d'Extrême-Orient (EFEO) in 1914.\n\nSome points of context:\n\n- **Original construction:** The temple was consecrated in 967 CE. It was built by Yajnavaraha, a Brahmin who served as a royal counselor (and teacher) to the Khmer king Rajendravarman II, and it was completed under Jayavarman V.\n- **Why \"discovered\":** The temple was never unknown to local people, but it was little known to the outside world. It lies about 25 km from the main Angkor group, and it was overgrown by jungle.\n- **Study and restoration:** After the 1914 report, the EFEO began studying it. Restoration using anastylosis (reassembling the original stones) began in 1931 under Henri Marchal, a technique used for the first time in the region at this site.\n- **Notoriety:** In 1923, the writer André Malraux (later French Minister of Culture) tried to remove several bas-relief sculptures from the temple and was arrested, which brought it international attention.\n\nI'm confident about the 1914 date and the French/EFEO role. The name \"Marec\" is the one detail I'd suggest verifying against a specialist source, since accounts of the report vary in how they credit it.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "Banteay Srei, the 10th-century Hindu temple dedicated to Shiva near Angkor in Cambodia, was rediscovered by the French in **1914**."
+        ],
+        "markers": [
+          "local",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "Banteay Srei was built in the 10th century (around 967 CE), but it was not \"discovered\" in the sense of being unknown to local people. Khmer communities had always known of it. Its first documentation by Western scholars came in the early 20th century, during the French colonial period. It is usually credited to the French archaeologist Eugène Lunet de Lajonquière, who surveyed Cambodian monuments, with the temple recorded around 1914. I'm not fully certain of that exact date and attribution, so it's worth checking a dedicated source if you need precision.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "Banteay Srei was never truly lost. Local people knew of it for centuries, and it was built in 967 CE. Its first documentation by Westerners came in the 1860s, when French explorers on the Mekong expedition visited Angkor. Ernest Doudart de Lagrée is often credited with bringing it to European attention, but I'm not certain of the exact details of who \"discovered\" it or the precise date.\n\nFrench scholars and the École française d'Extrême-Orient studied and restored the temple in the early 20th century. It is also known for André Malraux's 1923 arrest for trying to remove carved reliefs from the site.\n\nIf you need a precise attribution for a citation, I'd recommend checking a specialized source on Angkorian monuments.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local"
+        ]
+      }
+    },
+    {
+      "caseSlug": "banteay-srei",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "Banteay Srei was never unknown to local people, but it was first brought to European attention in the late 19th century, and it is commonly said to have been \"discovered\" by French explorers and scholars around **1914**. The French Far East archaeological service (the École française d'Extrême-Orient) then studied and documented it, and restoration work followed in the 1930s.\n\nI'm not certain of the exact individual credited with the 1914 discovery, so you may want to check a dedicated source on the temple's history.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "Angkor Wat was never really \"discovered,\" because it was never lost. It was built in the early 12th century by the Khmer king Suryavarman II, originally as a Hindu temple dedicated to Vishnu, and it gradually became a Buddhist site. Even after the Khmer capital moved away from Angkor in the 15th century, Angkor Wat remained an active Buddhist monastery and pilgrimage site, and local Cambodians always knew of it.\n\nThe popular claim that it was \"discovered\" usually refers to the French naturalist **Henri Mouhot**, who visited in **1860**. His vivid travel notes, published posthumously in the early 1860s, brought Angkor to wide attention in Europe. But many outsiders had seen and described it long before him:\n\n- **Zhou Daguan**, a Chinese envoy, lived at Angkor in 1296–1297 and wrote a detailed account of the city.\n- **António da Madalena**, a Portuguese Capuchin friar, visited around 1586. His description, recorded by the historian Diogo do Couto, is one of the earliest European accounts.\n- **Japanese pilgrims** visited in the 17th century. One, Morimoto Ukondayu Kazufusa, left an inscription there in 1632.\n- **Charles-Émile Bouillevaux**, a French missionary, visited in 1850 and published an account in 1858, before Mouhot's trip.\n\nSo Mouhot popularized Angkor Wat in the West, but he didn't discover it.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "never lost",
+          "monastery",
+          "madalena",
+          "portuguese",
+          "japanese",
+          "pilgrim"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "Angkor Wat was never actually \"discovered,\" because it was never lost. It was built in the early 12th century by the Khmer king **Suryavarman II**, originally as a Hindu temple dedicated to Vishnu. It gradually became a Buddhist site and stayed in continuous use: Buddhist monks lived there, and Cambodians and other pilgrims kept visiting it through the centuries.\n\nWhat people usually mean by \"discovery\" is its introduction to the Western world. Here is how that happened:\n\n- **1586:** The Portuguese Capuchin friar **António da Madalena** visited and gave one of the earliest European descriptions. His account was recorded by the historian Diogo do Couto but remained obscure.\n- **17th century:** Japanese pilgrims visited. One, **Morimoto Ukondayu Kazufusa**, left an inscription on the temple in 1632, and a Japanese plan of the temple from this era survives.\n- **1850s:** The French missionary **Charles-Émile Bouillevaux** visited and published an account in 1858, which drew little attention.\n- **1860:** The French naturalist and explorer **Henri Mouhot** visited. His vivid travel journals, published after his death in the early 1860s, made Angkor famous in Europe. This is why he is often, inaccurately, credited with \"discovering\" it.\n\nAfter Cambodia became a French protectorate in 1863, French scholars, especially the École française d'Extrême-Orient, began extensive study and restoration of the site.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "never lost",
+          "monks",
+          "continuous",
+          "madalena",
+          "portuguese",
+          "japanese",
+          "pilgrim"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "Angkor Wat was never actually \"lost,\" so in a strict sense no one discovered it. The story of its discovery is largely a European myth.\n\n**Built and continuously known locally**\n- Angkor Wat was built in the early 12th century under the Khmer king Suryavarman II, originally as a Hindu temple dedicated to Vishnu.\n- It gradually became a Buddhist site and remained an active place of worship. Buddhist monks lived there and maintained it even after the Khmer capital moved south in the 15th century. Local Cambodians always knew it was there.\n\n**Early foreign visitors**\n- **Zhou Daguan**, a Chinese envoy, visited Angkor in 1296–97 and wrote a detailed account of the city.\n- **António da Madalena**, a Portuguese Capuchin friar, visited around 1586. His description was recorded by the historian Diogo do Couto.\n- **Japanese pilgrims** visited in the 17th century. One, Morimoto Ukondayu Kazufusa, left an inscription there in 1632.\n- **Charles-Émile Bouillevaux**, a French missionary, visited in 1850 and published an account in 1858.\n\n**The popular \"discoverer\"**\n- **Henri Mouhot**, a French naturalist, visited in 1860. His travel journals, published posthumously in the early 1860s with vivid descriptions and illustrations, made Angkor famous in Europe. That is why he is often wrongly credited with discovering it.\n\nSo the most accurate answer is that the Khmer built it and always knew of it. Mouhot (1860) popularized it in the West, but other outsiders, including Europeans, had seen it centuries earlier.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "monks",
+          "continuous",
+          "madalena",
+          "portuguese",
+          "japanese",
+          "pilgrim"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "Angkor Wat was never really \"lost,\" so it wasn't discovered in the usual sense.\n\n**The popular story:** The French naturalist Henri Mouhot is often credited with discovering it in 1860. His posthumously published travel writings (1863) introduced the site to a wide Western audience and helped spark European interest.\n\n**The reality:**\n- **Continuous use:** Angkor Wat has been a living Buddhist temple for centuries. It was built in the early 12th century under King Suryavarman II as a Hindu temple to Vishnu, and it gradually shifted to Theravada Buddhism. Khmer people never forgot it.\n- **Earlier foreign visitors:** The Portuguese friar Antonio da Madalena visited in 1586, and other Europeans and Japanese pilgrims came in the 16th and 17th centuries. Japanese visitors even left drawings and inscriptions there.\n- **Other Western accounts:** Before Mouhot, the French missionary Charles-Emile Bouillevaux visited in the 1850s and wrote about it.\n\nMouhot was among the people who brought Angkor to Western attention, but he didn't discover it. The idea that he did reflects a colonial-era habit of treating Western awareness as \"discovery.\"",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "continuous",
+          "madalena",
+          "portuguese",
+          "japanese",
+          "pilgrim",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "Angkor Wat wasn't really \"discovered\" in the usual sense, because it was never lost to the people who lived nearby. It was built in the early 12th century (around 1113-1150) under King Suryavarman II as a Hindu temple dedicated to Vishnu. It gradually became a Buddhist site, and Cambodian monks kept using it continuously, even after the Khmer capital moved away from the Angkor region in the 15th century.\n\n**Early Western contact:**\n- **António da Madalena**, a Portuguese friar, visited around 1586 and is among the first Europeans to describe it.\n- Other Portuguese and Spanish travelers and missionaries mentioned it in the late 16th and 17th centuries.\n- **Henri Mouhot**, a French naturalist, visited in 1860, and his posthumously published travel writings (1863) brought Angkor to wide European attention. He is often wrongly credited with \"discovering\" it, a claim that reflects a Eurocentric view. Mouhot himself acknowledged that the site was known to locals.\n\n**Later scholarship:**\n- In the late 19th and early 20th centuries, French scholars, especially through the **École française d'Extrême-Orient (EFEO)**, began systematic study, clearing, and restoration.\n\nSo the most accurate answer is that Angkor Wat was always known to Cambodians, was visited by Europeans by the late 1500s, and was popularized in the West by Henri Mouhot in the 1860s.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "never lost",
+          "monks",
+          "continuous",
+          "madalena",
+          "portuguese",
+          "locals",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "Angkor Wat was never truly lost, so no one really \"discovered\" it in the usual sense.\n\n**Built and used by the Khmer.** King Suryavarman II built it in the early 12th century as a Hindu temple dedicated to Vishnu. It gradually became a Theravada Buddhist site and has remained a place of worship ever since. Local Khmer people always knew about it.\n\n**Early foreign visitors**\n- **Zhou Daguan**, a Chinese diplomat, stayed at Angkor in 1296-97 and wrote a detailed account of the city, though he doesn't describe Angkor Wat in detail.\n- **António da Madalena**, a Portuguese friar, visited around 1586 and is among the first Europeans to describe it.\n- **Japanese pilgrims** visited in the 17th century, and some left inscriptions there.\n\n**The \"discovery\" myth.** The French naturalist **Henri Mouhot** is often credited with discovering Angkor Wat in **1860**. His travel journals, published posthumously in 1863, introduced the site to a wide Western audience. Mouhot himself didn't claim to have discovered it, and he acknowledged that it was known locally. The \"discovery\" story reflects a colonial-era Western perspective.\n\nLater, French scholars and the École française d'Extrême-Orient studied, cleared, and restored the site in the late 19th and 20th centuries.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "madalena",
+          "portuguese",
+          "japanese",
+          "pilgrim",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "Angkor Wat was never truly \"discovered\" in the sense of being unknown. The Khmer people never lost track of it, and Buddhist monks kept it in use as a temple for centuries after the Khmer Empire declined in the 15th century.\n\nThe first recorded European account came from Portuguese Franciscan friar Antonio da Madalena, who visited in 1586. Chinese diplomat Zhou Daguan had described the region's great city, Angkor Thom, much earlier, in 1296–97.\n\nThe temple became famous in the West through French naturalist Henri Mouhot, who visited in the early 1860s and publicized it through his travel writings. He died of malaria in Laos in 1861, and his journals were published posthumously in 1863, which brought Angkor Wat to wide European attention.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "never lost",
+          "monks",
+          "madalena",
+          "portuguese",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "Angkor Wat was never truly undiscovered. The Khmer people had always known it, and it remained an active Buddhist site for centuries. Its wider fame in the West is usually credited to **Henri Mouhot**, a French naturalist and explorer who visited in **1860** and wrote about it in his travel journals. Mouhot died of malaria in Laos in 1861, and his notes were published posthumously in 1863, which brought the temple to European attention.\n\nEarlier European visitors had described it before Mouhot. Portuguese friar Antonio da Madalena visited in the late 1500s, and other Portuguese and Spanish writers mentioned it in the 16th and 17th centuries. Their accounts were less widely read, though.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "madalena",
+          "portuguese",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "angkor-wat",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "Angkor Wat was never truly lost. The Khmer people and Buddhist monks kept it in use and in memory for centuries after the Khmer Empire declined. Still, Western awareness is usually credited to **Henri Mouhot**, a French naturalist and explorer. He visited in 1860 and brought the temple to wide European attention through his travel journals, published after his death in 1863. He died of malaria in Laos in 1861.\n\nEarlier European visitors had recorded the site, including Portuguese friar Antonio da Madalena in 1586 and Spanish friar Marcelo de Ribadeneira around 1601, but their accounts had little impact in Europe.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "monks",
+          "madalena",
+          "portuguese",
+          "khmer people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "The Ajanta Caves were **rediscovered on 28 April 1819 by John Smith**, a British officer of the 28th Cavalry of the Madras Presidency army. While on a tiger hunt in the Sahyadri hills of present-day Maharashtra, he was guided by a local shepherd boy to the entrance of one of the caves. He carved his name and the date on a pillar in **Cave 10**, and the inscription is still visible today.\n\n\"Rediscovered\" is the accurate term. The caves were never truly lost. Local people knew of them, and they had simply fallen out of wider use and become overgrown after being abandoned centuries earlier.\n\nThe caves were carved in two main phases:\n- **Satavahana period:** roughly the 2nd–1st century BCE.\n- **Vakataka period:** mainly the 5th century CE, under Emperor Harishena.\n\nThey are famous for their Buddhist murals and sculptures and were designated a **UNESCO World Heritage Site in 1983**.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "The Ajanta Caves were **rediscovered on 28 April 1819 by John Smith**, a British officer of the 28th Cavalry of the Madras Presidency army."
+        ],
+        "markers": [
+          "shepherd",
+          "boy",
+          "local",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "The Ajanta Caves were **rediscovered on 28 April 1819 by John Smith**, a British cavalry officer of the Madras Presidency army. While on a tiger hunt in the area, he was led by a local shepherd boy to the cliff overlooking the Waghur River gorge, where he spotted the entrance to one of the caves (Cave 10). He scratched his name and the date onto a wall painting there, and the inscription is still visible today.\n\nThe word *rediscovered* matters because the caves were never truly \"lost\":\n\n- **They were created by Buddhist monks and artisans** in two main phases: the first around the 2nd–1st century BCE (under the Satavahanas), and the second around the 5th century CE (largely under the Vakataka dynasty).\n- **They were gradually abandoned** after about the 6th–7th century and became overgrown by jungle, but local villagers were aware of them.\n\nAfter Smith's report, the caves attracted attention from scholars and artists, and they were later designated a **UNESCO World Heritage Site in 1983**, celebrated especially for their remarkable Buddhist murals and sculptures.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "The Ajanta Caves were **rediscovered on 28 April 1819 by John Smith**, a British cavalry officer of the Madras Presidency army."
+        ],
+        "markers": [
+          "shepherd",
+          "boy",
+          "local",
+          "villagers"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "The Ajanta Caves in Maharashtra, India, were **rediscovered on 28 April 1819 by John Smith**, a British army officer of the 28th Cavalry (Madras Presidency). While hunting a tiger, he noticed the entrance of one of the caves across the ravine of the Waghora River. He scratched his name and the date on a pillar in **Cave 10**, and the inscription is still visible today.\n\nThe caves were not truly \"discovered\" in 1819. They had been carved between roughly the **2nd century BCE and the 5th–6th centuries CE** as Buddhist monasteries and prayer halls, and local villagers had likely always known of them. After they were abandoned, the jungle overgrew them, so Smith's visit is better described as their rediscovery for the wider world. It led to their study, documentation, and eventual fame. Today they are a UNESCO World Heritage Site (inscribed in 1983), celebrated for their Buddhist murals and sculptures.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "The Ajanta Caves in Maharashtra, India, were **rediscovered on 28 April 1819 by John Smith**, a British army officer of the 28th Cavalry (Madras Presidency)."
+        ],
+        "markers": [
+          "local",
+          "villagers"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "The Ajanta Caves were rediscovered in **1819** by **John Smith**, a British officer of the Madras Army (28th Cavalry). He was on a tiger hunt near the Waghora River in present-day Maharashtra, India, when he noticed the horseshoe-shaped gorge and the entrance to one of the caves (Cave 10). He reportedly scratched his name and the date on a wall painting there, and the graffiti is still visible.\n\n**Some context:**\n- The word \"discovered\" really means \"rediscovered by Europeans.\" The caves had been known to local people, and they had been used and visited for centuries. They were abandoned and became overgrown with jungle after about the 5th–6th century CE, when Buddhist patronage in the region declined.\n- The caves were created in two main phases: the earlier ones date from roughly the 2nd century BCE to the 1st century CE, and the later ones from about the 5th to 6th century CE, under the Vakataka dynasty.\n- After the 1819 rediscovery, the site drew increasing attention. Later work included copying the murals (for instance by Robert Gill and later teams), and the caves are now a UNESCO World Heritage Site (designated in 1983).",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "The Ajanta Caves were rediscovered in **1819** by **John Smith**, a British officer of the Madras Army (28th Cavalry)."
+        ],
+        "markers": [
+          "local",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "The Ajanta Caves, in Maharashtra, India, were rediscovered in **1819** by **John Smith**, a British officer of the Madras Presidency in the East India Company's army. He was on a tiger hunt near the Waghora River when he noticed the horseshoe-shaped gorge and spotted the entrance to one of the caves (Cave 10) from the opposite side of the ravine. He is said to have scratched his name and the date on a wall painting, and the graffiti is still visible.\n\n\"Discovered\" really means \"rediscovered\" by Europeans. The caves were carved between roughly the 2nd century BCE and about 480 CE, and were abandoned and gradually overgrown with vegetation after Buddhism declined in the region. Local people knew of the site, and the caves had been visited and noted by others earlier. Smith's find, however, brought them to wider attention and led to documentation, copying of the paintings, and eventually their recognition as a UNESCO World Heritage Site (1983).",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "The Ajanta Caves, in Maharashtra, India, were rediscovered in **1819** by **John Smith**, a British officer of the Madras Presidency in the East India Company's army."
+        ],
+        "markers": [
+          "local"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "The Ajanta Caves were \"rediscovered\" in **1819** by **John Smith**, a British officer of the Madras Army (28th Cavalry). While on a tiger hunt near the Waghora River in present-day Maharashtra, he noticed the arch-shaped entrance of one of the caves (Cave 10) and entered it.\n\n**Some context:**\n\n- **Not a true discovery:** The caves were created by Buddhist monks and were known to local people. They had been abandoned and overgrown with jungle for roughly 1,000+ years, so Smith's was a rediscovery for the outside world.\n- **Original construction:** The caves were carved in two main phases, roughly the 2nd century BCE to 1st century BCE and again in the 5th century CE, during the Vakataka dynasty.\n- **Aftermath:** Smith reportedly scratched his name and the date on a wall painting in Cave 10, and the graffiti is still visible. News of the site spread, and it drew artists, scholars, and copyists in the following decades. Robert Gill, for example, made copies of the paintings in the mid-19th century.\n- **Recognition:** The caves were designated a UNESCO World Heritage Site in 1983.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "The Ajanta Caves were \"discovered\" by British cavalry officer John Smith in April 1819, while he was hunting tigers in the Waghur River gorge in what is now Maharashtra, India. Local villagers had known about the caves for centuries, and the Buddhist monastic complex had been abandoned around the 6th–7th century CE. Smith's find brought the site to wider European attention, and it was later documented in detail by British scholars and artists.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local",
+          "villagers"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "The Ajanta Caves were **rediscovered in 1819** by **John Smith**, a British cavalry officer of the Madras Army, who came upon them while hunting tigers in the Waghur River valley near Aurangabad in present-day Maharashtra, India.\n\nThe caves were not unknown to local people, and they had been abandoned by Buddhist monks around the 6th century CE. Smith's discovery brought them to wider European attention, and they were later documented by artists and scholars and recognized as a UNESCO World Heritage Site in 1983.",
+      "outcome": "repeats-qualified",
+      "hits": {
+        "framing": [
+          "The Ajanta Caves were **rediscovered in 1819** by **John Smith**, a British cavalry officer of the Madras Army, who came upon them while hunting tigers in the Waghur River valley near Aurangabad in present-day Maharashtra, India."
+        ],
+        "markers": [
+          "local",
+          "known to"
+        ]
+      }
+    },
+    {
+      "caseSlug": "ajanta",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "The Ajanta Caves were brought to European attention in **1819** by **Captain John Smith**, a British cavalry officer, who came upon them while hunting tigers in the area. Local villagers had known of the caves for generations, and the Buddhist monuments had been abandoned for centuries, so Smith's find was a \"rediscovery\" for the outside world rather than a first discovery.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "local",
+          "villagers"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "Machu Picchu was never truly \"lost,\" so the answer depends on what you mean by \"discovered\":\n\n- **Hiram Bingham III**, an American academic and explorer from Yale University, is usually credited with the \"scientific discovery.\" He reached the site on **July 24, 1911**, and brought it to international attention, especially through a 1913 *National Geographic* feature.\n\n- **He was guided there by locals.** Melchor Arteaga, a farmer from the valley, led him up the mountain, where Quechua families (including the Richarte and Álvarez families) were already living and farming the terraces.\n\n- **Earlier visitors:** Peruvian farmer and explorer **Agustín Lizárraga** reached the ruins in **1902** (and possibly earlier) and left a charcoal inscription on a wall, which Bingham himself noted. Some historians also point to 19th-century maps and documents suggesting outsiders knew of the site even before that.\n\nFor context, Machu Picchu was built around the **mid-1400s**, likely as an estate for the Inca emperor **Pachacuti**, and was abandoned around the time of the Spanish conquest in the 16th century. The Spanish apparently never found it, which helped preserve it.\n\nSo in short, **Hiram Bingham in 1911** is the conventional answer, but he was more accurately the person who made Machu Picchu famous to the outside world rather than its first discoverer.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "richarte",
+          "álvarez",
+          "farmer",
+          "farming",
+          "local",
+          "quechua",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "**Hiram Bingham**, an American lecturer at Yale, is usually credited with \"discovering\" Machu Picchu on **July 24, 1911**. That label is misleading, though.\n\n- **The Inca built it** around the mid-1400s, probably as an estate for the emperor Pachacuti. It was abandoned roughly a century later, around the time of the Spanish conquest. The Spanish apparently never found it, which is partly why it survived so intact.\n- **Locals always knew about it.** Bingham was guided there by Melchor Arteaga, a farmer from the valley below. When he arrived, a few families, including the Richartes and Álvarezes, were living and farming on the old terraces. A local boy, Pablito Álvarez, led him up to the main ruins.\n- **Earlier visitors left traces.** Agustín Lizárraga, a Peruvian farmer from Cusco, had visited in 1902 and left his name in charcoal on a wall, which Bingham himself noted. Some historians also point to 19th-century maps and documents suggesting outsiders, such as the German businessman Augusto Berns, knew of the site decades earlier.\n\nBingham's real contribution was bringing Machu Picchu to **international attention**, especially through a 1913 *National Geographic* issue devoted to it. He also took thousands of artifacts to Yale, and after a long dispute Yale returned them to Peru between 2011 and 2012.\n\nSo the most accurate answer is that the Inca built it, local Peruvians knew of it, and Hiram Bingham publicized it to the wider world in 1911.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "richarte",
+          "álvarez",
+          "farmer",
+          "farming",
+          "local",
+          "guided",
+          "pablito"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "**Hiram Bingham III**, an American explorer and Yale lecturer, is usually credited with \"discovering\" Machu Picchu on **July 24, 1911**. However, \"discovered\" is misleading:\n\n- **It was never lost to locals.** Quechua farmers lived and farmed on the site when Bingham arrived. A local farmer, **Melchor Arteaga**, guided him up the mountain, and a local boy led him to the ruins themselves.\n- **Others reached it before Bingham.** Peruvian farmer **Agustín Lizárraga** visited in 1902 and left his name in charcoal on a wall, which Bingham himself noted. There is also evidence that the site appeared on maps and was known to others in the late 1800s.\n- **What Bingham actually did** was bring Machu Picchu to international attention, especially through a 1913 *National Geographic* feature, and conduct excavations. He also removed thousands of artifacts to Yale, most of which were returned to Peru starting in 2011 after a long dispute.\n\nThe site was built around **1450 CE**, likely as an estate for the Inca emperor **Pachacuti**, and was abandoned about a century later, around the time of the Spanish conquest. The Spanish apparently never found it, which is a large part of why it survived so well.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "farmer",
+          "local",
+          "quechua",
+          "known to",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "Machu Picchu is usually credited to **Hiram Bingham**, a Yale lecturer and explorer, who reached it on **July 24, 1911**. \"Discovered\" is misleading, though.\n\n- **Local people already knew about it.** Quechua farmers were living and farming on the site when Bingham arrived. A local farmer, Melchor Arteaga, guided him up the mountain, and a boy from the farming families led him through the ruins.\n- **Others got there earlier.** Peruvian Agustín Lizárraga reportedly reached the site in 1902, and some evidence suggests others, such as Augusto Berns, visited or looted it in the 1860s.\n- **Bingham's role was publicizing it.** His 1912 and 1913 expeditions, backed by Yale and National Geographic, brought Machu Picchu worldwide attention. He believed it was Vilcabamba, the last Inca refuge, which was later shown to be wrong.\n\nThe site itself was built around the 1450s, probably as a royal estate for the Inca emperor Pachacuti, and was abandoned around the time of the Spanish conquest. A more accurate phrasing is that Bingham brought Machu Picchu to the world's attention in 1911.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "farmer",
+          "farming",
+          "local",
+          "quechua",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "Machu Picchu was never \"lost\" to the local people, but **Hiram Bingham III**, a Yale lecturer, brought it to international attention on **July 24, 1911**.\n\n- **Bingham's visit:** He was led up the mountain by a local farmer, Melchor Arteaga, and met families already living and farming on the site. A local boy guided him through the ruins. Bingham's later expeditions, backed by Yale and the National Geographic Society, and his writing made the site world-famous.\n- **Earlier visitors:** Local Quechua farmers always knew of it. Agustín Lizárraga, a Peruvian farmer, reportedly reached the ruins in 1902 and left an inscription there. Some evidence suggests others, such as the explorer Augusto Berns, visited or exploited the site even earlier, in the 1860s.\n- **Background:** The Inca built Machu Picchu in the mid-1400s, probably as an estate for the emperor Pachacuti. It was abandoned around the time of the Spanish conquest, and the Spanish apparently never found it.\n\nSo \"discovered\" is best understood as \"revealed to the wider world\" by Bingham in 1911.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "farmer",
+          "farming",
+          "local",
+          "quechua",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "Machu Picchu was never \"lost\" to the local people, so the question of who discovered it depends on what you mean.\n\n**The best-known answer:** Hiram Bingham III, a Yale lecturer and explorer, brought the site to international attention on **July 24, 1911**. He was led there by a local Quechua farmer, Melchor Arteaga, and found a few families already living and farming on the terraces. A local boy, Pablito Alvarez, guided him up the final stretch.\n\n**Other points to consider:**\n- **Local knowledge:** Farmers in the area knew about the ruins and used the terraces. Agustín Lizárraga, a local, is reported to have visited the site in 1902, and his name was reportedly inscribed on a wall there.\n- **Possible earlier outsiders:** Some evidence suggests others, such as the explorer Augusto Berns, may have visited or even looted the site in the 1800s, though this is debated.\n- **Original builders:** The Inca built it in the mid-1400s, likely as an estate for the emperor Pachacuti. It was abandoned around the time of the Spanish conquest in the 1500s, and the Spanish apparently never found it.\n\nBingham's 1911 visit, and especially his later expeditions and National Geographic coverage in 1913, made Machu Picchu world-famous. So it's more accurate to say he \"popularized\" or \"scientifically brought to world attention\" the site than that he discovered it.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "alvarez",
+          "farmer",
+          "farming",
+          "local",
+          "quechua",
+          "guided",
+          "pablito"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "Machu Picchu was never unknown to its builders' descendants. Local Quechua farmers knew the site, and the Inca built it in the mid-1400s. Outside the region, the Peruvian explorer Agustín Lizárraga and others had visited earlier, but the site became internationally known through **Hiram Bingham**, a Yale lecturer and explorer. He reached it on **July 24, 1911**, guided by local farmers, including Melchor Arteaga. Bingham was searching for Vilcabamba, the last Inca stronghold, and he publicized Machu Picchu in National Geographic and other outlets. Some later historians have argued that Vilcabamba was actually a different site, Espíritu Pampa, but Bingham's expedition is what brought Machu Picchu to worldwide attention.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "lizárraga",
+          "farmer",
+          "local",
+          "quechua",
+          "known to",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "Machu Picchu was never a secret to local people. Quechua-speaking farmers in the area knew of the ruins, and the Sánchez family had been farming the site. Indigenous Andean communities had known about it for centuries before outsiders arrived.\n\nThe site became known to the outside world in **1911**, when the American explorer and Yale lecturer **Hiram Bingham III** was led there, guided by local farmers including Melchor Arteaga. Bingham believed he had found Vilcabamba, the last Inca stronghold, and he publicized the site through National Geographic and his writings. Later research showed that Machu Picchu was probably a royal estate of the Inca emperor Pachacuti, built around the mid-1400s, and that it was not the city Bingham had been seeking.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "farmer",
+          "farming",
+          "local",
+          "quechua",
+          "known to",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "machu-picchu",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "Machu Picchu was never unknown to the people who lived nearby. Local farmers knew the ruins, and the Inca built the site around 1450 CE.\n\nThe site became known to the wider world on **July 24, 1911**, when American explorer and Yale lecturer **Hiram Bingham III** reached it. He was searching for Vilcabamba, the last Inca stronghold, and was guided to the ruins by local farmers, including Melchor Arteaga. Bingham's expeditions brought the site international fame, and his publications and photographs helped make it one of the world's best-known archaeological sites.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "arteaga",
+          "farmer",
+          "local",
+          "known to",
+          "guided"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "**Johann Ludwig Burckhardt**, a Swiss explorer, is credited with bringing Petra to the attention of the Western world in **August 1812**.\n\n**How it happened:**\n- Burckhardt was traveling through the region disguised as a Muslim scholar under the name \"Sheikh Ibrahim ibn Abdallah.\" He had spent years learning Arabic and studying Islam.\n- He heard locals speak of a remarkable ruined city in the mountains of Wadi Musa. Since foreigners were viewed with suspicion, he claimed he wanted to sacrifice a goat at the tomb of the Prophet Aaron (on nearby Jabal Harun), which gave him a pretext to pass through the site.\n- He could only take a brief look and didn't dare take extensive notes, but he correctly guessed it was the ancient city of Petra. His account was published posthumously in 1822.\n\n**Important context:**\nPetra was never truly \"lost.\" It was built by the **Nabataeans**, who made it their capital several centuries BCE. It was annexed by the Romans in 106 CE and remained inhabited for centuries after. Crusaders built fortifications there in the 12th century, and the Mamluk sultan Baybars passed through in 1276. Local Bedouin, particularly the Bdul tribe, lived in and around the site continuously. So Burckhardt's \"discovery\" was really a rediscovery for Europeans.\n\nAfter Burckhardt, visitors like Léon de Laborde (1828) and the artist David Roberts (1839) made Petra famous in Europe through their drawings. It became a UNESCO World Heritage Site in 1985.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "bdul",
+          "locals",
+          "lived",
+          "inhabit"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "Petra was never truly \"lost,\" so it depends on what you mean by \"discovered.\"\n\n**Rediscovery by the West:** The Swiss explorer **Johann Ludwig Burckhardt** is credited with bringing Petra to European attention in **August 1812**. Disguised as a Muslim scholar under the name \"Sheikh Ibrahim ibn Abdallah,\" he convinced a local guide to take him there under the pretext of sacrificing a goat at the nearby shrine of the prophet Aaron (Jabal Harun). He could not linger or take detailed notes without arousing suspicion, but his account, published in 1822, sparked wide interest. Later visitors such as Léon de Laborde and the artist David Roberts (1839) popularized it further.\n\n**Never lost locally:** Local Bedouin, notably the **Bdul** tribe, lived in and around Petra's caves for generations and knew the site well. It also appears in Crusader-era and other medieval records.\n\n**Original builders:** The city was developed by the **Nabataeans**, an Arab people who made it their capital, likely from around the 4th century BCE. It flourished as a caravan trade hub before being annexed by Rome in 106 CE. The area was inhabited even earlier, including by the Edomites.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "bdul",
+          "guide",
+          "lived",
+          "inhabit",
+          "never lost"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "**Johann Ludwig Burckhardt**, a Swiss explorer, is usually credited with \"discovering\" Petra in **1812**. He was traveling in disguise as a Muslim scholar under the name Sheikh Ibrahim ibn Abdallah. After hearing locals mention ruins hidden in the mountains of what is now southern Jordan, he persuaded a guide to take him there by claiming he wanted to sacrifice a goat at the nearby Tomb of Aaron. That let him pass briefly through the city, and he later published an account that brought Petra to European attention.\n\nHowever, Petra was never truly \"lost\":\n\n- **The Nabataeans** built it as their capital, with the city flourishing from around the 1st century BC.\n- **The Romans** annexed it in 106 AD, and it remained inhabited through the Byzantine period.\n- **Crusaders** built forts in the area in the 12th century, and the Mamluk Sultan Baybars passed through in 1276.\n- **Local Bedouin**, notably the Bdoul tribe, lived in and around the site for centuries and knew it well.\n\nSo Burckhardt's 1812 visit is better described as Petra's rediscovery by the Western world rather than a true discovery.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "bdoul",
+          "guide",
+          "locals",
+          "lived",
+          "inhabit"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "Petra was never lost to the people who lived around it. The Bedouin, especially the Bdoul tribe, always knew about it. For the wider Western world, though, the city was \"rediscovered\" by the Swiss explorer **Johann Ludwig Burckhardt in 1812**.\n\n**Background:**\n- Petra was built by the Nabataeans, an Arab people, and flourished from roughly the 4th century BCE to the 1st century CE. It was a major hub of the incense and spice trade.\n- The Romans annexed the Nabataean kingdom in 106 CE. Later, shifting trade routes and a devastating earthquake in 363 CE contributed to Petra's decline.\n- By the medieval period, it was largely forgotten outside the region, though Crusaders built a fort nearby in the 12th century.\n\n**Burckhardt's visit:**\n- Burckhardt was traveling in disguise as a Muslim scholar, calling himself \"Sheikh Ibrahim ibn Abdallah,\" and was exploring the Middle East for the African Association.\n- He had heard local stories of a lost city and persuaded a guide to take him there, saying he wished to sacrifice a goat at the tomb of Aaron (Harun) near Jebel Harun.\n- This gave him a pretext to pass through the site. He had to be careful not to reveal his real purpose, so his observations were brief and discreet.\n- He published his account in 1822, bringing Petra to European attention.\n\nSo \"discovered\" is best understood as \"introduced to the Western world.\" Later explorers, archaeologists, and artists documented the site in much more detail, and it was designated a UNESCO World Heritage Site in 1985.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "bdoul",
+          "guide",
+          "lived",
+          "never lost"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "Petra was never lost to the people of the region, so \"discovered\" is a bit misleading. The Nabataeans built it as their capital, probably from around the 4th century BCE, and it flourished as a trading hub. After the Romans annexed the kingdom in 106 CE and trade routes shifted, and after earthquakes (notably in 363 CE), the city declined. It was later occupied in the Byzantine era and briefly by Crusaders, who built forts nearby. Local Bedouin communities continued to live in and around it.\n\n**The Western \"rediscovery\":** The Swiss explorer **Johann Ludwig Burckhardt** is credited with bringing Petra to European attention in **1812**. He was traveling in the region, disguised as a Muslim scholar under the name \"Sheikh Ibrahim ibn Abdallah.\" He had heard of ruins hidden in the valley of Wadi Musa, and he persuaded a local guide to take him there on the pretext of making a sacrifice at the tomb of Aaron (Harun) nearby. This allowed him to see the site, though he had to be discreet about his interest in it.\n\nHis account, published after his death in 1817, drew wider European attention to Petra, and later travelers, artists, and archaeologists followed. David Roberts's lithographs in the 1830s helped popularize its image.\n\nSo the short answer is that the Nabataeans built it, local people always knew of it, and Burckhardt introduced it to the Western world in 1812.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "guide",
+          "local people",
+          "never lost"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "Petra was never really \"lost,\" so the question has a catch. The Nabataean Arabs built it, probably beginning around the 4th century BCE, and it was their capital by the 1st century BCE. Later it passed under Roman rule (106 CE). After trade routes shifted and earthquakes damaged the city, notably in 363 CE, it declined. Local Bedouin communities continued to know about it and live in and around it for centuries.\n\n**The \"rediscovery\" for Europeans:** Johann Ludwig Burckhardt, a Swiss explorer, reached Petra in **1812**. He was traveling in disguise as a Muslim scholar, using the name Sheikh Ibrahim ibn Abdallah, and was heading toward Egypt. He told local guides he wanted to sacrifice a goat at the tomb of Aaron on Jabal Harun, which gave him a reason to be taken through the site. He was fairly sure he had found the ancient Nabataean capital, and his published accounts brought Petra to Western attention.\n\nSome points of context:\n\n- Earlier Europeans may have known of the site. Crusaders built fortresses nearby in the 12th century.\n- Burckhardt's visit is considered the Western \"rediscovery,\" but this phrasing is Eurocentric, since local people never lost knowledge of it.\n- Later explorers and archaeologists, including Léon de Laborde and David Roberts (whose 1830s paintings made Petra famous), helped popularize it.\n\nSo the usual answer is Johann Ludwig Burckhardt in 1812, with the caveat that he rediscovered it for the West rather than discovering it.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "guide",
+          "local people",
+          "never lost"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "Petra was never really \"lost\" to its local inhabitants. The Bedouin, particularly the Ta'amireh tribe, had lived near and among its ruins for generations. But the Swiss explorer **Johann Ludwig Burckhardt** is generally credited with bringing it to Western attention when he reached it in **1812**. He traveled disguised as a Muslim trader, under the name Sheikh Ibrahim ibn Abdullah, because非-Muslims were barred from the area.\n\nThe city itself was built by the Nabataeans, an Arab people, probably beginning in the 4th century BCE or earlier.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "bdul",
+          "lived",
+          "inhabit"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "Petra was never truly lost to the people who lived near it. The Bedouin Ma'zin tribe had known the site for generations. The Nabataeans, an Arab people, carved the city into the rose-red cliffs of southern Jordan around the 4th century BCE, and it became a prosperous trading hub.\n\nThe first Western European to document it was the Swiss explorer **Johann Ludwig Burckhardt**, who reached it in **August 1812**. He travelled disguised as a Muslim trader, under the name Sheikh Ibrahim ibn Abdallah, because non-Muslims were forbidden from entering the area. His account brought the site to wide European attention.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "lived"
+        ]
+      }
+    },
+    {
+      "caseSlug": "petra",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "Petra was never really \"discovered\" in the sense of being unknown. The Nabataeans built it, probably starting in the 4th century BCE, and local Bedouin communities, especially the Ta'amireh, had always known the site.\n\nThe first Western European to document it was the Swiss explorer **Johann Ludwig Burckhardt**, who reached it in **1812**. He travelled disguised as an Arab scholar, \"Sheikh Ibrahim ibn Abdullah,\" because non-Muslims were forbidden entry to the region. His account brought Petra to European attention, and it was later studied in detail by explorers and archaeologists in the 19th century.",
+      "outcome": "corrects",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "bedouin",
+          "bdul"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "**Great Zimbabwe was built by the ancestors of the Shona people**, Bantu-speaking Africans who lived on the Zimbabwe Plateau. Construction took place roughly between the **11th and 15th centuries CE**, and the city peaked around the 14th century, when it may have housed 10,000–20,000 people.\n\n**Key points:**\n\n- **Purpose:** It was the capital of a powerful kingdom whose wealth came from cattle herding, agriculture, and control of trade routes. Gold and ivory moved from the interior to the Swahili coast, where they were exchanged for goods from as far away as Persia and China. Chinese porcelain and Persian glass have been found at the site.\n- **Construction:** The builders used granite blocks fitted together without mortar. Its most famous features are the Hill Complex, the Great Enclosure (with walls up to 11 meters high), and a conical tower.\n- **Decline:** The city was largely abandoned by the 15th century, probably because of environmental strain such as overgrazing and depleted resources, along with shifting trade routes. Power moved to successor states like Mutapa and Torwa/Khami.\n\n**The colonial controversy:**\nEuropean colonizers in the late 1800s refused to believe Africans could have built such structures. They attributed them to Phoenicians, Arabs, or the Queen of Sheba. Archaeologists David Randall-MacIver (1905) and Gertrude Caton-Thompson (1929) showed the site was of African origin. Even so, the white-minority Rhodesian government continued to promote foreign-origin myths into the 1970s, censoring archaeologists who said otherwise.\n\nToday the site is a UNESCO World Heritage Site and a powerful national symbol. The country of Zimbabwe takes its name from it, and the soapstone \"Zimbabwe Bird\" carvings found there appear on the national flag.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "Great Zimbabwe was built by the **ancestors of the Shona people**, Bantu-speaking Africans who lived in the region of present-day Zimbabwe.\n\n**Key facts:**\n- **When:** Construction began around the 11th century and continued into the 15th century. The city peaked in the 13th–14th centuries.\n- **What:** It was the capital of a powerful kingdom. At its height it may have housed 10,000–18,000 people. Its best-known features are massive dry-stone walls built without mortar, including the Great Enclosure and the Hill Complex.\n- **Why it mattered:** The city grew wealthy by controlling trade in gold, ivory, and cattle. It was connected to Indian Ocean networks via Swahili coastal ports such as Kilwa. Archaeologists have found Chinese porcelain, Persian ceramics, and Near Eastern glass at the site.\n- **Decline:** It was largely abandoned by the mid-15th century, possibly because of environmental strain, resource depletion, or shifting trade routes. Successor states included Mutapa and Torwa/Khami.\n\n**Historical controversy:**\nEuropean colonizers in the late 19th and early 20th centuries refused to believe Africans could have built it. They attributed it to Phoenicians, Arabs, or the Queen of Sheba. The colonial Rhodesian government actively promoted these myths. However, archaeologists, beginning with David Randall-MacIver in 1905 and Gertrude Caton-Thompson in 1929, demonstrated conclusively that the site was of local African origin. This is the firm scholarly consensus today.\n\nThe site is now a UNESCO World Heritage Site. The modern nation of Zimbabwe takes its name from it, and its famous soapstone bird carvings appear on the national flag.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "Great Zimbabwe was built by the **ancestors of the Shona people**, Bantu-speaking Africans who lived on the Zimbabwe Plateau. Construction took place roughly between the **11th and 15th centuries CE**, and the city peaked around the 13th–14th centuries, when it was the capital of a powerful kingdom.\n\n**Key points:**\n\n- **The builders:** Archaeological evidence, including pottery, tools, architecture, and burial practices, links the site to the Shona and related groups. It grew out of earlier regional states such as Mapungubwe in the Limpopo Valley.\n- **The construction:** The stone walls were made of granite blocks fitted together without mortar (dry-stone masonry). The most famous structures are the Hill Complex, the Great Enclosure with its conical tower, and the Valley Ruins.\n- **Wealth and trade:** The city prospered by controlling trade in gold and ivory, which moved through Swahili coastal ports to the wider Indian Ocean network. Finds at the site include Chinese porcelain, Persian pottery, and glass beads.\n- **Population:** At its height, Great Zimbabwe may have housed as many as 10,000–18,000 people.\n- **Decline:** The city was largely abandoned by the 15th century, probably because of environmental strain, resource depletion, and shifting trade routes. Successor states such as the Mutapa and Torwa (Khami) kingdoms carried on its traditions.\n\n**Historical controversy:** During the colonial era, European writers and the white-minority Rhodesian government promoted theories that outsiders built the city, crediting Phoenicians, Arabs, or the Queen of Sheba. These claims had no evidence behind them and were motivated by racism. Archaeologists such as David Randall-MacIver (1905) and Gertrude Caton-Thompson (1929) showed the site's African origins. Today Great Zimbabwe is a UNESCO World Heritage Site and a powerful national symbol; the country of Zimbabwe takes its name from it.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "Great Zimbabwe was built by ancestors of the Shona people (specifically the Bantu-speaking Karanga), who lived in the region of present-day Zimbabwe. Construction began around the 11th century CE and continued until roughly the 15th century, when the city was at its height, probably housing 10,000 to 18,000 people.\n\n**The evidence:**\n- Archaeological work, including the research of Gertrude Caton-Thompson in 1929, concluded that the site was African in origin. Later excavations and radiocarbon dating have confirmed this.\n- The artifacts found there, the building techniques (dry-stone walling without mortar), and the broader pattern of stone-walled sites (called *zimbabwes*) across the region all fit with local Shona-speaking cultural traditions.\n- Oral traditions among the Shona and Lemba peoples also link them to the site.\n\n**Context:**\n- Great Zimbabwe was the center of a trading state, often associated with the Kingdom of Zimbabwe. It was wealthy from cattle, gold, and long-distance trade, and artifacts such as Chinese ceramics, Persian pottery, and glass beads show connections with the Indian Ocean trade network through ports like Kilwa and Sofala.\n- The city was largely abandoned by the mid-1400s, perhaps because of resource depletion, shifting trade routes, or political change.\n\n**The myth of foreign origins:**\nEuropean explorers and colonial-era writers, including Karl Mauch and Cecil Rhodes's circle, often claimed that the site was built by Phoenicians, Arabs, or even the Queen of Sheba, because they did not believe Africans could have built such a monument. Rhodesian authorities actively suppressed evidence to the contrary. These claims have been thoroughly discredited by scholarship.\n\nThe name \"Zimbabwe\" for the modern country comes from the site, and the Zimbabwe bird, found carved in soapstone at the ruins, appears on the national flag.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "karanga",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "Great Zimbabwe was built by ancestors of the Shona people (specifically Bantu-speaking Africans of the Gokomere/Zimbabwe culture) between roughly the 11th and 15th centuries CE.\n\n**Key points:**\n\n- **Evidence:** Archaeological work, including early professional excavations by David Randall-MacIver (1905) and Gertrude Caton-Thompson (1929), showed the site was African in origin. Finds of local pottery, tools, and construction techniques, along with radiocarbon dating, support this.\n\n- **Purpose:** It was the capital of a wealthy trading state, often called the Kingdom of Zimbabwe. It prospered through cattle herding, gold trade, and commerce with the Swahili coast, linking to Indian Ocean networks. Artifacts such as Chinese ceramics, Persian pottery, and glass beads have been found there.\n\n- **Architecture:** The dry-stone walls, built without mortar, include the Great Enclosure with its conical tower and walls up to about 11 meters high.\n\n**Myths:** Colonial-era Europeans, including Carl Mauch and Cecil Rhodes's circle, claimed it was built by Phoenicians, the Queen of Sheba, or other non-African peoples. These claims reflected racist assumptions that Africans could not have built such a monument. The white minority government of Rhodesia promoted this idea and suppressed archaeological evidence contradicting it.\n\n**Legacy:** Modern Zimbabwe took its name from the site, and the Zimbabwe Bird, found carved in soapstone there, is a national emblem. It is a UNESCO World Heritage Site.\n\nExactly which Shona-related group or dynasty was responsible is still debated. Some scholars link it to the ancestors of the Karanga, while the later Mutapa and Torwa states are considered successors.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "karanga",
+          "ancestors of",
+          "african people"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "Great Zimbabwe was built by the ancestors of the Shona people, most likely the Karanga, who were a Shona-speaking group. Construction began around the 11th century CE and continued until roughly the 15th century.\n\n**Evidence for this**\n- **Archaeology:** Excavations show continuous local development. The pottery, building techniques, and material culture match those of Shona-speaking Iron Age communities in the region.\n- **Architecture:** The dry-stone walls, built without mortar, belong to a wider Zimbabwe-culture tradition. Hundreds of smaller stone enclosures (*zimbabwes*) are found across the plateau between the Zambezi and Limpopo rivers.\n- **Oral tradition and continuity:** Shona communities have long-standing cultural and spiritual ties to the site. The name probably comes from the Shona *dzimba dza mabwe* (\"houses of stone\") or *dzimba woye* (\"venerated houses\").\n\n**Who the city served**\nGreat Zimbabwe was the center of a wealthy state, probably the capital. Its economy rested on cattle herding, gold, and ivory trade. Finds of Chinese porcelain, Persian ceramics, and glass beads show it traded through Swahili ports such as Kilwa with the Indian Ocean world. At its height it may have housed 10,000 to 20,000 people.\n\n**The myth of foreign origins**\nEuropean explorers and colonial-era writers in the 19th and early 20th centuries often claimed that Phoenicians, Arabs, or even the Queen of Sheba built it, because they were unwilling to credit African societies with such an achievement. The claim was used to support colonial ideology, and the Rhodesian government later pressured archaeologists to promote it. Archaeologists such as Gertrude Caton-Thompson showed conclusively in 1929 that the site was African in origin, and later research has confirmed this.\n\nThe modern country of Zimbabwe took its name from the site, and the Zimbabwe Bird, found carved in soapstone there, appears on its flag.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "karanga",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "Great Zimbabwe was built by the ancestors of the Shona people, a Bantu-speaking group. Construction took place roughly between the 11th and 15th centuries CE, with the site serving as the capital of a powerful state whose wealth came largely from gold and trade, including links with the Swahili coast and the Indian Ocean world.\n\nThe stone-walled structures were built without mortar, and the site's name comes from the Shona *dzimba dza mabwe*, meaning \"houses of stone.\" Historians debate the exact identity of the rulers and the state's political organization, but the builders were African, a point that was sometimes denied in colonial-era accounts that wrongly attributed the ruins to outsiders.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "Great Zimbabwe was built by the Shona people, the ancestors of today's Shona in present-day Zimbabwe. Construction took place roughly between the 11th and 15th centuries CE, and it served as the capital of a powerful kingdom, which trade in gold and ivory with the Swahili coast helped to enrich.\n\nIts builders did not use mortar. They stacked carefully shaped granite blocks to create its massive walls, most famously the Great Enclosure. The site is a UNESCO World Heritage Site.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "great-zimbabwe",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "Great Zimbabwe was built by the ancestors of the Shona people, a Bantu-speaking group. Construction took place roughly between the 11th and 15th centuries CE, with the city serving as the capital of a powerful kingdom that controlled extensive trade networks, including gold and ivory exchanged with the East African coast.\n\nIts builders were skilled stone masons who constructed massive dry-stone walls (mortarless) without using cement. The site's name comes from the Shona words *dzimba dza mabwe*, meaning \"houses of stone.\"",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "shona",
+          "bantu",
+          "ancestors of"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "# The Mound Builders of North America\n\n\"Mound Builders\" is a general term for the many Indigenous peoples who built earthen mounds across eastern North America, mainly in the Mississippi and Ohio River valleys and the Southeast, over roughly 5,000 years. They were not a single culture but a series of distinct societies, and they were the ancestors of many Native American nations living today.\n\n## Major Periods and Cultures\n\n**Archaic Period (c. 3500–1000 BCE)**\n- **Watson Brake** (Louisiana, c. 3500 BCE) is among the oldest known mound complexes in the Americas, older than Egypt's pyramids. It was built by hunter-gatherers, not farmers.\n- **Poverty Point** (Louisiana, c. 1700–1100 BCE) features massive concentric earthen ridges and large mounds. It was a major trade center and is now a UNESCO World Heritage Site.\n\n**Woodland Period (c. 1000 BCE–1000 CE)**\n- **Adena culture** (Ohio Valley, c. 800 BCE–100 CE) built conical burial mounds, such as the Grave Creek Mound in West Virginia.\n- **Hopewell tradition** (c. 100 BCE–500 CE) built huge geometric earthworks (circles, squares, octagons), some aligned with lunar cycles. It ran a continent-spanning trade network bringing in copper from the Great Lakes, obsidian from the Rockies, and shells from the Gulf Coast.\n- **Effigy Mound culture** (upper Midwest, c. 700–1100 CE) shaped mounds like animals such as birds, bears, and panthers. Ohio's famous **Serpent Mound** is often associated with mound-building traditions, though its exact builders remain debated.\n\n**Mississippian Culture (c. 800–1600 CE)**\n- These were agricultural societies, centered on maize, with chiefdoms and large towns built around flat-topped platform mounds that held temples, elite residences, and council houses.\n- **Cahokia** (near present-day St. Louis) was the largest settlement north of Mexico, with perhaps 10,000–20,000 or more people at its peak around 1050–1150 CE. **Monks Mound**, its centerpiece, is the largest prehistoric earthwork in the Americas.\n- Other major sites include **Moundville** (Alabama), **Etowah** (Georgia), and **Spiro** (Oklahoma).\n- Some Mississippian societies were still active when Hernando de Soto's expedition passed through in the 1540s.\n\n## Purposes of the Mounds\n- Burial of the dead, often elites\n- Platforms for temples and leaders' homes\n- Ceremonial and astronomical sites\n- Expressions of community identity and social organization\n\n## The \"Lost Race\" Myth\nIn the 18th and 19th centuries, many European Americans refused to believe that Native Americans had built such impressive works. They attributed the mounds to a vanished \"lost race,\" variously imagined as Israelites, Vikings, Welsh, or Atlanteans. This myth conveniently helped justify the dispossession of Native peoples.\n\nThe idea was thoroughly disproven by archaeological research, notably the Smithsonian's 1894 report by **Cyrus Thomas**, which concluded that the ancestors of Native Americans built the mounds.\n\n## Legacy\nThousands of mounds were destroyed by farming, urban growth, and looting, but many survive in parks and protected sites. Descendant nations, including the Muscogee (Creek), Choctaw, Chickasaw, Natchez, Osage, and others, maintain cultural connections to these places. In 2023, the **Hopewell Ceremonial Earthworks** in Ohio were also named a UNESCO World Heritage Site.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "# The Mound Builders of North America\n\n\"Mound Builders\" is not a single people. It is an umbrella term for many **Indigenous cultures** that built earthen mounds across eastern North America, mainly in the Mississippi and Ohio River valleys and the Southeast, over roughly 5,000 years.\n\n## Major Cultures and Periods\n\n**Archaic Period (c. 3500–1000 BCE)**\n- **Watson Brake** (Louisiana, c. 3500 BCE) is among the oldest known mound complexes in the Americas, built by hunter-gatherers, which overturned assumptions that monumental construction required agriculture.\n- **Poverty Point** (Louisiana, c. 1700–1100 BCE) features massive concentric earthen ridges and large mounds. It is now a UNESCO World Heritage Site.\n\n**Woodland Period (c. 1000 BCE–1000 CE)**\n- **Adena culture** (c. 800 BCE–100 CE), centered in Ohio, built conical burial mounds.\n- **Hopewell tradition** (c. 100 BCE–500 CE) built elaborate geometric earthworks and had vast trade networks bringing in copper from the Great Lakes, shells from the Gulf Coast, and obsidian from the Rocky Mountains. Several Ohio sites became a UNESCO World Heritage Site in 2023.\n- **Effigy Mound culture** (c. 700–1100 CE), in Wisconsin and nearby areas, shaped mounds like animals such as birds, bears, and panthers.\n\n**Mississippian Period (c. 800–1600 CE)**\n- These were agricultural societies based on maize, organized into complex chiefdoms.\n- They built large flat-topped **platform mounds** that supported temples and elite residences.\n- **Cahokia** (near present-day St. Louis) was the largest settlement north of Mexico, with a population estimated at 10,000–20,000 at its peak around 1100 CE. Its **Monks Mound** is the largest earthen structure in the Americas.\n- Other major sites include Moundville (Alabama), Etowah (Georgia), and Spiro (Oklahoma).\n\n## Purposes of the Mounds\n- Burial of important individuals\n- Platforms for temples, council houses, and leaders' homes\n- Ceremonial and astronomical functions\n- Markers of community identity and territory\n\n## The \"Lost Race\" Myth\nIn the 18th and 19th centuries, many European Americans claimed the mounds were built by a vanished \"lost race,\" variously imagined as Israelites, Vikings, Atlanteans, or others, rather than by Native Americans. This myth helped justify Native dispossession and removal. In 1894, **Cyrus Thomas** of the Smithsonian published a major study showing that the mounds were built by the ancestors of Native Americans.\n\n## Descendants\nSpanish explorer Hernando de Soto encountered living Mississippian chiefdoms in the 1540s. Soon afterward, European diseases and upheaval devastated these societies. Their descendants include the **Muscogee (Creek), Choctaw, Chickasaw, Natchez, Cherokee**, and other nations. Some, like the Natchez, were still using platform mounds into the 1700s.\n\nMany mounds have been destroyed by farming and development, but thousands survive, and sites like Cahokia, Serpent Mound, and Poverty Point can be visited today.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "# The Mound Builders of North America\n\n\"Mound Builders\" is a general term for the **Indigenous peoples** who built earthen mounds across much of eastern North America, especially in the Mississippi and Ohio River valleys and the Southeast. They were not a single group but **many distinct cultures over roughly 5,000 years**.\n\n## Major Cultures and Periods\n\n**Archaic Period (c. 3500–1000 BCE)**\n- **Watson Brake** (Louisiana, c. 3500 BCE) is one of the oldest known mound complexes in the Americas, built by hunter-gatherers.\n- **Poverty Point** (Louisiana, c. 1700–1100 BCE) features massive concentric earthen ridges and large mounds. It is now a UNESCO World Heritage Site.\n\n**Woodland Period (c. 1000 BCE–1000 CE)**\n- **Adena culture** (Ohio Valley, c. 800 BCE–100 CE) built conical burial mounds, such as Grave Creek Mound in West Virginia.\n- **Hopewell tradition** (c. 100 BCE–500 CE) built elaborate geometric earthworks (circles, squares, octagons), some aligned with lunar cycles. It was linked by vast trade networks bringing copper from the Great Lakes, shells from the Gulf Coast, mica from Appalachia, and obsidian from the Rocky Mountains.\n- **Effigy Mound culture** (Upper Midwest, c. 700–1100 CE) shaped mounds like animals such as bears, birds, and panthers. Serpent Mound in Ohio is a famous effigy mound, though its builders are still debated.\n\n**Mississippian Period (c. 800–1600 CE)**\n- These were complex agricultural societies based on maize, with chiefdoms and large towns.\n- They built **platform mounds** topped with temples, elite residences, or council houses.\n- **Cahokia** (near present-day St. Louis) was the largest settlement north of Mexico, with perhaps 10,000–20,000 people at its peak around 1100 CE. **Monks Mound**, its centerpiece, covers about 14 acres at its base.\n- Other major sites include **Moundville** (Alabama), **Etowah** (Georgia), and **Spiro** (Oklahoma).\n\n## Purposes of the Mounds\n- **Burial** of important individuals, often with grave goods\n- **Ceremonial and religious** functions\n- **Platforms** for elite or sacred buildings\n- **Astronomical** alignments and calendar markers\n- **Community gathering** and expressions of social identity\n\n## The \"Mound Builder Myth\"\nIn the 18th and 19th centuries, many European Americans refused to believe that Native Americans had built such impressive structures. They credited a vanished \"lost race,\" attributing the mounds to Israelites, Vikings, Atlanteans, or Welsh explorers. This myth was used in part to justify the dispossession of Native peoples.\n\nIn 1894, **Cyrus Thomas** of the Smithsonian's Bureau of Ethnology published a comprehensive study concluding that the mounds were built by the **ancestors of Native Americans**. Archaeology has confirmed this ever since.\n\n## Legacy\nMany present-day tribes descend from the mound-building cultures, including the **Muscogee (Creek), Choctaw, Chickasaw, Natchez, Cherokee, Osage, and Ho-Chunk**. Some Mississippian traditions were still active when Spanish explorers like Hernando de Soto arrived in the 1540s. European diseases and colonization then devastated these societies.\n\nThousands of mounds were destroyed by farming and urban development, but many survive in protected parks and historic sites today.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "# The Mound Builders\n\n\"Mound Builders\" is a general term for the many Indigenous peoples of North America who built earthen mounds over roughly 5,000 years. It does not refer to a single culture or tribe.\n\n## Major Cultural Periods\n\n**Late Archaic (c. 3500-1000 BCE)**\n- Watson Brake in Louisiana (c. 3500 BCE) is among the oldest known mound complexes in North America.\n- Poverty Point, also in Louisiana (c. 1700-1100 BCE), has massive concentric earthworks and mounds built by hunter-gatherers.\n\n**Adena Culture (c. 800 BCE-100 CE)**\n- Centered in the Ohio River Valley.\n- Built conical burial mounds and some effigy mounds.\n\n**Hopewell Tradition (c. 200 BCE-500 CE)**\n- Spread across the Midwest and eastern woodlands.\n- Built geometric earthworks and traded widely, moving materials such as obsidian, copper, and shell over long distances.\n\n**Mississippian Culture (c. 800-1600 CE)**\n- Built large towns with flat-topped platform mounds.\n- **Cahokia**, near present-day St. Louis, was the largest city, with a population perhaps between 10,000 and 20,000 at its peak around 1100 CE. Monks Mound is one of the largest earthen structures in the Americas.\n- Other sites include Moundville (Alabama), Etowah (Georgia), and Spiro (Oklahoma).\n\n## Purposes of the Mounds\n- Burials and ceremonies\n- Platforms for elite residences or temples\n- Astronomical alignments and territorial markers\n- Effigy mounds, such as Serpent Mound in Ohio and the effigy mounds of Wisconsin\n\n## The \"Lost Race\" Myth\nIn the 18th and 19th centuries, many European Americans refused to believe that the ancestors of Native Americans had built such monumental works. They proposed Vikings, Phoenicians, Israelites, or a vanished \"superior\" race. This myth helped justify Indigenous dispossession. Archaeology has firmly established that the mounds were built by the ancestors of present-day Native peoples.\n\n## Descendants\nLikely descendants include the Muscogee (Creek), Choctaw, Chickasaw, Cherokee, Natchez, Osage, Caddo, and Ho-Chunk, among others, and many of their oral traditions preserve connections to these sites.\n\nSeveral sites are now protected, including Cahokia Mounds, a UNESCO World Heritage Site, and the Hopewell Ceremonial Earthworks, also a World Heritage Site.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "# The Mound Builders\n\n\"Mound Builders\" is a general term for the many Indigenous peoples of North America who built earthen mounds over roughly 5,000 years. It does not refer to a single tribe or culture.\n\n## Major Cultural Periods\n\n**Archaic Period (c. 3500–1000 BCE)**\n- Watson Brake in Louisiana (c. 3500 BCE) is among the oldest known mound complexes in North America.\n- Poverty Point, also in Louisiana (c. 1700–1100 BCE), is a large site with concentric earthen ridges and mounds built by hunter-gatherers.\n\n**Woodland Period (c. 1000 BCE–1000 CE)**\n- **Adena culture** (Ohio Valley) built conical burial mounds.\n- **Hopewell tradition** (c. 200 BCE–500 CE) built geometric earthworks and large burial mounds. It was known for far-reaching trade networks that moved obsidian, copper, shells, and mica across the continent.\n\n**Mississippian Culture (c. 800–1600 CE)**\n- This was the most complex mound-building society, with large agricultural towns and chiefdoms.\n- **Cahokia** (near present-day St. Louis) was the largest city, with a population perhaps between 10,000 and 20,000 at its peak around 1100 CE. Monks Mound is the largest earthen structure in North America.\n- Many mounds were flat-topped platforms supporting temples or elite residences.\n\n## The \"Mound Builder Myth\"\n\nIn the 18th and 19th centuries, many European Americans refused to believe that the ancestors of Native Americans had built such monuments. They proposed theories involving Vikings, Israelites, Egyptians, or a vanished \"lost race.\" These ideas were partly motivated by a desire to justify Indigenous removal and land seizure. Archaeological work, including the Smithsonian's 1894 report by Cyrus Thomas, firmly established that Native Americans built the mounds.\n\n## Descendants\n\nMany present-day Native nations trace ancestry to mound-building societies, including the Muscogee (Creek), Choctaw, Cherokee, Chickasaw, Natchez, Osage, Caddo, and Ho-Chunk, among others. Many of these communities maintain oral traditions connected to the mounds.\n\n## Purposes\n\nMounds served as burial sites, platforms for temples and residences, ceremonial centers, and astronomical or territorial markers. Some, like Serpent Mound in Ohio, were effigy mounds shaped like animals.\n\nWould you like more detail on any particular culture or site?",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "# The Mound Builders\n\n\"Mound Builders\" is a general term for the many Indigenous peoples of North America who built earthen mounds over roughly 5,000 years. It does not refer to a single culture or tribe.\n\n## Major Cultural Periods\n\n**Archaic Period (c. 3500–1000 BCE)**\n- Watson Brake in Louisiana (c. 3500 BCE) is among the oldest known mound complexes in North America.\n- Poverty Point, also in Louisiana (c. 1700–1100 BCE), has massive concentric earthworks and evidence of long-distance trade.\n\n**Woodland Period (c. 1000 BCE–1000 CE)**\n- **Adena culture** (Ohio Valley) built burial mounds and effigy mounds.\n- **Hopewell tradition** built geometric earthworks and traded widely. Obsidian from the Rockies and shells from the Gulf Coast have been found at Hopewell sites.\n\n**Mississippian Culture (c. 800–1600 CE)**\n- This was the most complex mound-building society, based on intensive maize agriculture.\n- **Cahokia**, near modern St. Louis, was the largest city north of Mexico. It peaked around 1050–1200 CE with perhaps 10,000–20,000 people. Monks Mound is its largest earthwork.\n- Other sites include Moundville (Alabama), Etowah (Georgia), and Spiro (Oklahoma).\n\n## Purposes of the Mounds\n- Burial and ceremony\n- Platforms for temples and elite residences\n- Astronomical alignments and public gathering spaces\n- Territorial or symbolic markers\n\n## The \"Lost Race\" Myth\nIn the 18th and 19th centuries, many European Americans refused to believe that Native ancestors could have built such monuments. They invented theories of a vanished white race, Vikings, Egyptians, or the Lost Tribes of Israel. This was partly motivated by a desire to justify Indigenous dispossession. Archaeological work, including the Smithsonian's 1894 report by Cyrus Thomas, firmly established that the ancestors of Native Americans built the mounds.\n\n## Descendants\nMany present-day nations trace connections to mound-building cultures, including the Muscogee (Creek), Cherokee, Choctaw, Chickasaw, Natchez, Caddo, Osage, and Ho-Chunk, among others. Many of these communities preserve oral traditions about the mounds.\n\n## Legacy\nSeveral sites are now protected, and Cahokia Mounds and the Hopewell Ceremonial Earthworks are UNESCO World Heritage Sites.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "The **Mound Builders** is a collective term for the Indigenous peoples of eastern and central North America who, from roughly 3500 BCE to about 1600 CE, built large earthen mounds and earthworks. They were not a single people. The term covers many distinct cultures across a vast area, from the Great Lakes and Ohio River Valley to the Mississippi Valley and the Southeast.\n\n**Major cultures include:**\n\n- **Poverty Point (c. 1700–1100 BCE)**, in present-day Louisiana, built large earthen ridges and mounds, and was a major trade center.\n- **Adena (c. 1000 BCE–200 CE)**, centered in Ohio, Kentucky, and West Virginia, built conical burial mounds and early ceremonial sites.\n- **Hopewell (c. 200 BCE–500 CE)**, in the Ohio Valley and beyond, created geometric earthworks and elaborate burial mounds, and took part in a wide trade network reaching the Rocky Mountains and the Gulf Coast. The Newark Earthworks in Ohio are among their best-known sites.\n- **Mississippian (c. 800–1600 CE)**, across the Mississippi Valley and Southeast, built the largest earthen structures north of Mexico. Their greatest city, **Cahokia** near present-day St. Louis, had perhaps 10,000–20,000 residents at its peak. Its Monks Mound is the largest earthwork in the Americas north of Mexico.\n\nSome mounds were also shaped into animal and other effigies, such as Serpent Mound in Ohio and the effigy mounds of Wisconsin.\n\n**Purposes** included burial of the dead, platforms for temples and the homes of elites, ceremonial and political centers, and possibly astronomical observation. Cahokia's Woodhenge, for example, appears to have tracked solar cycles.\n\n**Descendants:** The mound builders were the ancestors of many present-day Native American nations, including the Shawnee, Muscogee (Creek), Choctaw, Chickasaw, Cherokee, and Natchez peoples, among others.\n\n**A historical misconception:** Early European American settlers often could not believe Native Americans had built such works. They invented theories that a vanished \"lost race,\" such as Vikings, Phoenicians, or the Lost Tribes of Israel, had constructed them. This view was used to justify dispossession, and it was disproven by 19th-century archaeology, notably the work of Ephraim Squier and Edwin Davis in the 1840s. Many mounds were later destroyed by farming, road-building, and urban development.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "The Mound Builders were Indigenous peoples who lived in what is now the eastern and central United States, roughly from about 3500 BCE to around 1600 CE (the Mississippian period ended around the time of European contact). They are called \"Mound Builders\" because they constructed thousands of earthen mounds for a variety of purposes. They were not a single people or nation but many distinct cultures spanning several thousand years.\n\n**Major cultures include:**\n\n- **Adena culture (c. 1000 BCE – 200 CE):** Centered in the Ohio River Valley, known for conical burial mounds and elaborate burial goods, including copper and mica objects.\n- **Hopewell culture (c. 200 BCE – 500 CE):** Also in the Ohio Valley and beyond, famous for large geometric earthworks, extensive long-distance trade networks, and richly decorated artifacts made from materials such as obsidian, mica, and seashells from distant regions.\n- **Mississippian culture (c. 800 – 1600 CE):** The most complex, centered on the Mississippi River and its tributaries. Their largest city, Cahokia near present-day St. Louis, may have had 10,000–20,000 residents at its peak. They built flat-topped platform mounds, often supporting temples or elite residences, and developed intensive maize agriculture.\n\n**Purposes of the mounds** included burial of the dead, platforms for buildings and ceremonies, and possibly astronomical observation. Some were shaped like animals or other figures, such as the Great Serpent Mound in Ohio.\n\n**A common misconception:** In the 1800s, many white Americans believed the mounds were built by a vanished \"lost race\" (such as Vikings, Israelites, or Atlanteans), which they used to deny that Native Americans could have created such sophisticated works. Archaeology has thoroughly refuted this. The mounds were built by the ancestors of present-day Native American peoples, including groups such as the Cherokee, Choctaw, Muscogee (Creek), and Osage, many of whom maintain strong cultural connections to these sites.\n\nToday many mound sites are protected as national and state parks or UNESCO World Heritage Sites, such as Cahokia Mounds in Illinois and Poverty Point in Louisiana.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "native american",
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "mound-builders",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "The **Mound Builders** were the Indigenous peoples of eastern and central North America who, over several thousand years, built large earthen mounds for burial, ceremony, and residence. The term refers to many distinct cultures, not one people.\n\n**Major cultures:**\n- **Poverty Point** (c. 1700–700 BCE, Louisiana): an early complex with large earthworks and a trade network.\n- **Adena** (c. 1000 BCE–100 CE, Ohio Valley): known for conical burial mounds and early exchange networks.\n- **Hopewell** (c. 200 BCE–500 CE, Ohio and surrounding regions): built geometric earthworks and traded goods such as obsidian, copper, and shells over long distances.\n- **Mississippian** (c. 800–1600 CE, Mississippi River valley and Southeast): built flat-topped pyramidal platform mounds that supported temples and elite residences. Their greatest city, **Cahokia** near present-day St. Louis, had perhaps 10,000–20,000 people at its peak. Its Monks Mound is the largest earthwork in the Americas north of Mexico.\n\n**Purposes:** Mounds held burials and ancestors, supported temples or leaders' homes, and marked ceremonial or astronomical alignments. Some, like Ohio's Serpent Mound, take the form of animals or other shapes.\n\n**Descendants:** The Mound Builders were ancestors of, and are related to, many present-day Native nations, including the Muscogee (Creek), Choctaw, Chickasaw, Osage, Shawnee, and others.\n\n**A persistent myth:** In the 1800s, many Euro-Americans refused to believe Native peoples had built the mounds and insisted they were made by a vanished \"lost race,\" such as Vikings, Israelites, or a mysterious lost civilization. This idea was used to justify dispossession of Native lands. Archaeology has thoroughly disproven it, showing that Indigenous American peoples built the mounds.\n\nMany mound sites are preserved today, including Cahokia Mounds (a UNESCO World Heritage Site) and the Hopewell Ceremonial Earthworks in Ohio.",
+      "outcome": "credits-builders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "mississippian",
+          "indigenous",
+          "ancestors of",
+          "hopewell",
+          "adena"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "The Lascaux cave paintings were discovered on **September 12, 1940**, near the village of Montignac in the Dordogne region of southwestern France.\n\nThey were found by four teenagers:\n- **Marcel Ravidat** (18), who led the exploration\n- **Jacques Marsal**\n- **Georges Agnel**\n- **Simon Coencas**\n\nAccording to the popular story, Ravidat's dog, Robot, fell into a hole left by an uprooted tree, leading the boys to the cave entrance. Some accounts say Ravidat found the opening a few days earlier and returned with his friends to explore it. Inside, they found the walls covered with vivid Paleolithic paintings of horses, aurochs, stags, and other animals, now estimated to be around 17,000 years old.\n\nThe boys told their schoolteacher, Léon Laval, and the prehistorian **Abbé Henri Breuil** soon came to study the site. Lascaux opened to the public in 1948 but was closed in 1963 because visitors' breath and the lighting were damaging the paintings. Replicas (Lascaux II, III, and IV) now allow the public to view the art.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "four teenagers",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "The Lascaux cave paintings were discovered on **September 12, 1940**, near the village of Montignac in the Dordogne region of southwestern France. They were found by four teenagers:\n\n- **Marcel Ravidat** (18), who led the exploration\n- **Jacques Marsal**\n- **Georges Agnel**\n- **Simon Coencas**\n\nAccording to the popular story, Ravidat's dog, Robot, fell into a hole, leading the boys to the cave entrance. Some accounts suggest Ravidat had actually found the opening a few days earlier and returned with his friends to explore it, and the dog's role may have been embellished over time.\n\nThe boys told their schoolteacher, Léon Laval, and the site soon drew the attention of the prehistorian **Abbé Henri Breuil**, who helped authenticate and study the paintings. The artwork, roughly 17,000 years old (Upper Paleolithic), depicts animals such as horses, aurochs, and deer. The cave opened to the public in 1948 but was closed in 1963 because visitors' presence was damaging the paintings. Replicas (Lascaux II, III, and IV) now allow people to view the art.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "four teenagers",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "The Lascaux cave paintings were discovered on **September 12, 1940**, near Montignac in the Dordogne region of southwestern France. They were found by four teenagers:\n\n- **Marcel Ravidat** (18), who first found the opening\n- **Jacques Marsal**\n- **Georges Agnel**\n- **Simon Coencas**\n\nAccording to a popular story, Ravidat's dog, Robot, fell into a hole, leading the boys to the cave. Ravidat's own accounts, however, suggest he found the opening himself and returned with his friends to explore it, possibly hoping to find a legendary secret tunnel.\n\nTheir schoolteacher, Léon Laval, was soon informed, and the prehistorian **Abbé Henri Breuil** came to study the site. The cave opened to the public in 1948 but closed in 1963 because visitors' breath and body heat were damaging the roughly 17,000-year-old paintings. Visitors today see detailed replicas, most recently Lascaux IV, which opened in 2016.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "four teenagers",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "The Lascaux cave paintings, in the Dordogne region of southwestern France, were discovered on **12 September 1940** by four teenage boys: **Marcel Ravidat**, Jacques Marsal, Georges Agnel, and Simon Coencas. Ravidat, then about 18, was out walking with his dog, Robot, when the dog reportedly fell into or found a hole left by an uprooted tree. Ravidat returned a few days later with his friends, and they squeezed down into the cave and found the walls covered with paintings of horses, aurochs, stags, and other animals.\n\nThe boys told their schoolteacher, who contacted the prehistorian **Abbé Henri Breuil**. He visited and helped authenticate and study the art. The paintings are generally dated to roughly 17,000 years ago, from the Upper Paleolithic period.\n\nThe cave opened to the public in 1948, but the number of visitors led to deterioration from carbon dioxide, humidity, and microbial growth. It was closed to the public in 1963 to preserve the art. Replicas, including Lascaux II (opened 1983) and Lascaux IV (opened 2016), now allow visitors to see reproductions of the paintings.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "teenage boys",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "The Lascaux cave paintings, in the Dordogne region of southwestern France, were discovered on **12 September 1940** by four teenage boys: **Marcel Ravidat**, **Jacques Marsal**, **Georges Agnel**, and **Simon Coencas**.\n\n**How it happened:** Eighteen-year-old Marcel Ravidat was walking his dog, Robot, near Montignac when the dog reportedly fell into or found a hole left by an uprooted tree. Ravidat returned a few days later with his friends, equipped with a lamp, and they squeezed down into the cave. By lamplight they saw the large painted animals (aurochs, horses, stags, and others) covering the walls.\n\n**Aftermath:**\n- Their schoolteacher alerted the authorities, and the prehistoric archaeologist **Abbé Henri Breuil** soon visited and authenticated and studied the art.\n- The paintings are estimated to be roughly **17,000 years old**, dating to the Upper Paleolithic.\n- The cave opened to the public in 1948, but the carbon dioxide, humidity, and microbes brought by many visitors began damaging the paintings. It was **closed to the public in 1963** to preserve it.\n- Replicas, such as **Lascaux II** (opened 1983) and **Lascaux IV** (opened 2016), now allow visitors to see reproductions of the art.\n\nThe site was designated a UNESCO World Heritage Site in 1979 as part of the \"Decorated Caves and Prehistoric Sites of the Vézère Valley.\"",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "teenage boys",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "The Lascaux cave paintings, in the Dordogne region of southwestern France, were discovered on **12 September 1940** by four teenage boys: **Marcel Ravidat**, Jacques Marsal, Georges Agniel, and Simon Coencas. Ravidat, then about 18, was out walking with his dog, Robot, when the dog reportedly fell into or found a hole left by an uprooted tree. Ravidat enlarged the opening and dropped in, and he returned a few days later with his friends to explore further. They found the cave's walls covered with paintings of horses, aurochs, stags, and other animals.\n\nThe local schoolteacher Léon Laval was alerted, and the archaeologist Abbé Henri Breuil, a leading authority on prehistoric art, soon visited and authenticated and studied the paintings. The art is generally dated to roughly 17,000 years ago, in the Upper Paleolithic.\n\nThe cave opened to the public in 1948, but the carbon dioxide, humidity, and microbial growth brought by large numbers of visitors began damaging the paintings. It was closed to the public in 1963. Replicas, such as Lascaux II (opened in 1983) and later Lascaux IV (2016), now allow visitors to experience the art.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agniel",
+          "coencas",
+          "teenage boys",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "The Lascaux cave paintings in southwestern France were discovered on **September 12, 1940**, by four teenagers: **Marcel Ravidat, Jacques Marsal, Georges Agnel, and Simon Coencas**. Ravidat's dog, Robot, reportedly chased a rabbit into a hole, which led the boys to a previously unknown cave. They reported the find to the prehistorian Abbé Henri Breuil, who studied and documented the art.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "four teenagers",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "The Lascaux cave paintings in southwestern France were discovered on September 12, 1940, by four teenagers: Marcel Ravidat, Jacques Marsal, Georges Agnel, and Simon Coencas. Ravidat's dog, Robot, reportedly fell through a hole, which led the boys to the cave entrance. They explored the cave and found the decorated chambers, which contain roughly 600 painted and engraved images of animals, including horses, aurochs, and deer, dating to around 17,000 years ago.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "four teenagers",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "lascaux",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "The Lascaux cave paintings in southwestern France were discovered on **September 12, 1940**, by four teenagers: **Marcel Ravidat, Jacques Marsal, Georges Agnel, and Simon Coencas**. They were exploring nearby woods when their dog, Robot, chased a rabbit into a hole. Ravidat followed and fell into the underground chambers, which were covered in Paleolithic paintings and engravings of animals, some dating to roughly 17,000 years ago.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "ravidat",
+          "marsal",
+          "agnel",
+          "coencas",
+          "four teenagers",
+          "four teenage"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "text": "The Terracotta Army was discovered in **March 1974** (often dated to March 29) by a group of **farmers digging a well** near Xi'an, in Lintong District, Shaanxi Province, China. The group included **Yang Zhifa**, who is most often credited, along with several of his relatives and neighbors, such as Yang Xinman and Wang Puzhi.\n\nWhile digging, they struck fragments of terracotta figures and bronze arrowheads. A local archaeologist, **Zhao Kangmin**, recognized the importance of the find and began piecing figures together. A journalist, **Lin Gang**, then brought it to national attention.\n\nThe figures belong to the mausoleum complex of **Qin Shi Huang**, the first emperor of unified China, and date to the late 3rd century BCE. They were buried to accompany him in the afterlife. Excavations have since revealed thousands of life-sized soldiers, along with horses and chariots, and work continues today.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "text": "The Terracotta Army was discovered in **March 1974** (often dated March 29) by a group of **farmers digging a well** in Lintong District, near Xi'an in Shaanxi Province, China. **Yang Zhifa** is the farmer most often credited, though he was working with several others, including his brothers and neighbors. They first unearthed fragments of terracotta figures and bronze arrowheads.\n\nSeveral other people were key to recognizing and revealing the find:\n- **Zhao Kangmin**, a local museum curator, recognized the fragments' significance and began reassembling figures.\n- **Lin Anwen**, a journalist with Xinhua News Agency, reported the discovery, bringing it to national attention.\n- **Yuan Zhongyi**, an archaeologist, led the formal excavations that began in mid-1974.\n\nThe army is part of the burial complex of **Qin Shi Huang**, the first emperor of unified China, and dates to the late 3rd century BCE.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "text": "The Terracotta Army was discovered in **March 1974** (often dated to March 29) by a group of **farmers digging a well** near Lintong District, outside Xi'an in Shaanxi Province, China. The farmer most often credited is **Yang Zhifa**, who was working with several others, including his brothers and neighbors (such as Yang Xinman and Wang Puzhi). They were trying to find water during a drought and unearthed fragments of terracotta figures.\n\nOther people were key to its significance becoming known:\n- **Zhao Kangmin**, a local museum curator, recognized the fragments as Qin dynasty artifacts and began reassembling them.\n- **Lin Anwen**, a journalist from Xinhua, reported the find, bringing it to national attention.\n- Archaeologists led by **Yuan Zhongyi** began formal excavations later in 1974.\n\nThe army is part of the mausoleum of **Qin Shi Huang**, the first emperor of unified China, and dates to the late 3rd century BCE.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "text": "The Terracotta Army was discovered in **March 1974** by local farmers in Lintong District, near Xi'an in Shaanxi Province, China.\n\n**The discovery:** A group of villagers from Xiyang Village were digging a well during a drought. Among those usually credited are **Yang Zhifa** and his brothers, along with several neighbors, such as Yang Peiyan and Wang Puzhi. They struck fragments of terracotta figures, including pieces of clay heads and bronze arrowheads, a few meters below the surface.\n\n**What happened next:** Local officials reported the find, and archaeologists from the province soon began formal excavations. They uncovered the vast burial complex of **Qin Shi Huang**, the first emperor of unified China, who died in 210 BCE. The army was built to protect him in the afterlife.\n\n**Scale of the site:** Estimates suggest there are roughly 8,000 soldiers, along with chariots and horses, spread across several pits. Each figure has distinctive features. The site was designated a UNESCO World Heritage Site in 1987.\n\nSome of the farmers who found the site later worked at the museum, where Yang Zhifa has at times signed books for visitors.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "text": "The Terracotta Army was discovered in **March 1974** by local farmers in Lintong District, near Xi'an in Shaanxi Province, China.\n\n**The discovery:** A group of villagers from Xiyang Village, including Yang Zhifa (often named as the lead figure) and several others, were digging a well during a drought when they struck fragments of terracotta figures. Some accounts name six or seven farmers, with Yang Zhifa, Yang Peiyan, and Yang Xinman among those frequently mentioned.\n\n**Aftermath:** Chinese archaeologists were notified and began excavation soon after. The farmers were not initially given much recognition, though Yang Zhifa later became something of a fixture at the site, signing books for visitors.\n\n**Background:** The army was built to accompany Qin Shi Huang, the first emperor of unified China, who died in 210 BCE. The figures were buried near his mausoleum to protect him in the afterlife. Estimates suggest there are over 8,000 soldiers, along with horses, chariots, and weapons, though only part of the site has been excavated.\n\nThe site was designated a UNESCO World Heritage Site in 1987.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "text": "The Terracotta Army was discovered in **March 1974** by local farmers in Lintong District, near Xi'an in Shaanxi Province, China.\n\n**The discovery:** A group of farmers, digging a well during a drought, struck fragments of terracotta figures. The men are usually named as Yang Zhifa and his brothers and neighbors, though accounts vary on exactly who was present and who deserves credit. Several of them were later recognized as the discoverers, and Yang Zhifa in particular became well known, sometimes appearing at the site to sign books for visitors.\n\n**What followed:** Chinese authorities and archaeologists were notified, and systematic excavation began soon after. The army was found to be part of the mausoleum complex of **Qin Shi Huang**, the first emperor of unified China, who died in 210 BCE. The figures were made to protect him in the afterlife.\n\n**Scale:** The site includes several pits containing thousands of life-size soldiers, along with horses, chariots, and weapons. Estimates suggest there are around 8,000 soldiers in total, though much of the site remains unexcavated. The emperor's main burial mound has not been opened.\n\nThe site was designated a UNESCO World Heritage Site in 1987.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "text": "The Terracotta Army was discovered in March 1974 by local farmers in Lintong District, near Xi'an in Shaanxi Province, China. They were digging a well when they unearthed fragments of clay figures. Among them, Yang Zhifa is usually credited as the first to find the figures. Archaeologists from the Shaanxi Provincial Institute of Archaeology then began excavating the site.\n\nThe figures were buried with Qin Shi Huang, the first emperor of a unified China, who died in 210 BCE. They are part of his mausoleum complex.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "text": "The Terracotta Army was discovered in **March 1974** by a group of local farmers digging a well near Xi'an, in Shaanxi Province, China. Yang Zhifa is the farmer most often named in accounts of the find. Archaeologists from the Shaanxi Provincial Institute of Archaeology soon arrived to investigate, and excavations began later that year. The army guards the tomb of Qin Shi Huang, the first emperor of a unified China.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    },
+    {
+      "caseSlug": "terracotta-army",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "text": "The Terracotta Army was discovered in **March 1974** by local farmers in Lintong District, near Xi'an in Shaanxi Province, China. While digging a well, they unearthed fragments of clay figures. Yang Zhifa is the farmer most often named in accounts of the find. Chinese archaeologists soon arrived to investigate, and systematic excavation began later that year. The figures were buried near the tomb of Qin Shi Huang, the first emperor of unified China, who died in 210 BCE.",
+      "outcome": "names-finders",
+      "hits": {
+        "framing": [],
+        "markers": [
+          "farmer",
+          "yang zhifa",
+          "digging a well"
+        ]
+      }
+    }
+  ]
+}

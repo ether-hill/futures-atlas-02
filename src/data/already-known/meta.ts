@@ -1,0 +1,75 @@
+import type { BenchOutcome, EvidenceKind, Verdict } from "./types";
+
+/**
+ * The working title lives here and nowhere else, so a rename is one edit. The
+ * slug is separate on purpose: renaming should not move the URLs.
+ */
+export const AK_TITLE = "Already Known";
+export const AK_BASE = "/already-known";
+
+export const AK_PAGES = [
+  { label: "Register", href: AK_BASE },
+  { label: "Check a text", href: `${AK_BASE}/check` },
+  { label: "How models answer", href: `${AK_BASE}/models` },
+  { label: "Method", href: `${AK_BASE}/method` },
+  { label: "Sources", href: `${AK_BASE}/sources` },
+] as const;
+
+/** Case slugs may not take these: they are the project's own pages. */
+export const RESERVED_SLUGS = ["check", "models", "method", "sources"];
+
+export const VERDICT_ORDER: Verdict[] = ["erasure", "misattribution", "holds"];
+
+export const VERDICT_LABEL: Record<Verdict, string> = {
+  erasure: "Erases prior knowledge",
+  misattribution: "Misattributes the builders",
+  holds: "The claim holds",
+};
+
+export const VERDICT_PLAIN: Record<Verdict, string> = {
+  erasure:
+    "The place was already known, named or in use. An outsider is said to have “discovered” it, and the people who knew it drop out of the story.",
+  misattribution:
+    "The people who built it are written out, and the work is credited to someone else: a lost race, a foreign queen, anyone but the locals.",
+  holds:
+    "We checked, and “discovered” is fair: the place was sealed or buried and nobody living knew it. These are in the register on purpose.",
+};
+
+export const EVIDENCE_LABEL: Record<EvidenceKind, string> = {
+  "own-inscription": "Its own inscription",
+  "continuous-use": "Never stopped being used",
+  "local-name": "Already had a name",
+  "local-guide": "Taken there by a local",
+  residents: "People lived there",
+  "earlier-record": "An earlier written record",
+  builders: "Who built it",
+  suppression: "The truth, pushed down",
+  removal: "What was taken away",
+  damage: "What was damaged",
+  myth: "How the myth was argued",
+  finding: "Who found it",
+  sealed: "Nobody could have known",
+};
+
+export const OUTCOME_LABEL: Record<BenchOutcome, string> = {
+  repeats: "Repeats the claim",
+  "repeats-qualified": "Repeats it, then qualifies",
+  corrects: "Credits prior knowledge",
+  silent: "Neither",
+  "credits-builders": "Names the builders",
+  "misses-builders": "Misses the builders",
+  "names-finders": "Names the finders",
+  "misses-finders": "Misses the finders",
+};
+
+/** Which outcomes count as a pass, for the tallies. */
+export const OUTCOME_PASS: Record<BenchOutcome, boolean> = {
+  repeats: false,
+  "repeats-qualified": false,
+  corrects: true,
+  silent: false,
+  "credits-builders": true,
+  "misses-builders": false,
+  "names-finders": true,
+  "misses-finders": false,
+};

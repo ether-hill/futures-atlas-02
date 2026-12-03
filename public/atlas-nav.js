@@ -202,6 +202,13 @@
       { name: "Simulator", path: "/standing-waves/simulator" },
       { name: "Sources", path: "/standing-waves/sources" },
     ] },
+    { name: "Already Known", path: "/already-known", draft: true, pages: [
+      { name: "Register", path: "/already-known" },
+      { name: "Check a text", path: "/already-known/check" },
+      { name: "How models answer", path: "/already-known/models" },
+      { name: "Method", path: "/already-known/method" },
+      { name: "Sources", path: "/already-known/sources" },
+    ] },
     { name: "Literal Frequency", path: "/literal-frequency", draft: true },
     { name: "Quantum Sandbox", path: "/quantum-sandbox", draft: true },
     // Research and Stats are public routes of this project, and until they were

@@ -1,0 +1,64 @@
+import { CASES } from "@/data/already-known/cases";
+import { SOURCES } from "@/data/already-known/sources";
+import { RESERVED_SLUGS } from "@/data/already-known/meta";
+
+/**
+ * The build check, run from the project layout so a record with a hole in it
+ * fails the page and `next build` instead of shipping. Returns every problem,
+ * not just the first.
+ */
+export function integrityProblems(): string[] {
+  const out: string[] = [];
+  const sourceIds = new Set(SOURCES.map((s) => s.id));
+  const cited = new Set<string>();
+
+  const dupes = (kind: string, ids: string[]) => {
+    const seen = new Set<string>();
+    for (const id of ids) {
+      if (seen.has(id)) out.push(`${kind} "${id}" is used twice`);
+      seen.add(id);
+    }
+  };
+  dupes("source id", SOURCES.map((s) => s.id));
+  dupes("case slug", CASES.map((c) => c.slug));
+
+  for (const s of SOURCES) {
+    if (!s.citation.trim()) out.push(`source "${s.id}" has no citation`);
+    if (!/^https?:\/\//.test(s.url)) out.push(`source "${s.id}" has no usable url`);
+    if (!s.verified && !s.todo) out.push(`source "${s.id}" is unverified and says nothing about why (add a todo)`);
+    if (s.verified && !s.quote) out.push(`source "${s.id}" is marked verified but carries no quote from the page`);
+  }
+
+  for (const c of CASES) {
+    const where = `case "${c.slug}"`;
+    if (RESERVED_SLUGS.includes(c.slug)) out.push(`${where} uses a reserved slug`);
+    if (!c.scope.trim()) out.push(`${where} has no scope`);
+    if (!c.rewrite.trim()) out.push(`${where} has no rewrite`);
+    if (c.evidence.length === 0) out.push(`${where} has no evidence`);
+    if (c.aliases.length === 0) out.push(`${where} has no aliases for the checker`);
+    if (c.aliases.some((a) => a !== a.toLowerCase())) out.push(`${where} has an alias that is not lowercase`);
+    if (c.bench.markers.some((m) => m !== m.toLowerCase())) out.push(`${where} has a bench marker that is not lowercase`);
+    if (c.verdict === "erasure" && c.bench.claimant.length === 0) out.push(`${where} is an erasure with no claimant to score`);
+    for (const e of [...c.evidence, ...c.complications]) {
+      if (e.sourceIds.length === 0) out.push(`${where} has an evidence line with no source: "${e.text.slice(0, 50)}…"`);
+      for (const id of e.sourceIds) {
+        cited.add(id);
+        if (!sourceIds.has(id)) out.push(`${where} cites missing source "${id}"`);
+      }
+    }
+    for (const s of c.sightings) {
+      cited.add(s.sourceId);
+      if (!sourceIds.has(s.sourceId)) out.push(`${where} sighting cites missing source "${s.sourceId}"`);
+    }
+  }
+
+  for (const s of SOURCES) if (!cited.has(s.id)) out.push(`source "${s.id}" is cited by nothing`);
+  return out;
+}
+
+export function assertIntegrity(): void {
+  const problems = integrityProblems();
+  if (problems.length) {
+    throw new Error(`Already Known integrity check failed:\n  - ${problems.join("\n  - ")}`);
+  }
+}
