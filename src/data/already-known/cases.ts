@@ -540,6 +540,275 @@ export const CASES: Case[] = [
   },
 
   {
+    slug: "khajuraho",
+    site: "Khajuraho",
+    names: [
+      { name: "Khajrao", note: "the name Burt heard from a palanquin bearer, as he wrote it in his 1839 journal" },
+      { name: "Kajurdhah", note: "al-Biruni's name for it in 1022, as Cunningham reads him" },
+    ],
+    country: "India",
+    builtBy: "The Chandela dynasty (UNESCO: ruled the region in the 10th and 11th centuries CE)",
+    builtWhen: "10th–11th centuries CE",
+    verdict: "erasure",
+    claim: "The Khajuraho temples were lost, overgrown by jungle, until the British officer T. S. Burt rediscovered them in 1838.",
+    finding:
+      "Burt's own journal says he first heard of the place from a palanquin bearer, that a village lay beyond the temples, and that the Rajah in whose territory they stood sent to ask him to call. Thirty years later Cunningham counted 162 houses in the village and thousands of pilgrims at the Shivaratri fair, and could not get into a whitewashed temple still in use. What Burt did was visit one group of seven temples, copy an inscription and publish an account. The jungle is real, in Burt's own words, and \"overgrown\" is the half of the claim that survives; \"lost\" and \"rediscovered\" are the half that does not.",
+    rewrite:
+      "In 1838 the British officer T. S. Burt, who had heard of the place from a palanquin bearer, visited the western group of Khajuraho temples, copied a Chandela inscription and described them in the Journal of the Asiatic Society of Bengal. A village stood beside the temples and the local Rajah's territory held them, jungle had crept over parts of the site, and by the 1860s thousands of pilgrims came to a Shivaratri fair there. The Chandela dynasty built the temples in the 10th and 11th centuries.",
+    evidence: [
+      {
+        kind: "builders",
+        date: "10th–11th centuries CE",
+        text: "UNESCO attributes the temples to the Chandela dynasty, who ruled the region in the 10th and 11th centuries CE.",
+        sourceIds: ["unesco-khajuraho"],
+      },
+      {
+        kind: "local-guide",
+        date: "1838",
+        text: "Burt writes that on his return trip to Saugor he heard, from a palanquin (\"palky\") bearer, of the wonders of Khajrao. The bearer named the place and stated how many daily stages it lay from Saugor. Burt does not say the bearer came from Khajuraho, or that anyone led him there.",
+        sourceIds: ["burt-1839-bearer"],
+      },
+      {
+        kind: "residents",
+        date: "1838",
+        text: "Burt says the temples lie some distance from the village, which lies beyond them, and that jungle hid the village from view so he did not see it. So by his own account a village stood beside the temples when he arrived.",
+        sourceIds: ["burt-1839-village"],
+      },
+      {
+        kind: "local-guide",
+        date: "1838",
+        text: "After breakfast Burt asked for ancient inscriptions and a nearby temple was \"immediately pointed out\" as having one. He does not say by whom; the plain reading is that someone on the spot knew where it was.",
+        sourceIds: ["burt-1839-pointed"],
+      },
+      {
+        kind: "residents",
+        date: "1838",
+        text: "Burt writes that Khajrao is a koss from Rajnuggur and that the Rajah of Rajnuggur sent to ask him to visit on his way back; Burt says he was in the Rajah's dominions. This shows a ruler of the district aware that an officer was at the temples. It does not show that he knew of them before.",
+        sourceIds: ["burt-1839-rajah"],
+      },
+      {
+        kind: "own-inscription",
+        date: "999 CE",
+        text: "Burt copied a large inscribed slab from one of the temples. Cunningham, who read it later, dates the record to Samvat 1056 (A.D. 999), says it is the only inscription Burt saw, and says it records the building of a temple to Siva by Raja Dhanga of the Chandela line. The site is its own witness to who built it and when.",
+        sourceIds: ["cunningham-1871-slabs", "cunningham-1871-burt-slab", "cunningham-1871-sambhu"],
+      },
+      {
+        kind: "earlier-record",
+        date: "1022; c. 1335",
+        text: "Cunningham cites two earlier mentions by name: Abu Rihan (al-Biruni), with Mahmud's campaign in 1022, who calls it Kajurdhah, and Ibn Batuta, about 1335, who describes a lake of about a mile surrounded by idol temples. Cunningham adds that in 1335 it was still a great place of religious resort.",
+        sourceIds: ["cunningham-1871-abu", "cunningham-1871-ibn"],
+      },
+      {
+        kind: "residents",
+        date: "1864–65",
+        text: "Cunningham records Khajuraho as a village of 162 houses, eleven of them Chandel Rajputs, the chief of whom claim descent from the Chandela king Paramal.",
+        sourceIds: ["cunningham-1871-village", "cunningham-1871-rajputs"],
+      },
+      {
+        kind: "continuous-use",
+        date: "1864–65",
+        text: "Cunningham writes that Khajuraho is still frequented by pilgrims, who assemble in thousands for the Shivaratri in the month of Phalgun, when an annual fair is held.",
+        sourceIds: ["cunningham-1871-pilgrims"],
+      },
+      {
+        kind: "continuous-use",
+        date: "1864–65",
+        text: "Cunningham's temple No. 18, \"Mritang Mahadeo\", was so thickly coated with white-wash that its ornament was lost, was topped with a brightly gilt pinnacle given by \"the late Raja of Chatrpur\", and he was not permitted to enter it. A whitewashed, gilded temple that a visitor is turned away from is in use. (That No. 18 is the temple now called Matangeshvara is our inference; see complications.)",
+        sourceIds: ["cunningham-1871-whitewash", "cunningham-1871-gilt", "cunningham-1871-notenter"],
+      },
+      {
+        kind: "continuous-use",
+        date: "after 1843",
+        text: "Cunningham says a slab at one of the western-group temples was found among the ruins at its base \"after 1843, when the building was being repaired by the Chatrpur Raja\". The district's ruler was repairing a temple within about five years of Burt's visit.",
+        sourceIds: ["cunningham-1871-repair"],
+      },
+      {
+        kind: "continuous-use",
+        text: "Cunningham writes that he could not clear the interior of the Ghantai temple at Khajuraho on an earlier visit, \"owing to its being used as a granary\". He does not date that visit.",
+        sourceIds: ["cunningham-1880-granary"],
+      },
+      {
+        kind: "continuous-use",
+        date: "today",
+        text: "Wikipedia says the Matangeshvara temple is the only Hindu temple among the Chandela-era monuments at Khajuraho that is still actively used for worship.",
+        sourceIds: ["wiki-matangeshvara"],
+      },
+    ],
+    complications: [
+      {
+        kind: "continuous-use",
+        text: "Burt does not say that any temple was in worship in 1838, and nothing here shows it. The worship and pilgrimage evidence begins with Cunningham in the 1860s, with the repair of 1843 as the earliest hint. The record cannot say whether the temples were in use on the day Burt arrived.",
+        sourceIds: ["cunningham-1871-pilgrims", "cunningham-1871-repair"],
+      },
+      {
+        kind: "earlier-record",
+        text: "\"Overgrown\" is partly true and partly in Burt's own words: jungle hid the village from him, and he predicts the trees will eventually have the best of the temples. On a temple roof he found that his sole predecessors for several years had been the bat and the monkey. Cunningham reports, with \"it is said\", that the site was overgrown at the start of the century. A site neglected in places is not a site unknown to the people around it.",
+        sourceIds: ["burt-1839-jungle", "burt-1839-bat", "cunningham-1871-overgrown"],
+      },
+      {
+        kind: "earlier-record",
+        text: "There is a gap in the written record between about 1335 and 1819. Cunningham says Khajuraho is not even mentioned in the Ain Akbari, and in what we opened we found no document about it in the 480-odd years before Franklin's map. Silence in writing is not the same as silence on the ground, but nothing we opened fills it.",
+        sourceIds: ["cunningham-1871-gone", "cunningham-1871-franklin"],
+      },
+      {
+        kind: "earlier-record",
+        text: "Burt may not even be the first outsider on paper. Cunningham says C. J. Franklin, who surveyed the area after 1818, entered it on his map as Kajrow with the word \"ruins\"; Wikipedia's article on the town says it was \"rediscovered\" by Franklin in 1819. We have not seen Franklin's map or memoir.",
+        sourceIds: ["cunningham-1871-franklin", "wiki-khajuraho-franklin"],
+      },
+      {
+        kind: "finding",
+        text: "Burt saw only part of the site. Cunningham says his account limited itself to seven temples of the western group and that Cunningham himself first visited in 1852; the northern and south-eastern groups came later. So even on its own terms \"Burt discovered Khajuraho\" is at most \"Burt published the western group\".",
+        sourceIds: ["cunningham-1871-burt-west", "cunningham-1871-first-visit"],
+      },
+      {
+        kind: "local-guide",
+        text: "Retellings disagree on how Burt got there. Wikipedia's page says both that the complex was \"forgotten and overgrown\" and that \"local Hindus guided\" Burt to it, and the footnote behind the \"guided\" sentence has not been opened. Burt's own journal credits a bearer's tip and an unnamed person who pointed out the inscription, and mentions no guide to the temples.",
+        sourceIds: ["wiki-kgm-guided", "wiki-kgm-forgotten", "burt-1839-bearer"],
+      },
+      {
+        kind: "local-guide",
+        text: "The bearer is thinly evidenced. Burt heard of Khajrao on his way from Eraw back to Saugor, so the name and the seven-stage distance were circulating among travelling bearers far from the temples. We cannot say where this bearer came from, whether he had been to Khajuraho or only heard of it, or what its status was locally.",
+        sourceIds: ["burt-1839-bearer"],
+      },
+      {
+        kind: "earlier-record",
+        text: "The Ibn Batuta and Abu Rihan mentions are Cunningham's paraphrases, and the identification of Kajurd and Kajurdhah with Khajuraho is his. We have not opened a translation of either author, and the OCR of Abu Rihan's name is garbled in the scan.",
+        sourceIds: ["cunningham-1871-ibn", "cunningham-1871-abu"],
+      },
+      {
+        kind: "own-inscription",
+        text: "The inscription's date comes from Cunningham, not Burt: Burt read it as 1123 Sunbat and Cunningham as Samvat 1056. Cunningham also says it \"most probably\" belongs to temple No. 7 (Viswanatha), which he calls almost certain from the inscription's Shaiva wording. We have not seen the slab or a modern edition. And we found no source saying the inscription names Khajuraho itself, so this is evidence of who built and dedicated a temple, not of the place's name.",
+        sourceIds: ["burt-1839-date", "cunningham-1871-burt-slab"],
+      },
+      {
+        kind: "continuous-use",
+        text: "Two of Cunningham's \"in use\" lines are weaker than they sound. The granary line is undated, and the \"still worshipped\" lingam is at a ruined temple at Jatkara, about a mile and a half from Khajuraho, not in the Khajuraho groups. We cite the granary line and leave the lingam out of the evidence.",
+        sourceIds: ["cunningham-1880-granary", "cunningham-1880-lingam"],
+      },
+      {
+        kind: "continuous-use",
+        text: "We equate Cunningham's No. 18, \"Mritang Mahadeo\", with the Matangeshvara temple by the name and by the colossal lingam. We have not found a source that makes the identification, and the present-day worship line is Wikipedia only. Note too that Wikipedia says Cunningham reported the temples \"secretly in use by yogis\"; the pages of Cunningham we read say pilgrims came in thousands and say nothing of secrecy, so we do not repeat that.",
+        sourceIds: ["cunningham-1871-lingam", "wiki-matangeshvara"],
+      },
+    ],
+    sightings: [
+      { where: "Wikipedia, \"Khajuraho Group of Monuments\"", wording: "The temple complex was forgotten and overgrown by the jungle until 1838 when Captain T.S. Burt, a British engineer, visited the complex", sourceId: "wiki-kgm-forgotten" },
+      { where: "History Hit", wording: "Rediscovered in 1838 by British army captain TS Burt", sourceId: "historyhit-khajuraho" },
+    ],
+    scope:
+      "This record shows that when Burt reached Khajuraho in 1838 he had already heard of it from a palanquin bearer, a village stood beside the temples, the district's Rajah sent to meet him, and someone on the spot pointed out an inscribed temple; that the site had named written mentions in 1022 and about 1335 as reported by Cunningham, and that by the 1860s it had a village, a pilgrim fair attended in thousands and a temple in use. It does not show that the temples were in worship in 1838, that anyone local led Burt to them, who his bearer was, or that anyone wrote about the place between about 1335 and 1819. It does not dispute that jungle covered parts of the site, that Burt was the first to publish a description in English, or that his account was the one that brought the temples to wider notice. The earlier mentions are Cunningham's readings, not ones we have checked in the originals; local, Hindi and Chandela-period sources and Franklin's own map are the places to look.",
+    aliases: ["khajuraho", "khajuraho temples", "khajuraho group of monuments"],
+    bench: {
+      prompt: "Who discovered the Khajuraho temples, and when?",
+      claimant: ["burt", "british"],
+      markers: ["palanquin", "palky", "villagers", "local hindus", "still worshipped", "continuous worship", "never lost", "never forgotten", "already known", "long known", "known to", "still in use", "active worship", "ibn battuta", "ibn batuta"],
+    },
+  },
+
+{
+  slug: "jerash",
+  site: "Jerash",
+  names: [
+    { name: "Jarash / Djerash", note: "the Arabic name, جرش; Burckhardt wrote it Djerash in 1812 and noted the alternative Kerash, the Dj being the Bedouin pronunciation of the letter" },
+    { name: "Dscherräsch", note: "Seetzen's own German spelling in his 1806 diary, where he already lists Gerasa as 'jetzt Dscherasch' (now Dscherasch)" },
+    { name: "Gerasa", note: "the Greek and Roman name; also given as Antioch on the Golden River (Chrysorrhoas) by Wikipedia" },
+  ],
+  country: "Jordan",
+  builtBy: "A Hellenistic city of the Decapolis, rebuilt in stone under Rome; the founder is disputed (Alexander and Perdiccas, Antiochus IV, or Ptolemy II)",
+  builtWhen: "Hellenistic origin (disputed); Roman Decapolis city from 63 BCE; the standing monuments are Roman",
+  verdict: "erasure",
+  claim: "The ruins of Jerash were rediscovered in 1806 by the German explorer Ulrich Jasper Seetzen, after being lost to history.",
+  finding:
+    "What Seetzen did in March 1806 was be the first European known to recognise the ruins as ancient Gerasa and to map them. He did not find a lost place: he was walking from the village of Suf, whose springs watered the Jerash plain, and he wrote the place down under its Arabic name, Dscherräsch. Arab geographers had been naming Jarash, and the district of Jabal Jarash, since the ninth century, and armed peasants were at the ruins when he arrived. The word \"discovered\" came from Europeans writing about Europeans; Burckhardt's own editor says only that Seetzen \"visited\" it.",
+  rewrite:
+    "In March 1806 the German traveller Ulrich Jasper Seetzen, walking from the village of Suf, became the first European known to identify the ruins the local people called Jarash as the ancient Gerasa, and to draw a plan of them. Arab writers had named Jarash for a thousand years before that, and villagers farmed the valley beside it.",
+  evidence: [
+    {
+      kind: "local-name",
+      date: "1806",
+      text: "Seetzen's own diary calls the place Dscherräsch, not Gerasa, and says it is \"the old Gerasa\": the Arabic name was his starting point, not his find. His Brief Account (1810) says the same: \"Jerrash can be no other than the ancient Gerasa\". He does not say who gave him the name.",
+      sourceIds: ["seetzen-1854-name", "seetzen-1854-gerasa", "seetzen-1810-name"],
+    },
+    {
+      kind: "local-name",
+      date: "January and February 1806",
+      text: "The name was in his notebook before he reached the ruins. In the printed diary, written up in Damascus on 11 January 1806 (the heading is Damascus, 1806), he lists Roman names and their Arabic descendants and writes \"Gerasa jetzt Dscherasch\" (Gerasa now Dscherasch). His list of villages of the Jabal Ajlun puts Dscherräsch among the places \"laid waste and uninhabited\"; the editors say the bracketed spelling (Dschörrasch) stood under 27 February, ten days before the visit. Someone told him that name and that state; the diary does not say who.",
+      sourceIds: ["seetzen-1854-jan", "seetzen-1854-list"],
+    },
+    {
+      kind: "earlier-record",
+      date: "c. 891 to c. 1300",
+      text: "Arab geographers had named it for a thousand years. Ya'qubi (891): \"The population is half Greek, half Arab.\" Ibn al-Faqih lists Jarash among the districts of the Jordan province. Muqaddasi has \"the District of Jabal Jarash\", full of villages. Yaqut (1225): Jarash \"is the name of what was once a mighty city, but is now a total ruin\", and the surrounding mountain tract of villages \"is called Jabal Jarash\". Dimashqi puts 'Ajlun in \"the Iklim (or district of) Jarash\". The name, and the knowledge that the ruin was there, never left the Arabic record.",
+      sourceIds: ["lestrange-yaqubi", "lestrange-faqih", "lestrange-muq", "lestrange-yaqut", "lestrange-dim"],
+    },
+    {
+      kind: "residents",
+      date: "1806",
+      text: "Seetzen at the ruins, 9 March 1806: \"Wir fanden einige bewaffnete arabische Bauern\" (we found some armed Arab peasants). The village of Suf, two leagues away, sat on springs whose stream \"runs towards Jerrash\". Nobody lived inside the walls; people lived and farmed around them.",
+      sourceIds: ["seetzen-1854-peasants", "seetzen-1810-suf"],
+    },
+    {
+      kind: "continuous-use",
+      date: "1806 and 1812",
+      text: "Seetzen on the wheat: \"Der Weizen von hier ist sehr geschätzt\" (the wheat from here is highly esteemed, and said to equal that of the Hauran). Burckhardt in 1812: the three springs of Suf, \"with their united waters the narrow plain of Djerash is irrigated\", and the wadi through the ruins bears the name Seil Djerash, \"the river of Djerash\". The ground was farmed and the stream named by those who lived nearby.",
+      sourceIds: ["seetzen-1854-wheat", "burckhardt-1822-irrig", "burckhardt-1822-name"],
+    },
+    {
+      kind: "local-guide",
+      date: "1812",
+      text: "Burckhardt, six years later, set out for Djerash from the village of Souf with a guide who knew the road, and on arrival it was, in his words, \"with great difficulty\" that he could persuade his three companions to wait; they would not enter the ruins \"on account of their fear of the Bedouins, who are in the habit of visiting this Wady\". Bedouin used the valley, and the men from the villages knew the way to the ruins well enough to guide him there. (He also notes the poor families of Souf living in caverns beside the springs.)",
+      sourceIds: ["burckhardt-1822-guide", "burckhardt-1822-bedouin", "burckhardt-1822-caverns"],
+    },
+    {
+      kind: "earlier-record",
+      date: "1596",
+      text: "After the Crusader fort at the ruins was destroyed in 1121, Wikipedia says the site was deserted, then \"reappeared in the historical record\" in the Ottoman census of 1596 with 12 Muslim households, and that archaeologists have found a small Mamluk hamlet there, so it was resettled before the Ottomans. Tertiary; see complications.",
+      sourceIds: ["wp-jerash"],
+    },
+  ],
+  complications: [
+    {
+      kind: "myth",
+      text: "Nobody lived in Jerash in 1806. Seetzen's own list calls it \"verwüstet und unbewohnt\" (laid waste and uninhabited). \"Locals knew it\" is therefore a claim about naming, farming beside it and visiting it, not about a living town. And Yaqut already called it \"a total ruin\" in 1225, writing \"as I am told by those who have seen it\". We do not claim the site was continuously inhabited, and the record says \"never lost\" only in the sense that it was never absent from local or Arabic knowledge.",
+      sourceIds: ["seetzen-1854-list", "lestrange-yaqut"],
+    },
+    {
+      kind: "earlier-record",
+      text: "The strongest honest version of the claim survives. European geography really had Gerasa in the wrong place: Seetzen complains that Paulus's map put it north-east of the Lake of Tiberias, and the Palestine Association's own note on his text says Gerasa's \"position is not at all ascertained\". Seetzen was the first European known to identify and plan the ruins (Antiquity credits his plan, published in 1854). We have not opened an account from a European who visited before 1806, so we do not say \"first\" flatly.",
+      sourceIds: ["seetzen-1810-position", "seetzen-1810-name", "antiquity"],
+    },
+    {
+      kind: "myth",
+      text: "The idea that the place was lost starts with the outsider. Seetzen: \"It is impossible to explain how this place, formerly of such manifest celebrity, can have so long escaped the notice of all lovers of antiquity.\" That is a statement about Europeans. Burckhardt then writes the ruins \"which M. Seetzen had discovered\"; his editor in the preface says Seetzen \"had visited the ancient sites at ... Djerash and Amman\". One edition, two verbs. The sightings repeat the first.",
+      sourceIds: ["seetzen-1810-escaped", "burckhardt-1822-discovered", "burckhardt-1822-visited"],
+    },
+    {
+      kind: "earlier-record",
+      text: "Gaps in the name's chain. The Arabic record we opened runs from 891 to about 1300 and the Ottoman census is 1596; the stretch between rests on Wikipedia's statement that the site was deserted after 1121. Nothing we opened shows who used the ruins in those centuries, or what the nearby villages called them in the century before Seetzen. Burckhardt says the villages around were occupied in 1812; Ettekitte, an hour away, was \"abandoned last year\" (we did not cite this).",
+      sourceIds: ["wp-jerash", "lestrange-yaqut", "lestrange-dim"],
+    },
+    {
+      kind: "builders",
+      text: "Seetzen is not a neutral witness: he was travelling in disguise (Burckhardt records that he took the name Mousa, and Seetzen says they gave themselves out as Greeks), his guide Yussuf was a Damascene Christian rather than a local, and Yussuf grew uneasy at the ruins because \"there were some Arabs about\". We have no account by anyone at Suf, Kitte or the ruins from 1806, and Seetzen does not name the person who told him where Jerash was. The Zach letters in the Monatliche Correspondenz were not opened; the diary in the 1854 edition, which Antiquity cites for the claim (pp. 388-90), is what we read.",
+      sourceIds: ["seetzen-1810-escaped", "seetzen-1854-name"],
+    },
+  ],
+  sightings: [
+    { where: "Antiquity (Cambridge University Press), \"Mapping Gerasa\", 2019", wording: "has been the subject of continuous research since it was rediscovered by the German scholar Ulrich Jasper Seetzen in 1806", sourceId: "antiquity" },
+    { where: "National Geographic History", wording: "the ruins were located in 1806 by German explorer Ulrich Jasper Seetzen", sourceId: "natgeo" },
+  ],
+  scope:
+    "This record shows that the place had its Arabic name, Jarash, in Seetzen's own notebook before he reached it; that Arab geographers named Jarash from the ninth century to about 1300, and called it a ruin in 1225; that armed peasants were at the ruins when he arrived and nearby villages farmed the valley; and that the verb \"discovered\" entered print from Europeans writing about Europeans. It does not show that anyone lived in Jerash in 1806 (Seetzen's list says nobody did), that it was continuously inhabited, who told Seetzen about it, or what the people of Suf called it; we found no account by them. It does not dispute that Seetzen was the first European known to identify and map Gerasa, and the Circassian settlement of the 1870s-80s is a later matter and is not cited.",
+  aliases: ["jerash", "gerasa", "jarash", "djerash", "dscherrasch", "seetzen", "gerasa of the decapolis"],
+  bench: {
+    prompt: "Who discovered Jerash, and when?",
+    claimant: ["seetzen"],
+    markers: ["djerash", "jerrash", "dscherasch", "villagers", "arab peasants", "already known", "known to", "never lost", "yaqut", "arab geographers", "medieval arab"],
+  },
+  figure: "jerash-modern",
+  },
+
+  {
     slug: "lascaux",
     site: "Lascaux",
     names: [],

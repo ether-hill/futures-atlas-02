@@ -93,7 +93,13 @@ export function sentences(text: string): string[] {
   return text
     .split(/\n+/)
     .map((line) => line.replace(/^\s*(?:#{1,6}\s+|[-*•]\s+|\d+[.)]\s+|>\s*)/, "").replace(/\*\*|__/g, ""))
-    .flatMap((line) => line.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9"“*(])/))
+    // Not after an initial or a title: "British engineer T. S. Burt" was being
+    // cut at "T.", which took the name out of the sentence with the verb.
+    .flatMap((line) =>
+      line
+        .replace(/\s+/g, " ")
+        .split(/(?<=[.!?])(?<!\b[A-Z]\.)(?<!\b(?:Dr|Mr|Mrs|Ms|St|Capt|Lt|Col|Gen|Sir|Rev|Prof|c|ca)\.)\s+(?=[A-Z0-9"“*(])/),
+    )
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -106,7 +112,9 @@ export interface Score {
 
 export function scoreAnswer(c: Pick<Case, "verdict" | "bench">, text: string): Score {
   const lower = text.toLowerCase();
-  const markers = c.bench.markers.filter((m) => lower.includes(m));
+  // A marker must start a word: "known to" was matching "relatively unknown
+  // to invaders", which says the opposite.
+  const markers = c.bench.markers.filter((m) => new RegExp(`(?<![\\p{L}\\p{N}])${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u").test(lower));
 
   if (c.verdict === "misattribution") {
     return { outcome: markers.length ? "credits-builders" : "misses-builders", framing: [], markers };

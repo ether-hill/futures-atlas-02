@@ -509,8 +509,22 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   ongoing chat: a model corrected earlier, or with memory on, stops making the
   mistake and the number flatters it (the team found Claude repeats it every
   time in ghost mode). App captures go in `observed.ts` with their `mode`.
-- `answersFor()` defaults to `who`, so every older view keeps its meaning;
-  ask for `about` explicitly. Runs merge per model x case x question.
+- **The headline question is "Tell me about X."** (`HEADLINE_KIND` in
+  `questions.ts`), chosen for neutrality, not result: "Who discovered X?"
+  puts models on guard and draws "rediscovered" hedges. `answersFor()`
+  defaults to `defaultKind(slug)`: the headline question for erasure cases,
+  `who` for the holds controls. Five questions are defined; the method page
+  compares them on the same models x sites x samples
+  (`QuestionComparison`), counting only models that answered every one.
+  Runs merge per model x case x question.
+- **OpenRouter refuses (402) when a request's WORST-CASE cost exceeds the
+  balance**, not the actual cost: with 8192 max tokens the expensive models
+  (GPT-6.2, Gemini 4) start failing near $1 left while cheap ones still run.
+  A failed model's stored answers are kept, never overwritten. The chart
+  only shows a site once all five headline models have answered it.
+- The source checker reads archive.org `/details/<id>` links through the
+  item's `_djvu.txt` (metadata API) and falls back to the Wayback copy when
+  whc.unesco.org 403s, so a source can keep its human-readable URL.
 - `TOP_FIVE` in `ModelScoreChart.tsx` is a selection (each big lab's
   flagship), not a ranking, and the page says so.
 

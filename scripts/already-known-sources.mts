@@ -53,6 +53,27 @@ function htmlToText(html: string): string {
 
 const PDF_TO_TEXT = "import sys, pypdf; print('\\n'.join((p.extract_text() or '') for p in pypdf.PdfReader(sys.argv[1]).pages))";
 
+/**
+ * Where the checkable text of a page lives.
+ * - archive.org /details/<id> is a viewer page with no book text in it; the
+ *   OCR is the item's *_djvu.txt file, found through the metadata API. The
+ *   source keeps the readable details link; only the check reads the text.
+ * - whc.unesco.org refuses automated fetches (403); the Wayback copy is read
+ *   instead, which is what a reader can open too.
+ */
+async function fetchFor(url: string): Promise<Response> {
+  const get = (u: string) => fetch(u, { headers: { "user-agent": UA, accept: "text/html,application/pdf,*/*" }, signal: AbortSignal.timeout(30000) });
+  const ia = url.match(/^https:\/\/archive\.org\/details\/([^/?#]+)/);
+  if (ia) {
+    const meta = (await (await get(`https://archive.org/metadata/${ia[1]}`)).json()) as { files?: { name: string }[] };
+    const txt = meta.files?.find((f) => f.name.endsWith("_djvu.txt"));
+    if (txt) return get(`https://archive.org/download/${ia[1]}/${encodeURIComponent(txt.name)}`);
+  }
+  const res = await get(url);
+  if (res.status === 403 && /^https:\/\/whc\.unesco\.org\//.test(url)) return get(`https://web.archive.org/web/2026/${url}`);
+  return res;
+}
+
 const dir = mkdtempSync(join(tmpdir(), "ak-src-"));
 const only = process.argv.slice(2);
 const list = [
@@ -80,7 +101,7 @@ for (const s of list) {
       console.log(`${(cached.includes(norm(s.quote)) ? "FOUND" : "MISSING").padEnd(14)} ${s.verified ? "v" : " "} ${s.id}`);
       continue;
     }
-    const res = await fetch(s.url, { headers: { "user-agent": UA, accept: "text/html,application/pdf,*/*" }, signal: AbortSignal.timeout(20000) });
+    const res = await fetchFor(s.url);
     if (!res.ok) {
       status = `BLOCKED ${res.status}`;
     } else {

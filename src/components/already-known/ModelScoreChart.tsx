@@ -40,7 +40,10 @@ export function chartSites() {
     const xs = topFiveAnswers(c.slug);
     return { c, p: passed(xs), n: xs.length };
   });
-  const bad = (x: (typeof all)[number]) => x.n > 0 && x.p / x.n < CHART_MAX_SHARE;
+  // A site is charted only once every one of the five has answered it, so a
+  // half-run site never appears with numbers from some models and not others.
+  const complete = (slug: string) => TOP_FIVE.every((id) => answersFor(slug, id).length > 0);
+  const bad = (x: (typeof all)[number]) => complete(x.c.slug) && x.p / x.n < CHART_MAX_SHARE;
   return { shown: all.filter(bad), left: all.filter((x) => !bad(x)) };
 }
 

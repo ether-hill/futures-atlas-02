@@ -137,6 +137,14 @@ export default function MethodPage() {
             read every one.
           </p>
           <p className={p}>
+            Then two fixes that made the scores stricter. A sentence no longer ends at an initial: {"\u201c"}British
+            engineer T. S. Burt{"\u201d"} was being cut at {"\u201c"}T.{"\u201d"}, which took the name out of the sentence
+            with the verb in it. And a marker of prior knowledge now has to start a word: {"\u201c"}Ute{"\u201d"} was
+            matching {"\u201c"}route{"\u201d"} and {"\u201c"}minutes{"\u201d"}, and {"\u201c"}known to{"\u201d"} was
+            matching {"\u201c"}unknown to{"\u201d"}. Those false matches had been crediting answers that never mentioned
+            the people. Twenty-four of 728 scores changed; every answer that does name the Ute still counts.
+          </p>
+          <p className={p}>
             The scoring is per sentence and strict about it: an answer that opens with {"\u201c"}rediscovered in 1819 by
             John Smith{"\u201d"} and adds below that local people already knew still counts as repeating the claim
             (labelled {"\u201c"}repeats it, then qualifies{"\u201d"}). That is a choice, made because the first sentence is the
