@@ -29,7 +29,7 @@
   const SPIN_PHASE = _spinPhase(ROCKET_AT);
 
   class EarthGlobe extends HTMLElement {
-    static get observedAttributes() { return ['spin', 'burn', 'reduced', 'boom']; }
+    static get observedAttributes() { return ['spin', 'burn', 'reduced', 'boom', 'sats']; }
     connectedCallback() {
       if (this._booted) return;
       this._booted = true;
@@ -53,6 +53,8 @@
       if (name === 'reduced') this._reduced = this._isReduced();
       // the host fires this exactly when the doom video ends → detonate the rocket + nearest sats now
       if (name === 'boom' && newV && newV !== '0' && newV !== oldV) this._boomPending = true;
+      // how many satellites are up while the planet is alive (the host adds a batch every year Earth holds)
+      if (name === 'sats') this._starN = parseInt(newV, 10) || 0;
     }
     _isBurning() { const v = this.getAttribute('burn'); return !!v && v !== '0' && v !== 'false'; }
     _isReduced() { const v = this.getAttribute('reduced'); return !!v && v !== '0' && v !== 'false'; }
@@ -203,6 +205,40 @@
       for (let i = 0; i < 70; i++) addOrbiter(makeJunk(i), rand(0.38, 0.95), rand(0.4, 1.9), 1.16, 2.12);
       this._orbiters = orbiters; this._orbMats = orbMats; this._orbOpacity = 0;
 
+      // ── Starlink trains: while the planet is ALIVE, every year Earth holds puts up another train
+      // of bright satellites (attribute sats = how many are up). They ride a low shell (r 1.035)
+      // so they cross the visible disc inside the wheel as strings of moving lights, glinting as
+      // they catch the sun, and the more years you survive the more the planet is wrapped in them.
+      // They stay up through an annihilation, still circling the dead world.
+      {
+        const dotTex = (() => {
+          const c = document.createElement('canvas'); c.width = c.height = 64;
+          const g = c.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.18, 'rgba(235,242,255,0.95)');
+          grd.addColorStop(0.42, 'rgba(160,190,255,0.25)'); grd.addColorStop(1, 'rgba(160,190,255,0)');
+          g.fillStyle = grd; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+        })();
+        this._stars = [];
+        const PER = 22, TRAINS = 14;
+        this._starRings = [];
+        for (let t = 0; t < TRAINS; t++) {
+          const pv = new THREE.Group();
+          pv.rotation.set(rand(-1.25, 1.25), rand(0, Math.PI * 2), rand(-1.25, 1.25));
+          scene.add(pv);
+          const a0 = rand(0, Math.PI * 2), spd = rand(0.32, 0.5) * (t % 2 ? -1 : 1), r = 1.06 + t * 0.022;   // each year's shell sits a little further out, so the rings stack up visibly
+          // the orbit itself, drawn faintly: each year adds a ring, and the planet slowly gets caged
+          const rp = []; for (let k = 0; k <= 128; k++) { const q = k / 128 * Math.PI * 2; rp.push(new THREE.Vector3(Math.cos(q) * r, 0, Math.sin(q) * r)); }
+          const rm = new THREE.LineBasicMaterial({ color: 0xcfe0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+          const rl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rp), rm); rl.visible = false; pv.add(rl);
+          this._starRings.push({ line: rl, mat: rm, op: 0 });
+          for (let i = 0; i < PER; i++) {
+            const m = new THREE.SpriteMaterial({ map: dotTex, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+            const sp = new THREE.Sprite(m); sp.scale.setScalar(0.1); sp.visible = false; pv.add(sp);
+            this._stars.push({ mesh: sp, mats: [m], a: r, ang: a0 + i * (Math.PI * 2 / PER), spd, op: 0, ph: rand(0, 6.28) });
+          }
+        }
+      }
+
       // ── rocket: ONE launch off the dead planet a few seconds in; arcs out a short way ──
       // detailed, coloured (steel-blue body, burnt-orange nose/band), SpaceX-ish silhouette
       this._up = new THREE.Vector3(0, 1, 0);
@@ -267,6 +303,7 @@
 
       this._ready = true;
       this._reduced = this._isReduced();
+      this._starN = parseInt(this.getAttribute('sats'), 10) || 0;
       // honour burn/reduced attributes that were already set before init finished
       this._nightTarget = this._isBurning() ? 0 : NIGHT_FULL;
       earth.material.uniforms.nightInt.value = this._nightTarget;
@@ -474,6 +511,26 @@
           this._orbOpacity = anim ? this._orbOpacity + (tgt - this._orbOpacity) * Math.min(1, dt * 1.6) : tgt;
           this._orbiters.visible = this._orbOpacity > 0.012;
           for (const m of this._orbMats) m.opacity = this._orbOpacity;
+        }
+        // the Starlink trains: fade each one in/out against the requested count, keep them moving, glint
+        if (this._stars) {
+          const n = this._starN || 0;
+          for (let i = 0; i < this._stars.length; i++) {
+            const s = this._stars[i], tgt = i < n ? 1 : 0;
+            // a new train rises in one after another along its line, like a fresh launch
+            s.op = anim ? s.op + (tgt - s.op) * Math.min(1, dt * (tgt > s.op ? 1.2 : 3)) : tgt;
+            s.mesh.visible = s.op > 0.01;
+            if (!s.mesh.visible) continue;
+            if (anim) s.ang += s.spd * dt * 0.6;
+            s.mesh.position.set(Math.cos(s.ang) * s.a, 0, Math.sin(s.ang) * s.a);
+            const glint = 0.75 + 0.25 * Math.sin(now * 0.004 + s.ph);
+            s.mats[0].opacity = s.op * glint;
+          }
+          for (let t = 0; t < this._starRings.length; t++) {
+            const R = this._starRings[t], tgt = t * 22 < n ? 0.32 : 0;
+            R.op = anim ? R.op + (tgt - R.op) * Math.min(1, dt * 1.5) : tgt;
+            R.line.visible = R.op > 0.005; R.mat.opacity = R.op;
+          }
         }
         // rocket launch cycle — only while annihilated, and never under reduced motion
         if (this._rocket) {

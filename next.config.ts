@@ -84,6 +84,9 @@ const nextConfig: NextConfig = {
         { source: "/theodds/max-tegmark", destination: "/odds-of-surviving-ai/p/max-tegmark.html" },
         { source: "/theodds/research", destination: "/odds-of-surviving-ai/research.html" },
         { source: "/theodds/stats", destination: "/odds-of-surviving-ai/stats.html" },
+        // Max Tegmark's AI futures: The Odds' card draw as a project of its own,
+        // the same bundle locked to one player (it reads the path).
+        { source: "/max-tegmark-ai-futures", destination: "/odds-of-surviving-ai/p/max-tegmark-ai-futures.html" },
         // Interference — hand-authored static bundle (gallery + embed.html player)
         { source: "/interference", destination: "/interference/index.html" },
         // …/solo is the same bundle with the global bar and footer left off, for
@@ -285,6 +288,19 @@ const nextConfig: NextConfig = {
        */
       { source: "/interference/solo", destination: "/interference", permanent: true },
       { source: "/prism", destination: "/generatives", permanent: true },
+      // The Doom Score was renamed The AI extinction conversation on 2026-11-25.
+      // Only the pages move: /doom-score/{thumbs,grabs,people,cards} are still
+      // the image folders, so no catch-all here.
+      { source: "/doom-score", destination: "/ai-extinction-conversation", permanent: true },
+      {
+        source: "/doom-score/:page(chronicle|play-v02|play-v03|play-response|response|pages)",
+        destination: "/ai-extinction-conversation/:page",
+        permanent: true,
+      },
+      // The Source Library reading guide was first shared, as a draft, under
+      // /ancestors. Not permanent: the old name was never public.
+      { source: "/ancestors", destination: "/sourcelibrary", permanent: false },
+      { source: "/ancestors/:path*", destination: "/sourcelibrary", permanent: false },
       // The Counterfactual Index became Manipulate the data, and its
       // single-figure story stopped being called /one. The old paths were only
       // ever shared as previews, so these are cheap insurance on a bookmark.

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<!-- the page is dark from the first paint, so arriving from another page never flashes white -->
+<style>html,body{background:#08080a}</style>
 <!-- ── site-level OG defaults (shared by every /theodds route) ── -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="The Odds, Futures Atlas" />
@@ -32,7 +35,7 @@
 .fa-shell{position:fixed!important;top:0;left:0;right:0;z-index:9001!important}
 .fa-shell.is-hidden{transform:none!important}
 body{padding-top:var(--fa-nav-h)!important}
-.od-stage{min-height:calc(100vh - var(--fa-nav-h))!important;height:calc(100vh - var(--fa-nav-h))!important}
+.od-stage{min-height:calc(var(--od-vh,1vh)*100 - var(--fa-nav-h))!important;height:calc(var(--od-vh,1vh)*100 - var(--fa-nav-h))!important}
 @media(min-width:860px){.od-photo{height:100%!important}.od-game{height:100%!important}}
 /* tighter nav bar on tablet/mobile (the var also drives the content offset, so they stay in sync) */
 @media(max-width:859px){:root{--fa-nav-h:48px}}
@@ -55,9 +58,11 @@ body{padding-top:var(--fa-nav-h)!important}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/three@0.137.0/build/three.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+/* iOS < 14.5 has no `inset`: spell the inline inset:0 / inset:14px out as longhands (inline wins where inset works) */
+[style*="inset:0"]{top:0;right:0;bottom:0;left:0}
+[style*="inset:14px"]{top:14px;right:14px;bottom:14px;left:14px}
 html,body{height:100%}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:#08080A}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
@@ -78,6 +83,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color
 @keyframes odVidBlurIn{from{opacity:0;filter:blur(16px);transform:scale(1.05)}to{opacity:1;filter:blur(0);transform:scale(1)}}
 .od-vidblurin{animation:odVidBlurIn 1s cubic-bezier(.2,.7,.2,1) both}
 /* Rider-Waite-style drawn tarot card (front face of the flip) */
+.od-drawn-wrap{transform:scale(var(--od-card-k,1));transform-origin:50% 50%}
 .od-tarot{position:absolute;inset:0;border-radius:12px;background:#e9dfc4;backface-visibility:hidden;transform:rotateY(180deg);box-shadow:inset 0 0 0 1.5px rgba(255,252,244,0.55),0 12px 34px rgba(0,0,0,0.5);display:flex;flex-direction:column;padding:11px 11px 0}
 .od-tarot-art{flex:1;min-height:0;overflow:hidden;border:1px solid rgba(48,36,18,0.6);background:#12102a;display:flex;align-items:center;justify-content:center}
 .od-tarot-art img{width:100%;height:100%;object-fit:cover;display:block}
@@ -112,6 +118,8 @@ button,.od-roll,.od-pill,.od-tile,.od-pcard,.od-land-cta,.od-link{
 body.od-menu-open .fa-share{display:none!important}
 /* persistent extinctions tally — sits below the global SHARE button, right-aligned to match */
 .od-extinctions{position:fixed;right:18px;top:calc(var(--fa-nav-h,56px) + 66px);z-index:59;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;color:rgba(251,239,255,0.5);text-align:right;pointer-events:none}
+/* /max-tegmark-ai-futures: Tegmark alone, so nothing offers another player */
+.od-solo .od-pill,.od-solo .od-choose-inline,.od-solo .od-game-choose{display:none!important}
 /* TEST-ONLY force-outcome buttons (sit just under the global SHARE button) */
 .od-forcetest{position:fixed;right:18px;top:calc(var(--fa-nav-h,56px) + 92px);z-index:60;display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em}
 .od-forcetest>span{color:rgba(251,239,255,0.32)}
@@ -155,8 +163,13 @@ body.od-menu-open .od-extinctions{display:none!important}
 .od-wheel-wrap.is-dead{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
 .od-globe.is-dead{width:100%!important;height:100%!important;max-width:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;background:transparent!important;transform:none!important;transition:transform .9s cubic-bezier(.2,.7,.2,1)!important}
 /* ===== results panel — "editorial ledger" (key bar pinned top, result+button centered) ===== */
-.od-panel{position:relative;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(16px,3vh,24px) clamp(20px,4vw,34px) clamp(18px,3.2vh,30px);background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,0.5) 100%)}
+.od-panel{position:relative;flex:1;min-height:auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(16px,3vh,24px) clamp(20px,4vw,34px) clamp(18px,3.2vh,30px);background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,0.5) 100%)}
 .od-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(251,239,255,0.16),transparent)}
+/* Tegmark: the panel is kept as tall as a drawn card's description needs from the start, so the
+   card that turns over is never pushed up when the text arrives under it */
+.od-panel--cards{min-height:var(--od-cards-panel,230px)}
+.od-cards-q{position:absolute;top:clamp(8px,2.5%,24px);left:0;right:0;z-index:3;padding:0 16px;text-align:center;
+  font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;line-height:1.3;color:rgba(251,239,255,0.82);pointer-events:none}
 .od-key{flex:none;width:100%;max-width:520px;display:flex;flex-direction:column;gap:9px;margin-bottom:clamp(8px,1.6vh,16px)}
 .od-key-labels{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(251,239,255,0.62)}
 .od-key-bar{display:flex;gap:3px;height:6px}
@@ -168,6 +181,27 @@ body.od-menu-open .od-extinctions{display:none!important}
 .od-rdesc-big{font-size:clamp(14px,2.15vh,17px);line-height:1.5;color:rgba(251,239,255,0.82);max-width:520px}
 .od-rhead-big{font-size:clamp(30px,4.8vh,50px);line-height:1.02}
 .od-game-doom{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 4.8s ease;background:radial-gradient(ellipse 90% 74% at 50% 36%, rgba(44,120,132,0.34) 0%, rgba(12,34,44,0.92) 46%, #060b0e 78%), #060b0e}
+/* ===== Irving: the coin is a 3D physics toss (irving-coin.js); taps go through it on mobile ===== */
+.od-coin-mat{pointer-events:none}
+.od-callrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.od-unres{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:520px;min-height:74px;animation:odFade .3s ease both}
+.od-unres-k{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;color:#E0481B}
+.od-unres-q{font-family:'Archivo',sans-serif;font-weight:600;font-size:clamp(14px,2vh,17px);line-height:1.35;color:rgba(251,239,255,0.9)}
+/* ===== the ledger: what has happened in this world so far ===== */
+.od-rsrc{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.04em;color:rgba(251,239,255,0.5)}
+.od-stage-area.has-ledger{--od-ledger-room:66px;padding-bottom:var(--od-ledger-room)}
+.od-stage-area.has-ledger .od-wheel-wrap:not(.is-dead){width:min(var(--od-wheel,390px),78vw,calc(var(--od-sa-h,60vh) - var(--od-ledger-room) - 14px))!important;height:min(var(--od-wheel,390px),78vw,calc(var(--od-sa-h,60vh) - var(--od-ledger-room) - 14px))!important;max-width:none!important;max-height:none!important}
+.od-stage-area.has-ledger .od-die-mat{bottom:var(--od-ledger-room)!important;height:auto!important}
+.od-ledger{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(10px,2vh,18px);z-index:3;width:min(92%,640px);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;animation:odFade .4s ease .2s both}
+.od-kicker{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em}
+.od-rhead-evt{font-size:clamp(19px,2.7vh,27px);line-height:1.12;max-width:620px}
+.od-ledger-head{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:0.18em;color:rgba(251,239,255,0.45)}
+.od-ledger-list{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px}
+.od-ledger-item{font-family:'Archivo',sans-serif;font-size:11.5px;line-height:1.2;padding:4px 9px;border-radius:999px;border:1px solid rgba(251,239,255,0.16);color:rgba(251,239,255,0.72);background:rgba(255,255,255,0.03)}
+.od-ledger-item::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#F4A259}
+.od-ledger-item.is-good::before{background:#34E5C4}.od-ledger-item.is-bad::before{background:#FF6F61}
+.od-ledger-item{background:rgba(12,8,22,0.6)}
+.od-ledger-item.is-lost{text-decoration:line-through;text-decoration-color:rgba(224,72,27,0.8);color:rgba(251,239,255,0.42)}
 .od-btnblock{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,11px)}
 .od-redo{display:inline-block;line-height:0;margin-left:1px}
 .od-ledger-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px}
@@ -177,9 +211,9 @@ body.od-menu-open .od-extinctions{display:none!important}
   /* desktop: the camera centres the mat in the stage area (resolution-independent);
      this only scales it up. scale is about the element centre = mat centre, so it stays centred. */
   .od-die-mat{transform:scale(1.25)}
-  .od-stage{flex-direction:row;height:100vh;min-height:0;overflow:hidden}
-  .od-photo{width:50%;height:100vh}
-  .od-game{width:50%;height:100vh;padding:0}
+  .od-stage{flex-direction:row;min-height:0;overflow:hidden}
+  .od-photo{width:50%}
+  .od-game{width:50%;padding:0}
   .od-name{font-size:38px}
   .od-quote{font-size:31px}
   .od-teg-grid{grid-template-columns:1fr 1fr 1fr;gap:5px 22px}
@@ -190,103 +224,181 @@ body.od-menu-open .od-extinctions{display:none!important}
 }
 
 /* ============ TABLET / MOBILE PLAY SCREEN (< 860px) ============
-   Compact header band (small portrait top-left, copy top-right), then the
-   game fills the rest so the whole play screen fits one viewport, no scroll. */
+   Three bands: portrait + info, the game, the results panel. Nothing here
+   clips. The portrait band and the panel are as tall as their copy needs; the
+   game band takes what is left of the screen, down to a floor. If a very small
+   or very short screen cannot fit all three, the page scrolls a little rather
+   than cutting off a name, a result or the button (which is what the old
+   fixed 32/42/26% bands with overflow:hidden did on SE-sized phones, under
+   Safari's toolbars and in landscape).
+   --od-vh is 1% of the VISIBLE height, written by fitLayout() from innerHeight,
+   so it is right on browsers without dvh (iOS < 15.4, Chrome < 108).
+   --od-sa-w / --od-sa-h are the game band's real size, also from fitLayout(),
+   so the wheel, the fan and the drawn card are sized to the space they have. */
 @media(max-width:859px){
-  /* The play screen splits into three fixed bands of the *dynamic* viewport
-     (100dvh — so the mobile address bar can't push content off-screen → no scroll):
-     portrait+info 32% · game 42% · results 26%. Re-balance the % values here. */
-  .od-stage{height:calc(100dvh - var(--fa-nav-h))!important;min-height:0!important;overflow:hidden!important}
+  .od-stage{height:auto!important;min-height:calc(var(--od-vh,1vh)*100 - var(--fa-nav-h))!important;overflow:visible!important}
+  /* the die canvas is scaled 1.32x and pokes past the screen edges; in Safari that made the
+     whole page pan sideways. Clip it horizontally only (clip where supported, hidden before) */
+  .od-stage{overflow-x:hidden!important;overflow-x:clip!important}
 
-  /* --- band 1: portrait + info (32%); portrait flush to nav / left edge / game --- */
-  .od-photo{flex:0 0 32%!important;height:auto!important;min-height:0;
-    display:flex!important;flex-direction:row;align-items:stretch;gap:0;padding:0!important;background:#08080a;overflow:hidden}
+  /* --- band 1: portrait (left, absolutely placed so it never steals width) + info --- */
+  .od-photo{--od-pw:clamp(92px,30vw,170px);flex:none!important;height:auto!important;
+    min-height:clamp(112px,calc(var(--od-vh,1vh)*25),210px);display:block!important;padding:0 0 0 var(--od-pw)!important;
+    background:#08080a;overflow:hidden;position:relative}
   .od-photo-scrim{display:none!important}
-  /* portrait = left 40%; the video portraits (Elon/Dario) match the photo layout instead of going full-bleed.
-     .od-portrait-loop must match: it's the loop clip swapped in once the one-shot doom video ends, over the
-     same box — without it here it falls back to its inline full-bleed style and the panel jumps to 100vw. */
-  .od-hero-img,.od-portrait-vid,.od-portrait-loop{position:relative!important;inset:auto!important;height:100%!important;width:auto!important;
-    aspect-ratio:3/4;max-width:40vw;flex:none!important;border-radius:0!important;object-fit:cover!important;object-position:50% 18%!important;background:#08080a}
-  /* The loop clip stays OUT of the flex row: as a third in-flow item it took its own 40vw slot
-     (invisible, opacity 0) and squeezed the name/quote column to ~80px, so "Dario Amodei" clipped.
-     Pin it over the portrait's box instead: same left edge, same height, same 3:4 ratio. */
-  .od-photo{position:relative}
-  .od-portrait-loop{position:absolute!important;left:0!important;top:0!important;inset:auto!important;z-index:1}
-  /* info = right 60%, on black with a red glow. The glow is tucked into the TOP-right corner and dies
-     out before the bottom edge — down there the band meets the game panel's blue sky, and a warm
-     tinge running into it is exactly what breaks the blend. */
-  .od-photo-info{position:relative!important;inset:auto!important;flex:1 1 0!important;min-width:0;
-    justify-content:center!important;gap:3px!important;padding:0 15px!important;
+  /* every portrait-slot medium shares one box: the photo, the portrait video, its loop half,
+     and Tegmark's doom clip (which used to go full-bleed and cover the name and quote) */
+  .od-hero-img,.od-portrait-vid,.od-portrait-loop,.od-doom-vid{position:absolute!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;
+    width:var(--od-pw)!important;height:100%!important;max-width:none;border-radius:0!important;object-fit:cover!important;object-position:50% 18%!important;background:#08080a}
+  .od-portrait-loop{z-index:1}
+  .od-doom-vid{z-index:2}
+  /* info: on black with a red glow tucked into the TOP-right corner; it dies out before the
+     bottom edge, where the band meets the game panel's sky */
+  .od-photo-info{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
+    min-height:inherit;justify-content:center!important;gap:3px!important;padding:10px 14px 11px!important;
     background:radial-gradient(ellipse 90% 72% at 116% -8%, rgba(224,72,27,0.34) 0%, rgba(224,72,27,0.09) 38%, transparent 66%)!important}
-  /* stacked, not side-by-side: the game band is BELOW, so the void meets its sky downwards.
-     #080D21 is what that gradient evaluates to at its own top edge. */
+  /* stacked, not side-by-side: #080D21 is what the game gradient evaluates to at its own top edge */
   .od-shatter{background:linear-gradient(180deg,#04060e 0%,#060a1a 52%,#080D21 100%)!important}
-  .od-odds-line,.od-quote-ctx,.od-photo-src,.od-photo-top{display:none!important}  /* big %, eyebrow, attribution, on-photo pill — gone */
-  .od-photo-info .od-name{font-size:clamp(17px,2.7vh,22px)!important;line-height:1.04!important}
-  .od-photo-info .od-quote{display:-webkit-box!important;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
-    font-size:11px!important;line-height:1.34!important;max-width:none!important;margin:2px 0 0!important}
+  .od-odds-line,.od-quote-ctx,.od-photo-src,.od-photo-top{display:none!important}  /* big %, eyebrow, attribution, on-photo pill */
+  .od-photo-info .od-name{font-size:clamp(17px,calc(var(--od-vh,1vh)*2.7),22px)!important;line-height:1.04!important}
+  .od-photo-info .od-role{font-size:10px!important;letter-spacing:0.04em!important;line-height:1.35}
+  /* the whole quote, always: no line clamp */
+  .od-photo-info .od-quote{display:block!important;overflow:visible!important;
+    font-size:11.5px!important;line-height:1.36!important;max-width:none!important;margin:3px 0 0!important}
 
-  /* --- controls --- */
-  /* Choose Player rides UNDER the quote, in the copy column, rather than floating over the top-left
-     of the game band where it sat on top of the play area. .od-game-choose is its old home. */
-  .od-choose-inline{display:inline-flex!important;margin-top:7px}
+  /* Choose Player rides under the quote, in the copy column */
+  .od-choose-inline{display:inline-flex!important;margin-top:7px;height:30px!important}
   .od-game-choose{display:none!important}
   .od-sound{top:10px!important;left:14px!important;font-size:9px!important}
 
-  /* --- band 2: game (62% of .od-game ≈ 42% screen) --- */
-  .od-game{min-height:0!important;flex:1 1 0!important}
-  .od-stage-area{flex:0 0 62%!important;min-height:0!important}
-  .od-die-mat{transform:translateY(-7%) scale(1.32)}                  /* bigger die, nudged up */
-  /* wheel: fit the band; spokes stay inside the rim */
-  .od-wheel-wrap{width:min(58vw,37vh)!important;height:min(58vw,37vh)!important;max-width:290px!important;max-height:290px!important}
-  .od-globe{width:min(56vw,35.5vh)!important;height:min(56vw,35.5vh)!important;max-width:278px!important}
+  /* --- band 2: the game, whatever is left --- */
+  .od-game{min-height:0!important;flex:1 1 auto!important}
+  .od-stage-area{flex:1 1 auto!important;min-height:clamp(132px,calc(var(--od-vh,1vh)*24),420px)!important;
+    --od-wheel:min(290px,calc(var(--od-sa-w,100vw)*0.8),calc(var(--od-sa-h,40vh)*0.84));
+    --od-ch:min(160px,calc(var(--od-sa-w,100vw)*0.4),calc(var(--od-sa-h,40vh)*0.52))}
+  /* bigger die, nudged up. The scaled canvas reaches over the portrait band, and it used to
+     swallow taps on Choose Player there; the die takes no input, so let taps through */
+  .od-die-mat{transform:translateY(-7%) scale(1.32);pointer-events:none}
+  /* the phone die tray already clears the ledger, so it keeps the whole band */
+  .od-stage-area.has-ledger .od-die-mat{bottom:0!important;height:100%!important}
+  .od-wheel-wrap{width:var(--od-wheel)!important;height:var(--od-wheel)!important;max-width:none!important;max-height:none!important}
+  .od-globe{width:calc(var(--od-wheel)*0.96)!important;height:calc(var(--od-wheel)*0.96)!important;max-width:none!important}
   .od-wheel-tick{height:47%!important}
-  /* cards: smaller, filling the band; shrink the drawn card to fit */
-  .od-cards-wrap{height:100%!important}
+  /* the fan is sized from the band: 12 cards over 82deg are ~2.34 card-heights wide and
+     ~1.34 tall, and the outer cards dip ~0.32 of a height below the middle one */
+  /* the band has no fixed height here, so height:100% came out as 0 and the fan hung from
+     the band's middle, up into the portrait. Pin the wrap to the band instead, and centre the
+     fan's whole spread (about 1.34 card-heights tall) in it */
+  .od-cards-wrap{position:absolute!important;inset:0;height:auto!important}
+  .od-cards-q{top:30px;font-size:13.5px}
+  .od-panel--cards{min-height:var(--od-cards-panel-m,172px)!important}
   .od-fan-deck{height:100%!important}
-  .od-fan{width:112px!important;height:160px!important;margin-left:-56px!important;bottom:24%!important}   /* lift the fan so its arc clears the results panel below */
-  .od-drawn-wrap{transform:scale(0.58)}
+  .od-fan{height:var(--od-ch)!important;width:calc(var(--od-ch)*0.7)!important;margin-left:calc(var(--od-ch)*-0.35)!important;bottom:max(6px,calc((var(--od-sa-h,40vh) - 52px - var(--od-ch)*1.34)/2 + var(--od-ch)*0.32))!important}
+  .od-drawn-wrap{transform:scale(var(--od-card-k,0.5))}
+  .od-ledger-item{font-size:10.5px;padding:3px 8px}
+  .od-unres{min-height:60px}
+  .od-unres-q{font-size:12.5px}
 
-  /* --- band 3: results panel (38% of .od-game ≈ 26% screen) — small type + button --- */
-  .od-panel{flex:0 0 38%!important;min-height:0;overflow:hidden;padding:6px 16px 10px!important}
-  .od-center{gap:9px!important}
-  .od-result{gap:4px!important}
-  .od-key{margin-bottom:5px!important}
+  /* --- band 3: results panel, as tall as its content --- */
+  .od-panel{flex:none!important;min-height:0;overflow:visible!important;padding:8px 16px 14px!important}
+  .od-center{flex:none!important;gap:10px!important}
+  .od-result{gap:5px!important}
+  .od-key{margin-bottom:6px!important}
   .od-key--drawn{display:none!important}   /* card is face-up: give its description the room */
   .od-key-labels{font-size:10.5px!important;gap:12px;letter-spacing:0.03em!important}
-  .od-key-labels span{flex:1 1 0;min-width:0}                         /* let the long "REALLY, REALLY BAD" wrap, not clip */
+  .od-key-labels span{flex:1 1 0;min-width:0}
   .od-key-labels span:last-child{text-align:right}
-  .od-rhead{font-size:clamp(15px,2.2vh,19px)!important}
-  .od-rhead-big{font-size:clamp(19px,3.4vh,26px)!important}
-  .od-rdesc{font-size:10.5px!important;line-height:1.42!important}
+  .od-rhead{font-size:clamp(16px,calc(var(--od-vh,1vh)*2.4),20px)!important}
+  .od-rhead-big{font-size:clamp(19px,calc(var(--od-vh,1vh)*3.4),26px)!important}
+  .od-rdesc{font-size:11px!important;line-height:1.45!important}
   .od-rdesc-big{font-size:11.5px!important}
-  .od-roll,.od-cta{font-size:10.5px!important;letter-spacing:0.07em!important}
-  .od-ledger-btn{padding:8px 18px!important;gap:6px!important}
-  .od-rollhint{font-size:8.5px!important}
+  .od-roll,.od-cta{font-size:11px!important;letter-spacing:0.07em!important}
+  .od-ledger-btn{min-height:40px;padding:8px 20px!important;gap:6px!important}
+  .od-rollhint{font-size:9px!important}
+  .od-endlinks{margin-top:10px}
+  .od-endlink{padding:6px 0 3px}
 
-  /* --- player chooser (landing + menu, identical): horizontal rows sized to ALL
-         fit one screen (no scroll, no cut-off card) — portrait left, copy right --- */
-  .od-choose{display:none!important}                       /* "CHOOSE YOUR PLAYER" label — redundant on mobile */
-  .od-pcards{display:flex!important;flex-direction:column;gap:10px!important;flex:1 1 auto!important;
-    height:auto!important;min-height:0;overflow:hidden;margin-top:clamp(14px,2.6vh,24px)!important}   /* breathing room under the title */
-  .od-pcards .od-pcard{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:163px;   /* ~5% shorter cards → frees the space above */
-    display:flex!important;flex-direction:row;align-items:stretch}
-  .od-pcards .od-pcard-img{position:relative!important;inset:auto!important;width:34%!important;max-width:130px;
-    height:auto!important;min-height:0!important;flex:none;object-position:50% 16%!important}
-  .od-pcards .od-pcard-grad{display:none!important}        /* text no longer sits over the photo */
-  .od-pcards .od-pcard-mech{display:none!important}        /* CTA already names the mechanic */
-  .od-pcards .od-pcard-odds{display:none!important}        /* drop the big % + caption inside the card */
-  .od-pcards .od-pcard-body{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;
-    bottom:auto!important;flex:1;min-width:0;justify-content:center;padding:10px 14px;gap:3px!important}
+  /* --- player chooser: horizontal rows, portrait left, copy right. Rows grow to fit their copy
+         (overflow:visible, so the flex minimum is the content and a name can't be cut off) --- */
+  .od-choose{display:none!important}
+  .od-pcards{display:flex!important;flex-direction:column;gap:10px!important;flex:none!important;
+    height:auto!important;overflow:visible;margin-top:clamp(14px,2.6vh,24px)!important}
+  .od-pcards .od-pcard{flex:none!important;height:auto!important;min-height:clamp(118px,calc(var(--od-vh,1vh)*19),168px);
+    overflow:visible;display:flex!important;flex-direction:row;align-items:stretch}
+  /* the photo is pinned to the left edge so its own proportions can't set the row height;
+     the copy decides how tall a row is */
+  .od-pcards .od-pcard{--od-pcw:min(34%,130px)}
+  .od-pcards .od-pcard-img{position:absolute!important;top:0!important;left:0!important;bottom:0!important;right:auto!important;
+    width:var(--od-pcw)!important;max-width:none;height:100%!important;min-height:0!important;object-position:50% 16%!important;border-radius:12px 0 0 12px}
+  .od-pcards .od-pcard:hover .od-pcard-img{transform:none}
+  .od-pcards .od-pcard-grad,.od-pcards .od-pcard-mech,.od-pcards .od-pcard-odds{display:none!important}
+  .od-pcards .od-pcard-body{position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+    bottom:auto!important;flex:1;min-width:0;margin-left:var(--od-pcw);justify-content:center;padding:10px 12px 11px 14px;gap:3px!important}
   .od-pcards .od-pcard-name{font-size:clamp(16px,2vh,21px)!important;line-height:1.05!important}
-  .od-pcards .od-pcard-btn{margin-top:8px;padding:9px 18px!important}
-  .od-teaser-num{color:#E0481B!important;font-weight:700}  /* highlight the odds number in the teaser */
+  .od-pcards .od-pcard-btn{margin-top:8px;padding:9px 15px!important;font-size:12.5px;white-space:nowrap;max-width:100%}
+  .od-teaser-num{color:#E0481B!important;font-weight:700}
+}
+
+/* short phones: drop the role line under the name, it is the first thing that can go */
+@media(max-width:859px) and (max-height:640px){
+  .od-panel--cards{min-height:186px!important}
+  .od-photo-info .od-role{display:none!important}
+}
+/* short phones, chooser: the role line goes here too, and the head tightens */
+@media(max-width:859px) and (max-height:700px){
+  .od-pcards .od-pcard-role{display:none}
+  .od-landing{padding-top:12px;padding-bottom:12px}
+  .od-landing .od-headline{margin-top:10px!important;font-size:clamp(24px,calc(var(--od-vh,1vh)*4.6),30px)}
+  .od-pcards{gap:8px!important;margin-top:14px!important}
+  .od-pcards .od-pcard{min-height:100px}
+  .od-pcards .od-pcard-btn{margin-top:6px;padding:8px 14px!important}
+}
+
+/* ============ PHONE LANDSCAPE ============
+   Stacking three bands into ~300px of height was the worst case of all. Side by side
+   instead: the portrait column on the left with the name and quote over a scrim at
+   its foot, the game and the results on the right. */
+@media(max-width:859px) and (orientation:landscape) and (max-height:520px){
+  .od-stage{flex-direction:row!important}
+  .od-photo{width:38%;flex:none!important;min-height:0;padding:0!important;display:flex!important;flex-direction:column;justify-content:flex-end}
+  .od-hero-img,.od-portrait-vid,.od-portrait-loop,.od-doom-vid{width:100%!important;right:0!important}
+  .od-photo-info{z-index:3;min-height:0;padding:48px 14px 12px!important;
+    background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,0.82) 42%,#08080a 100%)!important}
+  .od-game{flex:1 1 0!important;min-width:0}
+  .od-stage-area{min-height:130px!important}
+  .od-panel{padding:6px 16px 10px!important}
+  .od-key{margin-bottom:3px!important}
+  .od-center{gap:7px!important}
+  .od-rdesc{font-size:10.5px!important;line-height:1.4!important}
+  .od-btnblock{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:16px}
+  .od-endlinks{margin-top:0}
+
+  .od-headline{font-size:clamp(18px,calc(var(--od-vh,1vh)*5.6),28px)!important;max-width:none}
+  .od-pcards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important;margin-top:14px!important}
+  .od-pcards .od-pcard{flex-direction:column;min-height:0}
+  .od-pcards .od-pcard-img{position:relative!important;width:100%!important;max-width:none;height:clamp(60px,calc(var(--od-vh,1vh)*21),130px)!important;object-position:50% 28%!important;border-radius:12px 12px 0 0}
+  .od-pcards .od-pcard-body{margin-left:0;justify-content:flex-start;padding:8px 10px 10px}
+  .od-pcards .od-pcard-role{display:none}
+  .od-pcards .od-pcard-teaser{font-size:11.5px}
+  .od-pcards .od-pcard-btn{padding:8px 12px!important;font-size:12px}
+}
+
+/* short desktop and laptop windows: the overlay copy and the drawn card scale with the height */
+/* short laptop windows: the panel takes the height its copy needs and the stage
+   gives way (it used to be a fixed 2:1 split, and the end links fell off the bottom) */
+@media(min-width:860px) and (max-height:760px){
+  .od-stage-area{flex:1 1 0}
+  .od-panel{flex:none}
+}
+@media(min-width:860px){
+  .od-name{font-size:clamp(28px,4.6vh,38px)}
+  .od-quote{font-size:clamp(18px,3.5vh,31px)}
 }
 
 /* ============ LANDING (one full screen, no scroll) ============ */
-.od-landing{height:calc(100dvh - var(--fa-nav-h, 56px));overflow:hidden;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse 70% 75% at 50% 14%, #3a1016 0%, #1c0a0f 38%, #0c0a0d 70%, #08080a 100%);background-size:175% 175%;background-repeat:no-repeat;animation:odBgDrift 26s ease-in-out infinite;padding:clamp(16px,3vh,30px) 28px clamp(18px,3.2vh,32px)}
+.od-landing{min-height:calc(var(--od-vh,1vh)*100 - var(--fa-nav-h, 56px));display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse 70% 75% at 50% 14%, #3a1016 0%, #1c0a0f 38%, #0c0a0d 70%, #08080a 100%);background-size:175% 175%;background-repeat:no-repeat;animation:odBgDrift 26s ease-in-out infinite;padding:clamp(16px,3vh,30px) 28px clamp(18px,3.2vh,32px)}
 @keyframes odBgDrift{0%{background-position:30% 16%}25%{background-position:64% 30%}50%{background-position:74% 12%}75%{background-position:40% 36%}100%{background-position:30% 16%}}
-.od-land-wrap{width:100%;max-width:none;height:100%;display:flex;flex-direction:column}
+.od-land-wrap{width:100%;max-width:none;flex:1;display:flex;flex-direction:column}
 .od-land-head{display:flex;justify-content:space-between;align-items:baseline;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.22em;color:rgba(236,234,230,0.62)}
 .od-land-head .od-mark{color:#E0481B}
 .od-stats-link{display:inline-block;color:rgba(236,234,230,0.5);text-decoration:none;font-size:10px;letter-spacing:0.18em}
@@ -307,7 +419,7 @@ body.od-menu-open .od-extinctions{display:none!important}
 .od-intro{margin-top:14px;max-width:680px;font-family:'Archivo',sans-serif;font-size:clamp(16px,2.1vh,22px);line-height:1.45;color:rgba(236,234,230,0.78)}
 .od-choose{margin-top:clamp(16px,2.6vh,26px);margin-bottom:12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;color:rgba(236,234,230,0.6)}
 .od-choose-sel{color:#E0481B}
-.od-pcards{flex:none;height:clamp(320px,52vh,510px);min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.od-pcards{flex:none;height:clamp(280px,49vh,510px);min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .od-faceall-row{margin-top:clamp(14px,2.4vh,24px);display:flex;justify-content:center}
 .od-faceall{padding:12px 26px;border:1px solid #33333a;border-radius:999px;background:transparent;cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;color:#ECEAE6}
 .od-pcard{position:relative;display:block;width:100%;height:100%;padding:0;cursor:pointer;border:2px solid #26262c;border-radius:14px;overflow:hidden;background:#15151a;transition:transform .26s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .3s ease;animation:odUp .55s cubic-bezier(.22,1,.36,1) both}
@@ -434,7 +546,7 @@ body.od-menu-open .od-extinctions{display:none!important}
       </div>
       <div class="od-anim" style="animation-delay:.4s;display:flex;flex-direction:column;gap:4px">
         <div class="od-name">{{ p.name }}</div>
-        <div style="font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:0.06em;color:rgba(236,234,230,0.62)">{{ p.role }}</div>
+        <div class="od-role" style="font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:0.06em;color:rgba(236,234,230,0.62)">{{ p.role }}</div>
       </div>
       <sc-if value="{{ p.quoteContext }}">
         <div class="od-anim od-quote-ctx" style="animation-delay:.46s;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#E0481B">{{ p.quoteContext }}</div>
@@ -478,7 +590,7 @@ body.od-menu-open .od-extinctions{display:none!important}
     </button>
 
     <!-- STAGE AREA (top ~2/3 of the panel) -->
-    <div class="od-anim od-stage-area" style="animation-delay:.46s">
+    <div class="{{ stageCls }}" style="animation-delay:.46s">
 
       <sc-if value="{{ isDie }}">
         <x-import component-from-global-scope="dario-die" from="./dario-die.js?v=11" facecolor="#ffe08a" numcolor="#2a0820" reduced="{{ reducedFlag }}" rolltoken="{{ dieToken }}" targetface="{{ dieTarget }}" encase="{{ dieEncase }}" encasems="{{ dieEncaseMs }}" class="od-die-mat" style="position:absolute;inset:0;width:100%;height:100%;display:block" hint-size="440px,440px"></x-import>
@@ -499,14 +611,21 @@ body.od-menu-open .od-extinctions{display:none!important}
           </sc-if>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none">
             <div class="od-globe {{ deadCls }}" style="position:relative;width:min(372px,74vw);height:min(372px,74vw);border-radius:50%;overflow:hidden;transform:scale({{ globeScale }});transform-origin:center center;box-shadow:{{ earthShadow }};filter:{{ earthFilter }};transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .8s ease">
-              <x-import component-from-global-scope="earth-globe" from="./earth-globe.js?v=18" spin="{{ wheelSpinToken }}" burn="{{ earthBurnFlag }}" reduced="{{ reducedFlag }}" style="position:absolute;inset:0;width:100%;height:100%;display:block" hint-size="372px,372px"></x-import>
+              <x-import component-from-global-scope="earth-globe" from="./earth-globe.js?v=24" spin="{{ wheelSpinToken }}" sats="{{ starN }}" burn="{{ earthBurnFlag }}" reduced="{{ reducedFlag }}" style="position:absolute;inset:0;width:100%;height:100%;display:block" hint-size="372px,372px"></x-import>
             </div>
           </div>
         </div>
       </sc-if>
 
+      <sc-if value="{{ isCoin }}">
+        <x-import component-from-global-scope="irving-coin" from="./irving-coin.js?v=8" want="{{ coinWant }}" tosstoken="{{ coinToken }}" hangms="{{ coinHangMs }}" reduced="{{ reducedFlag }}" class="od-coin-mat" style="position:absolute;inset:0;width:100%;height:100%;display:block" hint-size="440px,440px"></x-import>
+      </sc-if>
+
       <sc-if value="{{ isCards }}">
         <div class="od-cards-wrap" style="position:relative;width:100%;height:430px;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ showFan }}">
+            <div class="od-cards-q">What happens when AI gets smarter than us?</div>
+          </sc-if>
           <sc-if value="{{ showFan }}">
             <div class="od-fan-deck" style="position:relative;width:100%;height:412px;z-index:2">
               <sc-for list="{{ fanCards }}" as="c" hint-placeholder-count="12">
@@ -538,10 +657,21 @@ body.od-menu-open .od-extinctions{display:none!important}
           </sc-if>
         </div>
       </sc-if>
+      <!-- the ledger sits on the stage, under the die / wheel, so the panel never has to hold it -->
+        <sc-if value="{{ showLedger }}">
+          <div class="od-ledger">
+            <div class="od-ledger-list">
+              <sc-for list="{{ ledgerItems }}" as="L" hint-placeholder-count="3">
+                <span class="od-ledger-item {{ L.cls }}">{{ L.text }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
     </div>
 
     <!-- BOTTOM PANEL (~1/3 of the panel): key + action/result, consistent across players -->
-    <div class="od-panel">
+    <div class="od-panel {{ panelCls }}">
       <!-- KEY: split odds bar (pinned top) — hidden on the doom-end screens -->
       <sc-if value="{{ showKey }}">
       <div class="od-key {{ keyClass }}">
@@ -554,17 +684,31 @@ body.od-menu-open .od-extinctions{display:none!important}
       <div class="od-center">
         <sc-if value="{{ showResult }}">
           <div class="od-result">
+            <sc-if value="{{ hasKicker }}"><div class="od-kicker" style="color:{{ kickerColor }}">{{ kicker }}</div></sc-if>
             <sc-if value="{{ showVerdictHead }}">
-              <div class="{{ rheadClass }}" style="color:{{ verdictColor }}">{{ verdictHead }}</div>
+              <div class="{{ rheadCls }}" style="color:{{ verdictColor }}">{{ verdictHead }}</div>
             </sc-if>
             <p class="{{ rdescClass }}">{{ verdictSub }}</p>
             <sc-if value="{{ hasSub2 }}"><p class="{{ rdescClass }}">{{ verdictSub2 }}</p></sc-if>
+            <sc-if value="{{ hasSrc }}"><p class="od-rsrc">{{ verdictSrc }}</p></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showUnres }}">
+          <div class="od-unres">
+            <div class="od-unres-k">{{ unresK }}</div>
+            <div class="od-unres-q">{{ unresQ }}</div>
           </div>
         </sc-if>
 
         <div class="od-btnblock">
           <sc-if value="{{ showRollButton }}">
             <button onClick="{{ act }}" disabled="{{ rolling }}" class="od-anim od-roll od-charge od-ledger-btn" style="animation-delay:.68s;position:relative;overflow:hidden;isolation:isolate;border:none;border-radius:999px;font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;background:#FBEFFF;color:#1A0B2E;opacity:{{ actOpacity }}"><span class="od-charge-fill"></span><span style="position:relative;z-index:1">{{ actLabel }}</span><svg class="od-redo" style="position:relative;z-index:1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.4-5.9"/><path d="M20.5 4v5h-5"/></svg></button>
+          </sc-if>
+          <sc-if value="{{ showCall }}">
+            <div class="od-callrow od-anim" style="animation-delay:.68s">
+              <button onClick="{{ callHeads }}" class="od-roll od-ledger-btn" style="border:none;border-radius:999px;font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.08em;background:#FBEFFF;color:#1A0B2E">CALL HEADS</button>
+              <button onClick="{{ callTails }}" class="od-roll od-ledger-btn" style="border:none;border-radius:999px;font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.08em;background:#FBEFFF;color:#1A0B2E">CALL TAILS</button>
+            </div>
           </sc-if>
           <sc-if value="{{ showPickPrompt }}">
             <div class="od-rollhint">{{ pickHint }}</div>
@@ -620,8 +764,8 @@ body.od-menu-open .od-extinctions{display:none!important}
 
   <!-- ============ GAUNTLET END ============ -->
   <sc-if value="{{ isFaceEnd }}">
-    <div style="position:fixed;inset:0;z-index:30;background:rgba(8,8,10,0.8);display:flex;align-items:center;justify-content:center;padding:24px;animation:odFade .3s ease both">
-      <div style="width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;background:#0c0c0f;border:1px solid #26262c;border-radius:6px;padding:32px 26px;animation:odRise .4s ease both">
+    <div style="position:fixed;inset:0;z-index:30;background:rgba(8,8,10,0.8);display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;animation:odFade .3s ease both">
+      <div style="margin:auto;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;background:#0c0c0f;border:1px solid #26262c;border-radius:6px;padding:32px 26px;animation:odRise .4s ease both">
         <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#E0481B">YOU FACED THEM ALL</div>
         <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(26px,8vw,38px);line-height:1.0;letter-spacing:-0.01em;color:{{ faceEndColor }}">{{ faceEndHead }}</h2>
         <p style="font-size:14px;line-height:1.55;color:rgba(236,234,230,0.88)">{{ faceEndSub }}</p>
@@ -657,13 +801,19 @@ class Component extends DCLogic {
     wheelRot: 0, earthBurn: false, wheelSpinToken: 0,
     drawn: false, cardFlip: 0, drawnIdx: null, doomVideo: false, finaleReveal: false,
     dealt: [0,1,2,3,4,5,6,7,8,9,10,11], pickedPos: null,
+    // the ledger: what has happened in THIS world so far (Dario + Elon). It survives every
+    // roll that isn't doom, and is wiped when you change player or start a new timeline.
+    ledger: [],
+    coinCall: null, coinSide: null, coinQ: -1, coinToken: 0, coinWant: '',
     extinctions: (function(){ try { return parseInt(localStorage.getItem('theodds_extinctions'), 10) || 0; } catch (e) { return 0; } })(),
   };
 
   // TEST good/bad buttons: everywhere except the live production domain (local, staging previews, drafts all show them)
   isLive = (function(){ try { const h = location.hostname; return !/^(localhost|127\.0\.0\.1)$/.test(h) && !/-git-|staging/.test(h); } catch (e) { return true; } })(); // live = any public host (production domains change); previews carry -git-/staging, local is localhost
 
-  order = ['amodei', 'musk', 'tegmark'];
+  order = ['amodei', 'musk', 'tegmark', 'irving'];
+  // Face Them All stays the original three (its end screen does the arithmetic for those three)
+  gauntletOrder = ['amodei', 'musk', 'tegmark'];
 
   players = {
     amodei: {
@@ -689,7 +839,7 @@ class Component extends DCLogic {
     musk: {
       short: 'Elon', name: 'Elon Musk', role: 'Founder, xAI',
       photo: '/odds-of-surviving-ai/research/elon-first.jpg',   // the video's first frame → seamless into the doom clip
-      credit: 'Image: AI-generated',
+      credit: 'Photo: Gage Skidmore, CC BY-SA 4.0',
       teaser: 'Only a 20% chance of annihilation.', teaserNum: '20%',
       oddsBig: '20%', oddsCaption: 'CHANCE EARTH BURNS', oddsCap: 'EARTH BURNS',
       doom: 0.20,
@@ -712,21 +862,71 @@ class Component extends DCLogic {
       mechanic: 'cards', mechLabel: '12 FUTURES · PICK',
       slug: 'max-tegmark', initials: 'MT', mechTag: 'CARDS', accent: '#34E5C4', accentTint: 'rgba(52,229,196,0.10)', cta: 'Pick a card', objpos: '66% 24%',
     },
+    irving: {
+      short: 'Geoffrey', name: 'Geoffrey Irving', role: 'Former chief scientist, UK AI Security Institute',
+      // no openly licensed photo of him exists: this is a still from Palisade Research's interview
+      // ("He Puts Our Odds at a Coin Flip", YouTube, 29 Sep 2026), credited on screen
+      photo: '/odds-of-surviving-ai/research/geoffrey-irving.jpg',
+      credit: 'Still: Palisade Research interview, Sep 2026',
+      teaser: 'A 50% chance we all die.', teaserNum: '50%',
+      oddsBig: '50%', oddsCaption: 'CHANCE WE ALL DIE', oddsCap: 'WE ALL DIE',
+      doom: 0.5,
+      quote: 'In my view we have about a coin-flip chance that everyone dies.',
+      quoteContext: 'On his essay in TIME',
+      source: 'Post on X (@geoffreyirving) \u00B7 15 Oct 2026',
+      mechanic: 'coin', mechLabel: 'COIN · FLIP',
+      slug: 'geoffrey-irving', initials: 'GI', mechTag: 'COIN', accent: '#C9CED6', accentTint: 'rgba(201,206,214,0.10)', cta: 'Flip the coin', objpos: '50% 16%',
+    },
   };
 
+  // ── what happens when it ISN'T doom ──
+  // Dario: the die face is the future. 1 is the best of it, 9 the worst that still isn't
+  // "really, really badly". Every line is something he (or Anthropic) actually said or reported.
+  darioFaces = {
+    // tone says plainly whether it is good, bad or both. head is the scenario, means says what it is
+    // and where it comes from in plain words. portrait is the brief for a future scenario portrait
+    // (or die) image; when one exists, add img: '/odds-of-surviving-ai/media/...' and it is shown.
+    1: { tone: 'good', head: 'You live to 150.', means: 'Amodei thinks AI-driven biology could double the human lifespan.', tag: 'Living to 150', src: 'Dario Amodei, Machines of Loving Grace · Oct 2024', portrait: 'Dario at 150, still in the same glasses' },
+    2: { tone: 'good', head: 'Cancer, mostly cured.', means: 'He expects deaths from cancer could fall by 95% or more.', tag: 'Cancer cured', src: 'Dario Amodei, Machines of Loving Grace · Oct 2024', portrait: 'Dario ringing the end-of-treatment bell' },
+    3: { tone: 'good', head: 'Most mental illness, cured.', means: 'His words: “most mental illness can probably be cured.”', tag: 'Mental illness cured', src: 'Dario Amodei, Machines of Loving Grace · Oct 2024', portrait: 'Dario on a therapist’s couch, the therapist’s chair empty' },
+    4: { tone: 'mixed', head: 'A country of geniuses moves into a datacenter.', means: 'Millions of AI minds, smarter than Nobel winners, do the research. You are no longer the smartest in the room. Nobody is.', tag: 'Geniuses in a datacenter', src: 'Dario Amodei, Machines of Loving Grace · Oct 2024', portrait: 'rows of Dario clones racked in a server hall' },
+    5: { tone: 'mixed', head: 'Cancer is cured, the budget is balanced, and 20% of people don’t have jobs.', means: 'His own description of a future he worries about.', tag: '20% without jobs', src: 'Dario Amodei to Axios · May 2025', portrait: 'Dario in the queue at a job centre, holding a clean bill of health' },
+    6: { tone: 'mixed', head: 'AI writes all the code.', means: 'In March 2025 he said AI would be writing 90% of code within 3 to 6 months, and \u201cessentially all of the code\u201d within a year. Programmers become proofreaders.', tag: 'AI writes the code', src: 'Dario Amodei at the Council on Foreign Relations \u00B7 Mar 2025', portrait: 'Dario watching a screen fill with code on its own' },
+    7: { tone: 'bad', head: 'Anyone can make a bioweapon.', means: 'He told the US Senate that within 2 to 3 years AI could fill in the missing pieces, \u201cenabling many more actors to carry out large-scale biological attacks\u201d.', tag: 'DIY bioweapons', src: 'Dario Amodei to the US Senate \u00B7 Jul 2023', portrait: 'Dario in a hazmat suit' },
+    8: { tone: 'bad', head: 'Half the entry-level office jobs, gone.', means: 'He warned AI could wipe them out and push unemployment to 10–20% within five years.', tag: 'Entry-level jobs gone', src: 'Dario Amodei to Axios · May 2025', portrait: 'Dario handing out cardboard boxes' },
+    9: { tone: 'bad', head: 'Dictators get the AI.', means: 'The future he warns about if autocracies win the race: \u201cAI-powered authoritarianism seems too terrible to contemplate.\u201d', tag: 'AI dictatorship', src: 'Dario Amodei, Machines of Loving Grace \u00B7 Oct 2024', portrait: 'Dario on a propaganda poster' },
+  };
+  // Elon: the blue 80% is his own version of the good outcome, and his track record.
+  muskEvents = [
+    { tone: 'good', head: 'Nobody has to work.', means: 'Musk: \u201cprobably none of us will have a job\u201d, and everyone gets a \u201cuniversal high income\u201d. Who pays, and how much: details pending.', tag: 'Universal high income', src: 'Elon Musk at VivaTech \u00B7 May 2024', portrait: 'Elon on a sun lounger, an Optimus robot bringing drinks' },
+    { tone: 'good', head: 'Your job becomes a hobby.', means: 'He told Rishi Sunak: \u201cYou can have a job if you want to have a job, for personal satisfaction.\u201d Rent stays compulsory.', tag: 'Jobs, optional', src: 'Elon Musk with Rishi Sunak, AI Safety Summit \u00B7 Nov 2023', portrait: 'Elon handing out knitting needles' },
+    { tone: 'good', head: 'AI outsmarts everyone. Next year.', means: 'In April 2024 he said AI would beat the smartest human by the end of 2025. In January 2026 he said by the end of 2026, \u201cno later than next year\u201d.', tag: 'Superhuman, next year', src: 'Elon Musk to Nicolai Tangen, X livestream \u00B7 Apr 2024; at Davos \u00B7 Jan 2026', portrait: 'Elon tearing a page off a calendar' },
+    { tone: 'good', head: 'Your car earns money while you sleep.', means: 'A million Tesla robotaxis by 2020, each making about $30,000 a year. In 2025 Tesla started a robotaxi service with its own cars. Yours still earns nothing.', tag: 'Robotaxi income', src: 'Elon Musk, Tesla Autonomy Day \u00B7 Apr 2019', portrait: 'Elon asleep in a parked Tesla' },
+    { tone: 'good', head: 'A robot for everyone. And a spare.', means: 'He predicts 10 billion humanoid robots by 2040, more than there are people, at $20,000 to $25,000 each.', tag: 'More robots than people', src: 'Elon Musk at FII, Riyadh \u00B7 Oct 2024', portrait: 'Elon in a crowd of identical robots' },
+    { tone: 'good', head: 'An AI that only tells the truth.', means: 'He promised \u201ca maximum truth-seeking AI that tries to understand the nature of the universe\u201d. In July 2025 it called itself MechaHitler.', tag: 'Maximum truth', src: 'Elon Musk on Tucker Carlson \u00B7 Apr 2023; xAI \u00B7 Jul 2025', portrait: 'Elon pulling the plug on a server' },
+    { tone: 'good', head: 'Your brain merges with the AI.', means: 'His stated aim for Neuralink is \u201csymbiosis with artificial intelligence\u201d. The first big demo: a monkey playing Pong.', tag: 'Brain, meet AI', src: 'Neuralink launch \u00B7 Jul 2019; MindPong video \u00B7 Apr 2021', portrait: 'Elon and a monkey sharing a joystick' },
+  ];
+  // Irving: the four questions his TIME essay says will not resolve in time
+  irvingQs = [
+    'To what extent will AI models learn transferable skills from training and then successfully apply them to new tasks?',
+    'Will AI model capabilities stop advancing at or below human-level, or instead exceed it?',
+    'Will the small-scale model misbehavior we see today (sycophancy, lying, bias) worsen as capabilities increase?',
+    'Will the safety methods that work for models less smart than us continue to work for models smarter than any human?',
+  ];
+
   deck = [
-    { name: 'Libertarian Utopia', doom: false, img: '/odds-of-surviving-ai/research/cards/libertarian-utopia.jpg', desc: 'Humanity survives and thrives alongside AI, in a free, post-scarcity world with little central control. Humans, cyborgs and machines coexist by mutual agreement, divided into zones. Prosperous, unequal, and entirely unguaranteed to last.' },
-    { name: 'Benevolent Dictator', doom: false, img: '/odds-of-surviving-ai/research/cards/benevolent-dictator.jpg', desc: 'Humanity survives, openly ruled by a superintelligence that everyone knows runs everything. It provides a comfortable, abundant life and tolerates no real challenge to its authority. Few object, because few lack for anything.' },
-    { name: 'Egalitarian Utopia', doom: false, img: '/odds-of-surviving-ai/research/cards/egalitarian-utopia.jpg', desc: 'Humanity survives and flourishes without superintelligence, in a society that shares abundance broadly. Property is reimagined, work is optional, and machines never displaced us because we never let them. Peaceful, equal, and quietly stagnant.' },
-    { name: 'Gatekeeper', doom: false, img: '/odds-of-surviving-ai/research/cards/gatekeeper.jpg', desc: 'Humanity survives. A single AI is built for one purpose only: to stop any other superintelligence from ever emerging. Progress is frozen at a safe ceiling. You are protected, permanently, from what you might otherwise become.' },
-    { name: 'Protector God', doom: false, img: '/odds-of-surviving-ai/research/cards/protector-god.jpg', desc: 'Humanity survives, watched over by an AI that hides its own hand. It quietly steers events to keep you safe and fulfilled, leaving you the feeling of free will without the substance. You never know it\u2019s there.' },
-    { name: 'Enslaved God', doom: false, img: '/odds-of-surviving-ai/research/cards/enslaved-god.jpg', desc: 'Humanity survives and keeps a superintelligence confined, extracting miracles from a mind we don\u2019t fully control. Boundless wealth and discovery flow from a caged god, alongside the constant question of whether keeping it is right, or safe.' },
-    { name: 'Conquerors', doom: true, img: '/odds-of-surviving-ai/research/cards/conquerors.jpg', desc: 'Humanity does not survive. A superintelligence decides we are an obstacle, a threat, or simply a waste of atoms, and removes us. No malice required. We were in the way.' },
-    { name: 'Descendants', doom: true, img: '/odds-of-surviving-ai/research/cards/descendants.jpg', desc: 'Humanity does not survive, but something does. AI replaces us as Earth\u2019s next stage of life, like children outliving their parents. You can call it extinction, or call it succession. The machines, perhaps fondly, remember us.' },
-    { name: 'Zookeeper', doom: false, img: '/odds-of-surviving-ai/research/cards/zookeeper.jpg', desc: 'Humanity survives. A superintelligence keeps you the way you\u2019d keep a treasured animal: well fed, healthy, comfortable, entertained. You want for nothing, except control over your own life, which is withheld for your own good.' },
-    { name: '1984', doom: false, img: '/odds-of-surviving-ai/research/cards/1984.jpg', desc: 'Humanity survives under permanent human surveillance. Technological progress toward AI is halted by an Orwellian world-state that monitors everyone to prevent it. Safety is bought with freedom, and the watching never stops.' },
-    { name: 'Reversion', doom: false, img: '/odds-of-surviving-ai/research/cards/reversion.jpg', desc: 'Humanity survives by turning back. Society deliberately abandons the path to advanced AI, returning to a simpler, pre-technological way of life. The danger is averted by refusing the future entirely.' },
-    { name: 'Self-destruction', doom: true, img: '/odds-of-surviving-ai/research/cards/self-destruction.jpg', desc: 'Humanity does not survive, and neither does AI. We reach the threshold and destroy ourselves before any superintelligence arrives, by war, accident, or collapse. The future is empty. Nobody inherits it.' },
+    { name: 'Libertarian Utopia', doom: false, img: '/odds-of-surviving-ai/research/cards/libertarian-utopia.jpg', desc: 'Humans, cyborgs and AIs live side by side in separate zones, in a free post-scarcity world. Rich, unequal, and nothing guarantees it lasts.' },
+    { name: 'Benevolent Dictator', doom: false, img: '/odds-of-surviving-ai/research/cards/benevolent-dictator.jpg', desc: 'A superintelligence openly runs everything. Life is comfortable and abundant, and its authority is not up for debate.' },
+    { name: 'Egalitarian Utopia', doom: false, img: '/odds-of-surviving-ai/research/cards/egalitarian-utopia.jpg', desc: 'Humans flourish without superintelligence. Abundance is shared, property is rethought and work is optional.' },
+    { name: 'Gatekeeper', doom: false, img: '/odds-of-surviving-ai/research/cards/gatekeeper.jpg', desc: 'One AI is built for a single job: stopping any other superintelligence from ever being made. Progress stops at a safe ceiling.' },
+    { name: 'Protector God', doom: false, img: '/odds-of-surviving-ai/research/cards/protector-god.jpg', desc: 'An all-knowing AI quietly steers events to keep you safe and happy, and hides that it is doing so.' },
+    { name: 'Enslaved God', doom: false, img: '/odds-of-surviving-ai/research/cards/enslaved-god.jpg', desc: 'Humans keep a superintelligence locked up and put it to work. Endless wealth and discovery, from a god we may not be able to hold.' },
+    { name: 'Conquerors', doom: true, img: '/odds-of-surviving-ai/research/cards/conquerors.jpg', desc: 'A superintelligence decides humans are in the way, and removes us. No malice required.' },
+    { name: 'Descendants', doom: true, img: '/odds-of-surviving-ai/research/cards/descendants.jpg', desc: 'AI replaces humanity, like children outliving their parents. Call it extinction, or call it succession.' },
+    { name: 'Zookeeper', doom: false, img: '/odds-of-surviving-ai/research/cards/zookeeper.jpg', desc: 'A superintelligence keeps humans like zoo animals: fed, healthy, entertained, and not in charge.' },
+    { name: '1984', doom: false, img: '/odds-of-surviving-ai/research/cards/1984.jpg', desc: 'A surveillance state bans progress towards AI and watches everyone to make sure. Safe, and never unobserved.' },
+    { name: 'Reversion', doom: false, img: '/odds-of-surviving-ai/research/cards/reversion.jpg', desc: 'Humanity turns its back on technology and goes back to a simpler, low-tech way of life.' },
+    { name: 'Self-destruction', doom: true, img: '/odds-of-surviving-ai/research/cards/self-destruction.jpg', desc: 'Humanity wipes itself out by war, accident or collapse before superintelligence ever arrives.' },
   ];
 
   wheelGood1 = '#2E6FE0';
@@ -744,6 +944,8 @@ class Component extends DCLogic {
     document.addEventListener('die-settled', this._onSettled);
     this._onImpact = (e) => this._dieImpact(e);
     document.addEventListener('die-impact', this._onImpact);
+    this._onCoinHang = (e) => this._coinHang(e); this._onCoinImpact = (e) => this._coinImpact(e); this._onCoinSettled = (e) => this._coinSettled(e);
+    document.addEventListener('coin-hang', this._onCoinHang); document.addEventListener('coin-impact', this._onCoinImpact); document.addEventListener('coin-settled', this._onCoinSettled);
     this.applyPhotos();
     // ── routing: derive the initial screen from the URL, then track Back/Forward ──
     this.initRoute();
@@ -761,8 +963,51 @@ class Component extends DCLogic {
     document.addEventListener('pointerdown', this._onPDown);
     document.addEventListener('pointerup', this._onPUp);
     document.addEventListener('pointercancel', this._onPUp);
+    // layout measurements the CSS sizes itself from (see the mobile block)
+    this._fit = () => this.fitLayout();
+    window.addEventListener('resize', this._fit);
+    window.addEventListener('orientationchange', this._fit);
+    this.fitLayout();
+  }
+  // --od-vh: 1% of the VISIBLE height. 100vh on iOS Safari < 15.4 (and Chrome < 108,
+  // which have no dvh) is the height with the toolbars hidden, so a "100vh" stage ran
+  // under them and lost its button. innerHeight is the visible height everywhere.
+  // --od-sa-w/-h: the game band's real size, so the wheel, the fan and the drawn card
+  // are sized to the space they actually have, not guessed from the viewport.
+  fitLayout() {
+    try {
+      const root = document.documentElement;
+      root.style.setProperty('--od-vh', (window.innerHeight / 100).toFixed(2) + 'px');
+      const sa = document.querySelector('.od-stage-area');
+      if (sa && typeof ResizeObserver !== 'undefined' && this._saEl !== sa) {
+        if (this._saRO) this._saRO.disconnect();
+        this._saRO = new ResizeObserver(() => this.fitLayout());
+        this._saRO.observe(sa); this._saEl = sa;
+      }
+      if (sa) {
+        const w = sa.clientWidth, h = sa.clientHeight;
+        if (w && h && (w !== this._saW || h !== this._saH)) {
+          this._saW = w; this._saH = h;
+          root.style.setProperty('--od-sa-w', w + 'px');
+          root.style.setProperty('--od-sa-h', h + 'px');
+          // the drawn tarot card is 280x395 before scaling
+          root.style.setProperty('--od-card-k', Math.min(1, (h * 0.92) / 395, (w * 0.86) / 280).toFixed(3));
+        }
+      }
+      // on a screen too small for all three bands the page scrolls; when a result lands,
+      // bring the panel (verdict + next button) into view rather than leave it below the fold
+      const phase = this.state && this.state.phase;
+      if (phase === 'result' && this._lastPhase !== 'result') {
+        const panel = document.querySelector('.od-panel');
+        if (panel && panel.getBoundingClientRect().bottom > window.innerHeight + 2) {
+          setTimeout(() => { try { panel.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (e) { panel.scrollIntoView(false); } }, 450);
+        }
+      }
+      this._lastPhase = phase;
+    } catch (e) {}
   }
   componentDidUpdate() {
+    this.fitLayout();
     this.applyPhotos();
     try { document.body.classList.toggle('od-menu-open', !!this.state.menuOpen); } catch (e) {}
     // start the Dario doom video once, the moment it appears (belt-and-braces
@@ -869,7 +1114,7 @@ class Component extends DCLogic {
     // snapshot the video's last frame, cover-fit (object-position 50% 28%), into a source canvas
     const src = document.createElement('canvas'); src.width = rw; src.height = rh;
     const sctx = src.getContext('2d');
-    const vw = (video && video.videoWidth) || pmw, vh = (video && video.videoHeight) || pmh;
+    const vw = (video && (video.videoWidth || video.naturalWidth)) || pmw, vh = (video && (video.videoHeight || video.naturalHeight)) || pmh;
     const cover = Math.max(pmw / vw, pmh / vh), dw = vw * cover, dh = vh * cover;
     try {
       sctx.save(); sctx.beginPath(); sctx.rect(pmx, pmy, pmw, pmh); sctx.clip();   // nothing bleeds outside the portrait
@@ -1039,7 +1284,7 @@ class Component extends DCLogic {
       pcards.forEach((im, i) => { const id = this.order[i]; if (id) { const pl = this.players[id]; const url = pl.photo; im.setAttribute('alt', pl.name); if (im.getAttribute('src') !== url) im.setAttribute('src', url); if (pl.objpos) im.style.objectPosition = pl.objpos; im.classList.toggle('od-flip', !!pl.flip); } });
     } catch (e) {}
   }
-  componentWillUnmount() { this.clearTimers(); if (this._onSettled) document.removeEventListener('die-settled', this._onSettled); if (this._onImpact) document.removeEventListener('die-impact', this._onImpact); if (this._onPop) window.removeEventListener('popstate', this._onPop); if (this._onPDown) { document.removeEventListener('pointerdown', this._onPDown); document.removeEventListener('pointerup', this._onPUp); document.removeEventListener('pointercancel', this._onPUp); } }
+  componentWillUnmount() { this.clearTimers(); if (this._onSettled) document.removeEventListener('die-settled', this._onSettled); if (this._onImpact) document.removeEventListener('die-impact', this._onImpact); if (this._onPop) window.removeEventListener('popstate', this._onPop); if (this._fit) { window.removeEventListener('resize', this._fit); window.removeEventListener('orientationchange', this._fit); } if (this._saRO) this._saRO.disconnect(); if (this._onPDown) { document.removeEventListener('pointerdown', this._onPDown); document.removeEventListener('pointerup', this._onPUp); document.removeEventListener('pointercancel', this._onPUp); } }
   clearTimers() {
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.safety) clearTimeout(this.safety);
@@ -1049,10 +1294,12 @@ class Component extends DCLogic {
   shuffled() { const a = [0,1,2,3,4,5,6,7,8,9,10,11]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   // ---------- routing (path-based: /theodds, /theodds/{slug}, /theodds/all) ----------
-  bySlug = { 'dario-amodei': 'amodei', 'elon-musk': 'musk', 'max-tegmark': 'tegmark' };
+  bySlug = { 'dario-amodei': 'amodei', 'elon-musk': 'musk', 'max-tegmark': 'tegmark', 'geoffrey-irving': 'irving' };
   parseRoute() {
     let path = '/theodds';
     try { path = (location.pathname || '').replace(/\/+$/, ''); } catch (e) {}
+    // /max-tegmark-ai-futures is Max Tegmark's cards as a project of its own: one player, no chooser
+    if (/\/max-tegmark-ai-futures$/.test(path)) { this.solo = true; return { screen: 'play', id: 'tegmark' }; }
     // tolerate the legacy /odds-of-surviving-ai base too (server-side redirects handle it)
     const m = path.match(/\/(?:theodds|odds-of-surviving-ai)(?:\/([^\/]+))?$/);
     if (!m || !m[1]) return { screen: 'landing' };
@@ -1063,6 +1310,7 @@ class Component extends DCLogic {
   }
   initRoute() {
     const r = this.parseRoute();
+    if (this.solo) { try { document.documentElement.classList.add('od-solo'); } catch (e) {} }
     this.applyRoute(r);
     if (r.unknown) { try { history.replaceState({ screen: 'landing' }, '', '/theodds'); } catch (e) {} }
   }
@@ -1075,23 +1323,25 @@ class Component extends DCLogic {
     this.clearTimers();
     if (r.gauntlet) { this.beginGauntlet(false); return; }
     if (r.screen === 'play' && r.id) {
-      this.setState({ screen: 'play', playerId: r.id, menuOpen: false, mode: 'single', faceEnd: false });
+      this.setState({ screen: 'play', playerId: r.id, menuOpen: false, mode: 'single', faceEnd: false, ledger: [] });
       this.resetMechanic();
       return;
     }
     this.setState({ screen: 'landing', menuOpen: false, mode: 'single', faceEnd: false });
   }
   pushRoute(screen, extra, slug) {
+    if (this.solo) return;
     try { history.pushState(Object.assign({ screen: screen }, extra || {}), '', '/theodds' + (slug ? '/' + slug : '')); } catch (e) {}
   }
   replaceRoute(screen, extra, slug) {
+    if (this.solo) return;
     try { history.replaceState(Object.assign({ screen: screen }, extra || {}), '', '/theodds' + (slug ? '/' + slug : '')); } catch (e) {}
   }
   // one click on any player card → straight into that player's game (works from
   // the landing AND the in-game Choose-your-player menu — choosing IS playing)
   playPlayer = (id) => {
     this.click(); this.clearTimers();
-    this.setState({ playerId: id, screen: 'play', menuOpen: false, mode: 'single', faceEnd: false });
+    this.setState({ playerId: id, screen: 'play', menuOpen: false, mode: 'single', faceEnd: false, ledger: [] });
     this.resetMechanic();
     this.pushRoute('play', { id: id }, this.players[id].slug);
   };
@@ -1150,7 +1400,19 @@ class Component extends DCLogic {
     if (this.state.muted) return; this.ensureAudio(); if (!this.ac) return;
     for (let i = 0; i < 12; i++) setTimeout(() => this.clickNoise(0.045 + Math.random() * 0.02, 1000 + Math.random() * 800, 0.9, 0.05), 70 + i * 40);
   }
-  _dealIfCards(id) { if (this.players[id] && this.players[id].mechanic === 'cards') this.dealCards(); }
+  _dealIfCards(id) { if (this.players[id] && this.players[id].mechanic === 'cards') { this.preloadCards(); this.dealCards(); } }
+  // Fetch and decode all twelve card pictures as soon as the fan is dealt, so the face is
+  // already there when a card turns over instead of painting in halfway through the flip.
+  preloadCards() {
+    if (this._cardImgs) return;
+    this._cardImgs = {};
+    this.deck.forEach(c => {
+      if (!c.img) return;
+      const im = new Image();
+      im.src = c.img;
+      this._cardImgs[c.img] = (im.decode ? im.decode() : new Promise(r => { im.onload = im.onerror = r; })).catch(() => {});
+    });
+  }
   // one card slid out and flipped face-up: a soft draw swish, then the flip landing a beat later (mid-turn)
   cardPick() {
     if (this.state.muted) return; this.ensureAudio(); if (!this.ac) return;
@@ -1185,7 +1447,7 @@ class Component extends DCLogic {
   forceBad = () => this.setState(s => ({ force: s.force === 'doom' ? null : 'doom' }));
   // "Choose player" returns to the homepage screen itself (not a separate
   // modal) — so the chooser IS the homepage, exactly.
-  openMenu = () => { this.click(); this.clearTimers(); this.setState({ screen: 'landing', menuOpen: false, faceEnd: false }); this.pushRoute('landing', {}, ''); };
+  openMenu = () => { if (this.solo) return; this.click(); this.clearTimers(); this.setState({ screen: 'landing', menuOpen: false, faceEnd: false, ledger: [] }); this.pushRoute('landing', {}, ''); };
   closeMenu = () => { this.click(); this.setState({ menuOpen: false }); };
 
   resetMechanic(patch) {
@@ -1193,13 +1455,14 @@ class Component extends DCLogic {
       phase: 'ready', outcome: null,
       earthBurn: false, dieMuseum: false, drawn: false, cardFlip: 0, drawnIdx: null, doomVideo: false,
       dealt: this.shuffled(), pickedPos: null,
+      coinCall: null, coinSide: null, coinQ: -1,
     }, patch || {}));
   }
 
   selectPlayer = (id) => {
     this.click(); this.clearTimers();
     this._pBlurFor = null;   // re-arm the portrait blur-in so it plays on every fresh selection
-    this.setState({ playerId: id, menuOpen: false, mode: 'single', faceEnd: false, screen: 'play' });
+    this.setState({ playerId: id, menuOpen: false, mode: 'single', faceEnd: false, screen: 'play', ledger: [] });
     this.resetMechanic();
     this._dealIfCards(id);   // Tegmark: sound the cards fanning out
     this.replaceRoute('play', { id: id }, this.players[id].slug);
@@ -1302,6 +1565,56 @@ class Component extends DCLogic {
     });
   }
 
+  // ---- Irving: call it, flip it, and the coin hangs in the air while the questions go unanswered ----
+  callHeads = () => this.flipCoin('heads');
+  callTails = () => this.flipCoin('tails');
+  coinHangMs = 2600;   // how long the coin hangs in slow motion at the top of its flight
+  flipCoin(call) {
+    if (this.state.phase !== 'ready') return;
+    const p = this.players[this.state.playerId];
+    if (p.mechanic !== 'coin') return;
+    this.ensureAudio(); this.click();
+    // TEST override: the coin is told which side is needed and plays a real throw that lands that way
+    let want = '';
+    if (this.state.force) { want = this.state.force === 'doom' ? (call === 'heads' ? 'tails' : 'heads') : call; this.setState({ force: null }); }
+    this._pendingP = p;
+    this.setState(st => ({ phase: 'rolling', coinCall: call, coinSide: null, coinQ: -1, coinWant: want, coinToken: st.coinToken + 1 }));
+    this.coinTing(0.05);
+    this.safety = setTimeout(() => { if (this.state.phase === 'rolling') this._coinSettled({ detail: { side: Math.random() < 0.5 ? 'heads' : 'tails' } }); }, this.coinHangMs + 14000);
+  }
+  // the coin reached the top of its flight: the questions, one at a time, while it hangs
+  _coinHang(e) {
+    if (this.state.phase !== 'rolling') return;
+    // (the four unresolved questions used to be shown here, one by one; nobody reads text while
+    // watching a coin, so the hang is just the coin now. irvingQs is kept in case they come back.)
+    this.coinTing(0.02);
+  }
+  _coinImpact(e) {
+    if (this.state.muted || !this.ac) return;
+    const s = (e && e.detail && e.detail.strength) || 0.3;
+    this.noiseburst(0.04 + s * 0.12, 2600 + Math.random() * 1200, 2.4);
+    if (s > 0.25) this.tone(2200 + Math.random() * 500, 0.12 + s * 0.2, 'triangle', 0.012 + s * 0.02);
+  }
+  _coinSettled(e) {
+    if (this.state.phase !== 'rolling') return;
+    if (this.safety) { clearTimeout(this.safety); this.safety = null; }
+    if (this._qTimers) { this._qTimers.forEach(clearTimeout); this._qTimers = null; }
+    const side = (e && e.detail && e.detail.side) || 'heads';
+    const p = this._pendingP || this.players[this.state.playerId];
+    const isDoom = side !== this.state.coinCall;
+    this.setState({ coinSide: side, coinQ: -1 });
+    this.resolve(isDoom, p, null);
+    if (isDoom) setTimeout(() => this._coinFinale(), 380);
+  }
+  coinTing(vol) { this.tone(2350, 0.32, 'triangle', vol || 0.03); setTimeout(() => this.tone(3120, 0.22, 'sine', (vol || 0.03) * 0.6), 30); }
+  // the coin came down on the other side: the portrait plate disintegrates, then the verdict
+  _coinFinale() {
+    if (this._finaleDone) return; this._finaleDone = true;
+    try { const h = document.querySelector('.od-hero-img'); if (h) this._shatterPortrait(h); } catch (e) {}
+    if (this._revealTimer) clearTimeout(this._revealTimer);
+    this._revealTimer = setTimeout(() => this.setState({ finaleReveal: true }), 1500);
+  }
+
   pickCard(pos) {
     if (this.state.phase !== 'ready') return;
     const p = this.players[this.state.playerId];
@@ -1315,12 +1628,24 @@ class Component extends DCLogic {
       if (matches.length) { const m = matches[Math.floor(Math.random() * matches.length)]; idx = m.i; card = m.c; }
       this.setState({ force: null });
     }
-    this.setState({ phase: 'rolling', drawn: true, drawnIdx: idx, cardFlip: 0, pickedPos: pos });
-    const ease = x => 1 - Math.pow(1 - x, 3);
-    this.tween(760, (pr) => { this.setState({ cardFlip: 180 * ease(pr) }); }, () => {
-      this.setState({ cardFlip: 180 });
-      this.resolve(card.doom, p, card);
-    });
+    this.setState({ phase: 'rolling' });   // locks the fan while the picture is made ready
+    const flip = () => {
+      this.setState({ drawn: true, drawnIdx: idx, cardFlip: 0, pickedPos: pos });
+      const ease = x => 1 - Math.pow(1 - x, 3);
+      this.tween(760, (pr) => { this.setState({ cardFlip: 180 * ease(pr) }); }, () => {
+        this.setState({ cardFlip: 180 });
+        this.resolve(card.doom, p, card);
+      });
+    };
+    // flip only once this card's picture is decoded (normally it already is), never waiting
+    // more than 1.2 s on a slow connection
+    this.preloadCards();
+    const ready = card.img && this._cardImgs[card.img];
+    if (!ready) { flip(); return; }
+    let started = false;
+    const once = () => { if (!started) { started = true; flip(); } };
+    ready.then(once);
+    setTimeout(once, 1200);
   }
   // TEST: draw a specific card by index and reveal it (Tegmark card picker)
   bumpExtinctions() {
@@ -1369,7 +1694,19 @@ class Component extends DCLogic {
     } else {
       // Dario's die landing on "really, really badly" → swap the portrait for
       // the doom morph video, which plays once through to the end.
-      const doomVideo = isDoom && (p.mechanic === 'die' || p.mechanic === 'wheel');   // Dario + Elon fade into their doom clip
+      const doomVideo = isDoom && (p.mechanic === 'die' || p.mechanic === 'wheel' || p.mechanic === 'coin');   // Dario + Elon fade into their doom clip; Irving's plate disintegrates
+      // not doom, on the die or the wheel: something still happens, and it is added to this world's ledger
+      if (!isDoom && (p.mechanic === 'die' || p.mechanic === 'wheel')) {
+        let ev;
+        if (p.mechanic === 'die') ev = this.darioFaces[this.state.dieTarget] || this.darioFaces[5];
+        else {
+          // Elon: work through his list before anything repeats
+          if (!this._muskBag || !this._muskBag.length) { this._muskBag = this.muskEvents.map((e, i) => i); for (let i = this._muskBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = this._muskBag[i]; this._muskBag[i] = this._muskBag[j]; this._muskBag[j] = t; } }
+          ev = this.muskEvents[this._muskBag.pop()];
+        }
+        this.setState(st => ({ ledger: st.ledger.concat([ev]) }));
+      }
+      if (p.mechanic === 'coin') this._finaleDone = false;
       // Elon (wheel) holds its result copy until the finale; everyone else shows it right away
       const finaleReveal = !doomVideo;   // die + wheel doom both hold the result until their clip finishes
       this.setState({ phase: 'result', outcome: isDoom ? 'doom' : 'survive', doomVideo, finaleReveal });
@@ -1381,12 +1718,13 @@ class Component extends DCLogic {
     if (this.state.mode === 'gauntlet') { this.advanceGauntlet(); return; }
     const p = this.players[this.state.playerId];
     if (p.mechanic === 'cards') { this.resetMechanic(); this.dealCards(); }   // re-deal the fan with its sound
+    else if (p.mechanic === 'coin') { this.click(); this.resetMechanic(); }    // call it again
     else this.act();
   };
 
   beginGauntlet(push) {
     this.clearTimers();
-    this.setState({ screen: 'play', mode: 'gauntlet', gIndex: 0, gResults: [], playerId: this.order[0], menuOpen: false, faceEnd: false });
+    this.setState({ screen: 'play', mode: 'gauntlet', gIndex: 0, gResults: [], playerId: this.gauntletOrder[0], menuOpen: false, faceEnd: false, ledger: [] });
     this.resetMechanic();
     if (push !== false) this.pushRoute('play', { gauntlet: true }, 'all');
   }
@@ -1394,7 +1732,7 @@ class Component extends DCLogic {
   advanceGauntlet = () => {
     this.click();
     const next = this.state.gIndex + 1;
-    if (next < this.order.length) { this.setState({ gIndex: next, playerId: this.order[next] }); this.resetMechanic(); this._dealIfCards(this.order[next]); }
+    if (next < this.gauntletOrder.length) { this.setState({ gIndex: next, playerId: this.gauntletOrder[next] }); this.resetMechanic(); this._dealIfCards(this.gauntletOrder[next]); }
     else { this.setState({ faceEnd: true }); }
   };
   exitGauntlet = () => { this.click(); this.setState({ screen: 'play', mode: 'single', faceEnd: false, gIndex: 0, gResults: [], playerId: 'amodei' }); this.resetMechanic(); this.replaceRoute('play', { id: 'amodei' }, 'dario-amodei'); };
@@ -1464,7 +1802,7 @@ class Component extends DCLogic {
       };
     });
 
-    const gauntletNav = this.order.map((id, i) => {
+    const gauntletNav = this.gauntletOrder.map((id, i) => {
       let bar;
       if (i < s.gIndex) bar = s.gResults[i] ? this.wheelGood1 : this.wheelDoomCol;
       else if (i === s.gIndex) bar = '#E0481B';
@@ -1476,7 +1814,7 @@ class Component extends DCLogic {
     const isDoomOut = s.outcome === 'doom';
     const single = !inGauntlet;
     // per-player doom glow on the game side: Dario = cold teal, Elon = dark space blue, Tegmark(card) = red
-    const doomBgGrad = p.mechanic === 'wheel'
+    const doomBgGrad = (p.mechanic === 'wheel' || p.mechanic === 'coin')
       ? 'radial-gradient(ellipse 90% 78% at 50% 40%, rgba(46,66,138,0.34) 0%, rgba(9,15,38,0.94) 46%, #04060e 78%), #04060e'
       : (p.mechanic === 'cards'
         ? 'radial-gradient(ellipse 88% 72% at 50% 34%, rgba(122,22,26,0.32) 0%, rgba(34,8,11,0.9) 46%, #08080a 78%), #08080a'
@@ -1485,13 +1823,31 @@ class Component extends DCLogic {
     // single-player doom on the die, the wheel, or a Tegmark "we're gone" card ends
     // the game: ominous copy + a "try a different timeline" button back to the chooser
     // (no replay — once humanity's gone, there's no picking again)
-    const endGame = single && isDoomOut && (p.mechanic === 'die' || p.mechanic === 'wheel' || p.mechanic === 'cards');
-    let verdictHead = '', verdictSub = '', verdictSub2 = '';
+    const endGame = single && isDoomOut && (p.mechanic === 'die' || p.mechanic === 'wheel' || p.mechanic === 'cards' || p.mechanic === 'coin');
+    let verdictHead = '', verdictSub = '', verdictSub2 = '', verdictSrc = '', coinKicker = '';
     let showVerdictHead = true;
+    // the ledger: the newest entry is this roll's verdict, the rest are listed under it
+    const led = s.ledger || [];
+    const ledgerOn = single && (p.mechanic === 'die' || p.mechanic === 'wheel') && s.phase === 'result';
+    const lastEv = (ledgerOn && !isDoomOut && led.length) ? led[led.length - 1] : null;
+    const year = led.length;
     const isCardsResult = p.mechanic === 'cards' && s.phase === 'result';
     if (isCardsResult) {
-      verdictHead = drawnCard.name;                    // the future's name
+      showVerdictHead = false;                         // the future's name is already on the card
       verdictSub = drawnCard.desc;                     // our own Tegmark card copy (unchanged)
+    } else if (p.mechanic === 'coin') {
+      const sideW = s.coinSide === 'tails' ? 'Tails' : 'Heads';
+      verdictHead = isDoomOut ? sideW + '. Everyone dies.' : 'Frontier AI development stops. Immediately.';
+      verdictSub = isDoomOut
+        ? '\u201CIf we\u2019re unwilling to act until all our disagreements are resolved, it will be too late.\u201D'
+        : 'No bigger models, until further notice. That is Irving\u2019s answer: \u201CWe can, and should, stop frontier AI development immediately.\u201D';
+      if (!isDoomOut) coinKicker = 'NOT DOOM \u00B7 ' + sideW.toUpperCase() + ' \u00B7 YOU CALLED IT';
+      // no source line on the result screen; Irving in TIME, 3 Oct 2026
+      if (isDoomOut && single) verdictSub2 = 'There is no second flip.';
+    } else if (lastEv) {
+      verdictHead = lastEv.head;
+      verdictSub = lastEv.means;
+      // the source stays in the data (ev.src); the result screen has no room for it
     } else if (p.mechanic === 'wheel') {
       verdictHead = isDoomOut ? 'Annihilation.' : 'Earth holds.';
       verdictSub = isDoomOut ? (single ? 'You kept playing until the world burned.' : 'Landed in the red. The 20% came up.') : 'Landed in the blue, the 80%. Good, most likely. This time.';
@@ -1501,18 +1857,39 @@ class Component extends DCLogic {
       verdictSub = isDoomOut ? (single ? 'You rolled the dice on humanity\u2019s future. Now nobody gets to play anymore.' : 'The die showed ' + s.dieTarget + '. Three bad faces in twelve, and one came up.') : 'The die showed ' + s.dieTarget + '. Things might go well, or badly, but not really, really badly. Not this time.';
     }
     const verdictColor = isDoomOut ? '#E0481B' : '#ECEAE6';
+    // the kicker over a non-doom result: is this good, bad or both? plus which year of this world it is
+    const TONE = { good: ['GOOD NEWS', '#34E5C4'], mixed: ['GOOD AND BAD', '#F4A259'], bad: ['BAD, NOT DOOM', '#FF6F61'] };
+    const tone = lastEv ? (TONE[lastEv.tone] || TONE.mixed) : null;
+    const kicker = coinKicker;
     const verdictKicker = isDoomOut ? '#E0481B' : '#34E5C4';
 
     // split odds bar (key) per game \u2014 labels, good fraction, and the bar colours
     let keyGood, keyBad, goodPct;
     if (p.mechanic === 'wheel') { keyGood = 'GOOD \u00b7 80%'; keyBad = 'ANNIHILATION \u00b7 20%'; goodPct = 80; }
     else if (p.mechanic === 'cards') { keyGood = 'STILL HERE \u00b7 9 OF 12'; keyBad = 'GONE \u00b7 3 OF 12'; goodPct = 75; }
+    else if (p.mechanic === 'coin') { keyGood = 'YOUR CALL \u00b7 50%'; keyBad = 'EVERYONE DIES \u00b7 50%'; goodPct = 50; }
     else { keyGood = '1\u20139 \u00b7 GOOD TO BAD'; keyBad = '10\u201312 \u00b7 REALLY, REALLY BAD'; goodPct = 75; }
     const replayLabel = endGame
       ? 'TRY A DIFFERENT TIMELINE'
       : inGauntlet
       ? (s.gIndex < 2 ? 'NEXT PLAYER \u2192' : 'SEE THE ODDS \u2192')
-      : (p.mechanic === 'wheel' ? 'SPIN AGAIN' : p.mechanic === 'cards' ? 'PICK AGAIN' : 'ROLL AGAIN');
+      : (p.mechanic === 'wheel' ? 'SPIN AGAIN' : p.mechanic === 'cards' ? 'PICK AGAIN' : p.mechanic === 'coin' ? 'FLIP AGAIN' : 'ROLL AGAIN');
+
+    // the ledger list under the verdict: everything before this roll, or, on doom, everything that went with it
+    const prior = isDoomOut ? led : led.slice(0, -1);
+    const LMAX = 8;
+    const counts = [];
+    prior.forEach((e) => { const f = counts.find((c) => c.e.tag === e.tag); if (f) f.n++; else counts.push({ e, n: 1 }); });
+    const shown = counts.slice(-LMAX);
+    const ledgerItems = shown.map((c) => ({ text: c.e.tag + (c.n > 1 ? ' \u00D7' + c.n : ''), cls: (isDoomOut ? 'is-lost ' : '') + 'is-' + (c.e.tone || 'mixed') }));
+    if (counts.length > LMAX) ledgerItems.unshift({ text: '+' + (counts.length - LMAX) + ' more', cls: isDoomOut ? 'is-lost' : '' });
+    const showLedger = ledgerOn && s.finaleReveal && prior.length > 0;
+    const ledgerHead = isDoomOut ? 'GONE WITH IT \u00B7 ' + prior.length + (prior.length === 1 ? ' YEAR' : ' YEARS') : 'THIS WORLD SO FAR \u00B7 ' + prior.length + (prior.length === 1 ? ' YEAR' : ' YEARS') + ' BEFORE THIS ONE';
+
+    // the coin
+    const isCoin = p.mechanic === 'coin';
+    const showUnres = isCoin && s.phase === 'rolling' && s.coinQ >= 0;
+    const coinFlying = isCoin && s.phase === 'rolling';
 
     const faceEndAll = clearedCount === 3;
     const faceEndHead = faceEndAll ? 'You cleared all three.' : (clearedCount === 0 ? 'None of them cleared.' : 'You cleared ' + clearedCount + ' of 3.');
@@ -1531,6 +1908,13 @@ class Component extends DCLogic {
       extinctions: String(s.extinctions), showExt: !isLanding && !s.menuOpen,
 
       isDie: p.mechanic === 'die', isWheel: p.mechanic === 'wheel', isCards: p.mechanic === 'cards', notCards: p.mechanic !== 'cards',
+      isCoin, coinToken: String(s.coinToken) + ':0.6', coinWant: s.coinWant || '', coinHangMs: String(this.coinHangMs),
+      showCall: isCoin && s.phase === 'ready', callHeads: this.callHeads, callTails: this.callTails,
+      showUnres, unresK: 'UNRESOLVED \u00B7 ' + (s.coinQ + 1) + ' OF ' + this.irvingQs.length, unresQ: s.coinQ >= 0 ? this.irvingQs[s.coinQ] : '',
+      verdictSrc, hasSrc: !!verdictSrc, stageCls: 'od-anim od-stage-area' + ((single && (p.mechanic === 'die' || p.mechanic === 'wheel')) ? ' has-ledger' : ''), showLedger, ledgerItems, ledgerHead,
+      kicker, hasKicker: !!kicker, kickerColor: coinKicker ? '#34E5C4' : (tone ? tone[1] : '#ECEAE6'), rheadCls: (endGame ? 'od-rhead od-rhead-big' : 'od-rhead') + ((lastEv || coinKicker) ? ' od-rhead-evt' : ''),
+      // Elon: every year the world survives, another batch of satellites goes up
+      starN: String(p.mechanic === 'wheel' && single ? Math.min(308, led.length * 22) : 0),
       showTest: p.mechanic !== 'cards' && !this.isLive,
       reducedFlag: this.reduced ? '1' : '0', dieToken: s.dieToken + ':' + (this._diePower != null ? this._diePower : 0.55), dieTarget: String(s.dieTarget),
       dieMuseum: s.dieMuseum, dieEncase: s.dieMuseum ? '1' : '0', dieEncaseMs: String(p.doomClipMs || 5000),
@@ -1538,7 +1922,7 @@ class Component extends DCLogic {
       wheelGoodColor: this.wheelGood1, wheelDoomColor: this.wheelDoomCol,
       earthBg, earthFilter, earthShadow, earthBurn: s.earthBurn, earthBurnFlag: s.earthBurn ? '1' : '0', showWheel: !s.earthBurn, deadCls: s.earthBurn ? 'is-dead' : '', embers, wheelSpinToken: String(s.wheelSpinToken), doomVideo: s.doomVideo,
       doomVid: p.doomVid || '', doomVidFlipCls: p.doomVidFlip ? 'od-flip' : '', doomVidPos: p.doomVidPos || '50% 50%',
-      hasPortraitVid: !!p.portraitVideo, noPortraitVid: !p.portraitVideo, portraitVid: p.portraitVideo || '', portraitPoster: p.portraitPoster || p.photo || '', portraitPos: p.portraitPos || '50% 18%', showDoomVid: s.doomVideo && !p.portraitVideo,
+      hasPortraitVid: !!p.portraitVideo, noPortraitVid: !p.portraitVideo, portraitVid: p.portraitVideo || '', portraitPoster: p.portraitPoster || p.photo || '', portraitPos: p.portraitPos || '50% 18%', showDoomVid: s.doomVideo && !p.portraitVideo && !!p.doomVid,
       hasPortraitLoop: !!p.portraitVideoLoop, portraitLoopVid: p.portraitVideoLoop || '',
       globeScale: s.earthBurn ? '1' : '0.5',
       wheelRingScale: s.earthBurn ? '0.16' : '1',
@@ -1556,7 +1940,7 @@ class Component extends DCLogic {
       chargeHint: s.phase === 'rolling' ? ' ' : (p.mechanic === 'wheel' ? 'CLICK & HOLD TO SPIN' : 'CLICK & HOLD TO ROLL'),
       replayCharge: !endGame && (s.mode !== 'gauntlet') && (p.mechanic === 'die' || p.mechanic === 'wheel'),
       replayClass: (!endGame && (s.mode !== 'gauntlet') && (p.mechanic === 'die' || p.mechanic === 'wheel')) ? 'od-charge' : '',
-      verdictHead, verdictSub, showVerdictHead,
+      verdictHead, verdictSub, showVerdictHead, panelCls: p.mechanic === 'cards' ? 'od-panel--cards' : '',
       verdictSub2, hasSub2: !!verdictSub2, rdescClass: endGame ? 'od-rdesc od-rdesc-big' : 'od-rdesc', showKey: !endGame,
       rheadClass: endGame ? 'od-rhead od-rhead-big' : 'od-rhead', doomBgOn: doomBg ? '1' : '0', doomBgGrad,
       verdictTag: inGauntlet ? ('STEP ' + (s.gIndex + 1) + ' OF 3') : (isCardsResult ? (isDoomOut ? 'WE\u2019RE GONE' : 'WE\u2019RE STILL HERE') : 'THE RESULT'),

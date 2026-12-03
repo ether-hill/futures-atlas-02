@@ -29,16 +29,24 @@ import type { Topic } from "./topics";
 export type ProjectVisibility = "live" | "draft";
 
 /**
- * A draft's place in the launch plan (see /plan). Only "month-1" exists so far:
- * a draft the plan expects to publish in the month after launch. Visibility is
- * unchanged, a candidate is still a draft, gated and unlisted for the public;
- * this only labels it for editors and groups it in their listings.
+ * How near a draft is to publishing, as the editors see it. Visibility is
+ * unchanged: a draft with a stage is still a draft, gated and unlisted for the
+ * public. This only tags its card for editors and groups their listings.
+ *
+ *  - "ready"       finished enough to publish; listed straight after the live ones
+ *  - "needs-work"  wanted, but not publishable as it stands; listed after those
+ *
+ * A draft with no stage is just a draft and sorts below both.
  */
-export type ProjectStage = "month-1";
+export type ProjectStage = "ready" | "needs-work";
 
 export const STAGE_LABEL: Record<ProjectStage, string> = {
-  "month-1": "Month 1 candidate",
+  ready: "Ready",
+  "needs-work": "Needs work",
 };
+
+/** The order the staged drafts are read in. Also the order of the two groups. */
+export const STAGE_ORDER: ProjectStage[] = ["ready", "needs-work"];
 
 /**
  * What a project IS, as opposed to what it is about.
@@ -152,6 +160,26 @@ export const projects: Project[] = [
     path: "/specimens",
     cta: "Open the bench",
   },
+  /*
+   * A replica of the cymatics site's V2 simulator page: the same engine and
+   * copy (src/lib/cymatics/, ported from the cymatics repo), on Atlas tokens.
+   */
+  {
+    id: "cymatics-simulator",
+    title: "Cymatics Simulator",
+    tagline:
+      "A dish of water driven from below, in code: the wavelength from the water, the figure from the dish, lit by a ring of LEDs. Dial the frequency and hear the tone.",
+    year: "2026",
+    date: "2026-10-06",
+    field: "Sound & physics",
+    topics: [],
+    kind: "tool",
+    status: "live",
+    visibility: "live",
+    path: "/cymatics-simulator",
+    image: "/projects/cymatics-simulator.jpg", // the simulator's own render, 140 Hz
+    cta: "Open the simulator",
+  },
   {
     id: "slime-quantum",
     title: "Slime mould and quantum computing",
@@ -179,6 +207,7 @@ export const projects: Project[] = [
     kind: "story",
     status: "live",
     visibility: "draft",
+    stage: "needs-work",
     path: "/throat-singing-quantum",
     image: "/projects/throat-singing-quantum.jpg",
     cta: "Read the story",
@@ -201,10 +230,27 @@ export const projects: Project[] = [
     topics: ["AI"],
     kind: "game",
     status: "in-progress",
-    visibility: "draft",
+    visibility: "live",
     path: "/stack-games",
     image: "/projects/stack-games.jpg",
     cta: "Play the boards",
+  },
+  {
+    id: "doom-score",
+    title: "The AI extinction conversation",
+    tagline:
+      "How talk of AI ending humanity grew from a forum footnote to a flood, 2009 to now, played as sound. Every dot is someone's guess at the chance, played as a note.",
+    year: "2026",
+    date: "2026-11-19",
+    field: "Foresight & evidence",
+    topics: ["AI", "Futures"],
+    kind: "story",
+    status: "live",
+    visibility: "live",
+    // the home is the score itself, with Play and Read (the chronicle)
+    path: "/ai-extinction-conversation",
+    image: "/projects/doom-score.jpg",
+    cta: "Play the score",
   },
   {
     id: "horizon-scan",
@@ -222,7 +268,6 @@ export const projects: Project[] = [
     // "Forthcoming" instead of its cta.
     status: "live",
     visibility: "draft",
-    stage: "month-1",
     path: "/horizon-scan",
     image: "/projects/horizon-scan.jpg",
     cta: "Open the scan",
@@ -299,7 +344,7 @@ export const projects: Project[] = [
     topics: ["Quantum", "AI"],
     kind: "visuals",
     status: "in-progress",
-    visibility: "draft",
+    visibility: "live",
     path: "/futures-in-figures",
     image: "/projects/futures-in-figures.jpg",
     cta: "See the charts",
@@ -315,7 +360,7 @@ export const projects: Project[] = [
     topics: ["Quantum"],
     kind: "visuals",
     status: "in-progress",
-    visibility: "draft",
+    visibility: "live",
     path: "/interactive-quantum-interference",
     image: "/projects/interactive-quantum-interference.jpg",
     cta: "Drop into the water",
@@ -363,7 +408,6 @@ export const projects: Project[] = [
     kind: "story",
     status: "live",
     visibility: "draft",
-    stage: "month-1",
     path: "/magnifica",
     image: "/projects/magnifica.jpg",
   },
@@ -379,9 +423,27 @@ export const projects: Project[] = [
     kind: "game",
     status: "live",
     visibility: "draft",
+    stage: "needs-work",
     path: "/theodds", // self-contained bundle served within this site (physically at /odds-of-surviving-ai/)
     image: "/projects/odds-of-surviving-ai.jpg",
     cta: "Play the odds",
+  },
+  {
+    // The Odds' Tegmark card draw on its own: same bundle, one player, no chooser.
+    id: "max-tegmark-ai-futures",
+    title: "Max Tegmark's AI futures",
+    tagline:
+      "What happens when AI gets smarter than us? The MIT physicist Max Tegmark sketched twelve futures. Draw one. Three of them end without us.",
+    year: "2026",
+    date: "2026-11-25",
+    field: "AI & risk",
+    topics: ["AI", "Futures"],
+    kind: "game",
+    status: "live",
+    visibility: "live",
+    path: "/max-tegmark-ai-futures",
+    image: "/projects/max-tegmark-ai-futures.jpg",
+    cta: "Draw a card",
   },
   {
     id: "signal-reactor",
@@ -613,6 +675,7 @@ export const projects: Project[] = [
     kind: "tool",
     status: "live",
     visibility: "draft",
+    stage: "needs-work",
     path: "/actually-hard-questions", // hand-authored static bundle, served within this site
     image: "/projects/actually-hard-questions.jpg",
   },
@@ -628,6 +691,7 @@ export const projects: Project[] = [
     kind: "story",
     status: "live",
     visibility: "draft",
+    stage: "needs-work",
     path: "/underground-intelligence", // the full project, served within this site
     image: "/projects/underground-intelligence.jpg",
   },
@@ -662,7 +726,7 @@ export const projects: Project[] = [
     image: "/projects/literal-frequency.jpg",
   },
   {
-    id: "ancestors",
+    id: "sourcelibrary",
     title: "Source Library × Futures Atlas Recommended Reading",
     tagline:
       "Fifty works from the Source Library, read as early versions of what the rest of the Atlas works on: mechanical reasoning, automata, the physics that became quantum, and prediction as a practice.",
@@ -673,8 +737,9 @@ export const projects: Project[] = [
     kind: "tool",
     status: "live",
     visibility: "draft",
-    path: "/ancestors",
-    image: "/projects/ancestors.jpg",
+    stage: "ready",
+    path: "/sourcelibrary",
+    image: "/projects/sourcelibrary.jpg",
     cta: "Open the shelf",
   },
   {
@@ -717,31 +782,8 @@ export const projectsOrdered: Project[] = [...projects].sort((a, b) =>
 /** Live projects kept off the homepage strip. They stay on /projects. */
 const OFF_HOMEPAGE = ["glossary"];
 
-/**
- * The published shelf, in the order it is read.
- *
- * Curated rather than chronological. The dates on the cards are real and stay
- * real, so the running order is stated here instead of being nudged by editing
- * them. Anything live and missing from this list keeps its date position at the
- * end, so forgetting to add an id can never hide a project.
- */
-const LIVE_ORDER = [
-  "interference",
-  "odds-of-surviving-ai",
-  "glossary",
-  "signal-reactor",
-  "quantum-spark",
-  "swipe-the-future",
-  "generatives",
-];
-
-/** Everything the public may see. */
-export const liveProjects: Project[] = (() => {
-  const rank = new Map(LIVE_ORDER.map((id, i) => [id, i] as const));
-  return projectsOrdered
-    .filter((p) => p.visibility === "live")
-    .sort((a, b) => (rank.get(a.id) ?? 1e6) - (rank.get(b.id) ?? 1e6));
-})();
+/** Everything the public may see, newest first like every other listing. */
+export const liveProjects: Project[] = projectsOrdered.filter((p) => p.visibility === "live");
 
 /**
  * The homepage strip. The same shelf, minus the projects that earn their place
@@ -753,17 +795,42 @@ export const homepageProjects: Project[] = liveProjects.filter(
   (p) => !OFF_HOMEPAGE.includes(p.id),
 );
 
-/** Unpublished work, listed only for a signed-in editor. Month-1 candidates
- *  first, since they are the drafts nearest to publishing. */
-export const draftProjects: Project[] = projectsOrdered
-  .filter((p) => p.visibility === "draft")
-  .sort((a, b) => Number(Boolean(b.stage)) - Number(Boolean(a.stage)));
+/**
+ * The running order inside the staged groups, stated here so the dates on the
+ * cards stay real. A staged draft missing from
+ * this list keeps its date position at the end of its group.
+ */
+const DRAFT_ORDER = [
+  // ready
+  "cymatics-simulator",
+  "interactive-quantum-interference",
+  "futures-in-figures",
+  "stack-games",
+  "sourcelibrary",
+  // needs work
+  "odds-of-surviving-ai",
+  "underground-intelligence",
+  "actually-hard-questions",
+  "throat-singing-quantum",
+];
 
-/** The drafts the plan expects to publish in the month after launch. */
-export const month1Candidates: Project[] = draftProjects.filter((p) => p.stage === "month-1");
+/** Unpublished work, listed only for a signed-in editor: ready first, then the
+ *  ones that need work, then every other draft, newest first. */
+export const draftProjects: Project[] = (() => {
+  const group = (p: Project) => (p.stage ? STAGE_ORDER.indexOf(p.stage) : STAGE_ORDER.length);
+  const rank = new Map(DRAFT_ORDER.map((id, i) => [id, i] as const));
+  return projectsOrdered
+    .filter((p) => p.visibility === "draft")
+    .sort((a, b) => group(a) - group(b) || (rank.get(a.id) ?? 1e6) - (rank.get(b.id) ?? 1e6));
+})();
 
-/** Drafts with no place in the plan yet. */
-export const unscheduledDrafts: Project[] = draftProjects.filter((p) => !p.stage);
+/** Drafts at one stage, in running order. */
+export function draftsAt(stage: ProjectStage): Project[] {
+  return draftProjects.filter((p) => p.stage === stage);
+}
+
+/** Drafts with no stage yet. */
+export const unstagedDrafts: Project[] = draftProjects.filter((p) => !p.stage);
 
 /** The list for the current viewer: editors get everything, the public gets live only. */
 export function visibleProjects(isEditor: boolean): Project[] {
@@ -789,13 +856,29 @@ export function kindsOf(items: Project[]): ProjectKind[] {
 export const projectFields: string[] = fieldsOf(liveProjects);
 
 /** In-site paths belonging to draft projects, what the middleware gate closes. */
-export const draftPaths: string[] = draftProjects.flatMap((p) => (p.path ? [p.path] : []));
+// Paths closed like a draft project's although their project is live: The AI extinction conversation is public at its
+// home and its chronicle, and its trial pages stay closed (open on staging previews via PREVIEW_PUBLIC).
+const DRAFT_TRIALS = [
+  "/ai-extinction-conversation/play-v02",
+  "/ai-extinction-conversation/play-v03",
+  "/ai-extinction-conversation/play-response",
+  "/ai-extinction-conversation/response",
+  "/ai-extinction-conversation/pages",
+  "/doom-score-v02",
+];
+// The reverse: pages that are public although their project is a draft. The Odds is a draft, but its
+// stats and research pages are linked from the live Max Tegmark's AI futures game, so they must answer.
+// Exact paths, not prefixes.
+const PUBLIC_UNDER_DRAFT = ["/theodds/stats", "/theodds/research"];
+export const draftPaths: string[] = [...draftProjects.flatMap((p) => (p.path ? [p.path] : [])), ...DRAFT_TRIALS];
 
 /**
  * True if `pathname` is a draft project's page (the path itself or anything
  * under it). Runs in Edge middleware, so it stays plain string work.
  */
 export function isDraftPath(pathname: string): boolean {
+  const bare = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (PUBLIC_UNDER_DRAFT.includes(bare)) return false;
   return draftPaths.some((base) => pathname === base || pathname.startsWith(`${base}/`));
 }
 

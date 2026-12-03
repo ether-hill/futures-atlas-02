@@ -25,6 +25,15 @@ const noStore = { "cache-control": "no-store" };
 
 export async function GET() {
   const configured = statsConfigured();
+  // Local dev has no store, so the stats page would only ever show its
+  // "not recorded" state. Read the production tally instead (read-only), so
+  // the page can be designed against real numbers. Never runs on Vercel.
+  if (!configured && process.env.NODE_ENV === "development") {
+    try {
+      const r = await fetch("https://futures-atlas.com/api/theodds/stats", { cache: "no-store" });
+      if (r.ok) return NextResponse.json({ ...(await r.json()), source: "production" }, { headers: noStore });
+    } catch {}
+  }
   const stats = await readStats();
   return NextResponse.json({ ok: true, configured, ...(stats ?? {}) }, { headers: noStore });
 }

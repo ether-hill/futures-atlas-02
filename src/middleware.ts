@@ -38,6 +38,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_COOKIE, readSession } from "./lib/admin-session";
 import { isDraftPath } from "./data/projects";
 import { isDraftPostPath } from "./data/posts";
+import { PREVIEW_FETCHER, SHARE_CARDS, shareCardHtml } from "./data/share-cards";
 
 // Runs on page-ish requests only: static assets, image optimisation and files
 // with an extension are skipped, so a draft bundle's own JS/CSS costs nothing
@@ -57,6 +58,7 @@ const INTERNAL_PATHS = [
   // already holds the cookie; see the route for which verb to open if it ships.
   "/api/specimens",
   "/logo-animator",
+  "/bumpers",
   "/design-system",
   "/style-guide",
   "/listen", // audio-reel build page (see src/components/audio-reel)
@@ -82,6 +84,7 @@ const STAGING_ONLY = [
   "/feed",
   "/api/feed",
   "/logo-animator",
+  "/bumpers",
   "/design-system",
   "/style-guide",
 ];
@@ -106,7 +109,10 @@ export const config = {
  * visitor gets. The bundle's own JS and CSS never reach this file (the matcher
  * above skips anything with an extension), so naming the page is enough.
  */
-const PREVIEW_PUBLIC = ["/interference/solo"];
+// The AI extinction conversation's trial pages on staging, sent round for comment (play-v02 2026-11-03; chronicle, response and
+// play-response 2026-11-11; play-v03 2026-11-19). The project is live at /ai-extinction-conversation and /ai-extinction-conversation/chronicle;
+// the trials are closed like drafts (DRAFT_TRIALS in projects.ts), so they open on previews only.
+const PREVIEW_PUBLIC = ["/interference/solo", "/ai-extinction-conversation/play-v02", "/ai-extinction-conversation/chronicle", "/ai-extinction-conversation/response", "/ai-extinction-conversation/play-response", "/ai-extinction-conversation/play-v03"];
 
 /**
  * A draft project's ENDPOINTS, which its page path does not cover.
@@ -206,6 +212,8 @@ export async function middleware(req: NextRequest) {
   ) {
     return sessionGate(req);
   }
+  // A listed page is open on staging even when it belongs to a draft project.
+  if (process.env.VERCEL_ENV === "preview" && PREVIEW_PUBLIC.includes(bare)) return NextResponse.next();
 
   // /api/tokens is the style-guide panel writing an override. It is a fetch from
   // a page that already required the editor cookie, so the same gate covers it.
@@ -237,6 +245,17 @@ async function sessionGate(req: NextRequest) {
 
   const editor = await readSession(req.cookies.get(ADMIN_COOKIE)?.value, secret);
   if (editor) return NextResponse.next();
+
+  // A link preview (WhatsApp, Slack, X…) of a page listed in share-cards.ts gets
+  // that card's head tags and nothing else, so a link sent to people who will
+  // sign in still unfurls with its picture. Everyone else gets the form.
+  const bareCard = req.nextUrl.pathname.replace(/\/+$/, "");
+  const card = SHARE_CARDS[bareCard];
+  if (card && req.method === "GET" && PREVIEW_FETCHER.test(req.headers.get("user-agent") ?? "")) {
+    return new NextResponse(shareCardHtml(card, req.nextUrl.origin, bareCard), {
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    });
+  }
 
   // A fetch wants an answer it can read, not the sign-in page's markup with a
   // 200 on it. Only the browser gets redirected to the form.

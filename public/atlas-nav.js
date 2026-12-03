@@ -14,6 +14,145 @@
   "fa-theme"): dark by default everywhere; light only if the user chose it.
   Edit THIS file to change the nav anywhere.
 */
+
+/*
+  Google Analytics (GA4, G-MZJ3PLZ4QT), behind a consent banner.
+
+  It lives here rather than in the Next layout because this is the one script
+  every surface loads, the static bundles included, so one banner and one tag
+  cover the whole site.
+
+  Nothing from Google loads until a visitor says yes. The answer is kept in
+  localStorage ("fa-consent": "yes:<ms>" | "no:<ms>", the time of the answer)
+  for twelve months, then the banner asks again. The
+  footer's "Cookie settings" (any element with data-fa-cookies) brings it back,
+  and saying no after a yes stops the tag and deletes its cookies.
+
+  The tag itself only ever loads on the production domain, so staging,
+  previews and localhost are never counted. The banner still appears there,
+  so it can be reviewed, but answering it changes nothing. The hub is a
+  client-side app, so later page changes are counted by GA4's own history
+  tracking (enhanced measurement), not by anything here.
+*/
+(function () {
+  var GA_ID = "G-MZJ3PLZ4QT";
+  var KEY = "fa-consent";
+  var host = location.hostname;
+  var PROD = host === "futures-atlas.com" || host === "www.futures-atlas.com";
+
+  var MAX_AGE = 365 * 24 * 3600 * 1000; // ask again after twelve months
+
+  function setChoice(v) { try { localStorage.setItem(KEY, v + ":" + Date.now()); } catch (e) {} }
+  function getChoice() {
+    var raw;
+    try { raw = localStorage.getItem(KEY); } catch (e) { return null; }
+    if (!raw) return null;
+    var parts = raw.split(":"), v = parts[0], t = Number(parts[1]);
+    if (v !== "yes" && v !== "no") return null;
+    // answers saved before the expiry existed carry no time: start their clock now
+    if (!t) { setChoice(v); return v; }
+    if (Date.now() - t > MAX_AGE) {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      if (v === "yes") stopGA(); // clear the old cookies until they say yes again
+      return null;
+    }
+    return v;
+  }
+
+  function loadGA() {
+    if (!PROD) return;
+    window["ga-disable-" + GA_ID] = false;
+    if (window.gtag) return; // already loaded on this page
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+  }
+
+  function stopGA() {
+    window["ga-disable-" + GA_ID] = true;
+    // _ga and _ga_<id>, set on the registrable domain
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (!/^_ga/.test(name)) return;
+      var gone = name + "=; Max-Age=0; path=/";
+      document.cookie = gone;
+      document.cookie = gone + "; domain=" + host.replace(/^www\./, "");
+      document.cookie = gone + "; domain=." + host.replace(/^www\./, "");
+    });
+  }
+
+  var CSS = [
+    ".fa-consent{position:fixed;z-index:10000;right:16px;bottom:16px;max-width:380px;",
+    "box-sizing:border-box;padding:18px 18px 16px;background:rgba(23,24,27,.97);color:rgba(243,241,236,.92);",
+    "border:1px solid rgba(243,241,236,.16);border-radius:2px;box-shadow:0 10px 40px rgba(0,0,0,.35);",
+    "font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;",
+    "opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}",
+    ".fa-consent.is-in{opacity:1;transform:none}",
+    ".fa-consent p{margin:0 0 14px}",
+    ".fa-consent strong{display:block;margin-bottom:4px;font-size:15px;color:#f3f1ec}",
+    ".fa-consent__row{display:flex;gap:8px;flex-wrap:wrap}",
+    ".fa-consent button{font:inherit;font-weight:500;min-height:40px;padding:0 16px;border-radius:2px;cursor:pointer;",
+    "border:1px solid rgba(243,241,236,.28);background:transparent;color:#f3f1ec}",
+    ".fa-consent button:hover{border-color:rgba(243,241,236,.6)}",
+    ".fa-consent .fa-consent__yes{background:#f3f1ec;color:#17181b;border-color:#f3f1ec}",
+    ".fa-consent button:focus-visible{outline:2px solid #6ea8e8;outline-offset:2px}",
+    /* phones: a short strip, title run into the text, both buttons on one line */
+    "@media (max-width:520px){.fa-consent{left:10px;right:10px;bottom:10px;max-width:none;padding:11px 12px 10px;font-size:13px;line-height:1.4}",
+    ".fa-consent p{margin:0 0 9px}.fa-consent strong{display:inline;margin:0 4px 0 0;font-size:13px}",
+    ".fa-consent__row{flex-wrap:nowrap}.fa-consent button{flex:1;min-height:36px;padding:0 10px}}"
+  ].join("");
+
+  function showBanner() {
+    if (document.querySelector(".fa-consent")) return;
+    if (!document.getElementById("fa-consent-css")) {
+      var st = document.createElement("style");
+      st.id = "fa-consent-css";
+      st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    var box = document.createElement("div");
+    box.className = "fa-consent";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Cookies");
+    box.innerHTML =
+      "<p><strong>Can we count visits?</strong>" +
+      "We use Google Analytics to see which pages people read. It sets cookies, " +
+      "and nothing from Google loads unless you say yes.</p>" +
+      '<div class="fa-consent__row">' +
+      '<button type="button" class="fa-consent__yes">Yes, that&rsquo;s fine</button>' +
+      '<button type="button" class="fa-consent__no">No thanks</button>' +
+      "</div>";
+    function answer(v) {
+      setChoice(v);
+      if (v === "yes") loadGA(); else stopGA();
+      box.classList.remove("is-in");
+      setTimeout(function () { box.remove(); }, 260);
+    }
+    box.querySelector(".fa-consent__yes").addEventListener("click", function () { answer("yes"); });
+    box.querySelector(".fa-consent__no").addEventListener("click", function () { answer("no"); });
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("is-in"); }); });
+  }
+
+  window.faCookieSettings = showBanner;
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest && e.target.closest("[data-fa-cookies]");
+    if (t) { e.preventDefault(); showBanner(); }
+  });
+
+  var choice = getChoice();
+  if (choice === "yes") loadGA();
+  else if (choice !== "no") {
+    if (document.body) showBanner();
+    else document.addEventListener("DOMContentLoaded", showBanner);
+  }
+})();
+
 (function () {
   // pages: a project's own internal tabs, shown in the mobile sheet under the
   // project title (and as the slim desktop sub-nav, rendered by each zone).
@@ -26,14 +165,16 @@
   // publish in the month after launch; it only changes the tag an editor sees.
   var FA_PROJECTS = [
     { name: "Glossary", path: "/glossary" },
+    { name: "Cymatics Simulator", path: "/cymatics-simulator" },
     { name: "Dramaturge", path: "/dramaturge", draft: true },
     { name: "Shop", path: "/shelflife", draft: true },
     { name: "Quantum Interference Visuals", path: "/interference" },
-    { name: "Interactive Quantum Interference", path: "/interactive-quantum-interference", draft: true },
-    { name: "Futures in Figures", path: "/futures-in-figures", draft: true },
+    { name: "Interactive Quantum Interference", path: "/interactive-quantum-interference" },
+    { name: "Futures in Figures", path: "/futures-in-figures" },
     { name: "Quantum Superposition Visuals", path: "/superposition", draft: true },
     { name: "Throat singing and quantum physics", path: "/throat-singing-quantum", draft: true },
     { name: "Mappings", path: "/mappings", draft: true },
+    { name: "The AI extinction conversation", path: "/ai-extinction-conversation" },
     { name: "Horizon Scan", path: "/horizon-scan", draft: "month-1" },
     { name: "Hypothetica Magnifica", path: "/magnifica", draft: "month-1" },
     { name: "Trajectories", path: "/trajectories", draft: true },
@@ -46,7 +187,7 @@
     { name: "Quantum Lag", path: "/quantum-lag", theme: "dark", draft: true },
     { name: "Quantum Dominance", path: "/quantum-dominance", draft: true },
     { name: "Woodchipper Futures", path: "/woodchipper", draft: true },
-    { name: "The stack, as four games", path: "/stack-games", draft: true },
+    { name: "The stack, as four games", path: "/stack-games" },
     { name: "Swipe the Future", path: "/swipe-the-future" },
     { name: "Swipe the Future v1", path: "/swipe-v1", draft: true },
     { name: "Social Composer", path: "/social-composer", draft: true },
@@ -66,6 +207,7 @@
     // Research and Stats are public routes of this project, and until they were
     // listed here the only way to either of them on a phone was a 63x15 link in
     // the bundle's own corner. The sheet lists a project's pages at full size.
+    { name: "Max Tegmark's AI futures", path: "/max-tegmark-ai-futures", theme: "dark" },
     { name: "The Odds", path: "/theodds", theme: "dark", draft: true, pages: [
       { name: "Home", path: "/theodds" },
       { name: "Research", path: "/theodds/research" },
@@ -81,7 +223,7 @@
       { name: "Oracle", path: "/village-oracle/oracle" },
       { name: "Research", path: "/village-oracle/research" },
     ] },
-    { name: "Source Library × Futures Atlas Recommended Reading", path: "/ancestors", draft: true },
+    { name: "Source Library × Futures Atlas Recommended Reading", path: "/sourcelibrary", draft: true },
     { name: "Hard Questions", path: "/actually-hard-questions", draft: true, pages: [
       { name: "Map", path: "/actually-hard-questions#map" },
       { name: "Grid", path: "/actually-hard-questions#grid" },
@@ -175,6 +317,17 @@
       (activeLink(l.path) ? ' aria-current="page"' : "") + ">" + l.name + "</a>";
   }).join("");
 
+  // The Atlas's own accounts, same pair as the footer (scripts/gen-footer.mjs).
+  var SOCIAL = [
+    { name: "Instagram", href: "https://www.instagram.com/futuresatlas/",
+      icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>' },
+    { name: "X", href: "https://x.com/thefuturesatlas",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.2l-7 8 8.2 11h-6.4l-5-6.6-5.8 6.6H1.8l7.5-8.6L1.4 2.5h6.6l4.6 6.1 5.2-6.1Zm-1.1 17.1h1.8L7.4 4.3H5.5l11.2 15.3Z"/></svg>' },
+  ];
+  var socialHtml = SOCIAL.map(function (s) {
+    return '<a class="fa-shell__social" href="' + s.href + '" target="_blank" rel="noopener" aria-label="Futures Atlas on ' + s.name + '" title="' + s.name + '">' + s.icon + "</a>";
+  }).join("");
+
   var crumbHtml = "";
   if (isProject) {
     var items = FA_LISTED.map(function (x) {
@@ -205,7 +358,7 @@
       crumbHtml +
     "</div>" +
     '<nav class="fa-shell__right" aria-label="Primary">' +
-      '<div class="fa-shell__nav">' + navlinks + "</div>" +
+      '<div class="fa-shell__nav">' + navlinks + '<span class="fa-shell__socials">' + socialHtml + "</span></div>" +
       '<button type="button" class="fa-shell__toggle" aria-label="Toggle theme"></button>' +
       // No account button. The bar is the site's front door and a profile icon
       // on it offers a sign-in to people who have nothing to sign in to. Sign
@@ -225,6 +378,9 @@
       out.push('<div class="fa-sheet__sec">');
       out.push('<p class="fa-sheet__title" style="--i:' + (i++) + '">' + cur.name + "</p>");
       cur.pages.forEach(function (pg) {
+        // A draft project's own home is absent on production, though some of its
+        // pages are public (The Odds' stats and research); never link the home there.
+        if (cur.draft && IS_PRODUCTION && pg.path === cur.path) return;
         var act = p === pg.path || (pg.path !== cur.path && p.indexOf(pg.path) === 0);
         out.push('<a class="fa-sheet__sublink' + (act ? " is-active" : "") + '" href="' + pg.path + '" style="--i:' + (i++) + '">' + pg.name + "</a>");
       });
@@ -238,6 +394,9 @@
     if (IS_EDITOR) {
       out.push('<button type="button" class="fa-sheet__theme fa-sheet__profile" style="--i:' + (i++) + '"><span>Sign out</span></button>');
     }
+    out.push('<p class="fa-sheet__social" style="--i:' + (i++) + '">' + SOCIAL.map(function (s) {
+      return '<a href="' + s.href + '" target="_blank" rel="noopener">' + s.name + " &#8599;</a>";
+    }).join("") + "</p>");
     // Empty host: the ONE share widget is moved in here at menu widths rather
     // than a second copy being built. Two share tools would be two sets of
     // handlers to keep in step, and they already drifted once as two footers.
@@ -482,6 +641,9 @@
       sh.className = "fa-share";
       sh.innerHTML =
         '<div class="fa-share__panel" role="menu">' +
+          // The Social Composer is a draft, absent on production, so its
+          // options are only offered where it exists.
+          (IS_PRODUCTION ? "" :
           '<a class="fa-share__opt fa-share__opt--accent" data-act="composer" href="#">⚗ Open in Social Composer</a>' +
           '<div class="fa-share__ig">' +
             '<span class="fa-share__iglbl">⌗ Instagram</span>' +
@@ -489,7 +651,7 @@
             '<a class="fa-share__chip" data-igf="square" href="#">Square</a>' +
             '<a class="fa-share__chip" data-igf="reel" href="#">Reel</a>' +
           "</div>" +
-          '<span class="fa-share__sep"></span>' +
+          '<span class="fa-share__sep"></span>') +
           '<button class="fa-share__opt" data-act="copy" type="button">Copy link</button>' +
           (navigator.share ? '<button class="fa-share__opt" data-act="native" type="button">Share…</button>' : "") +
           '<a class="fa-share__opt" data-act="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>' +
@@ -542,7 +704,8 @@
       var sCopy = sh.querySelector('[data-act="copy"]');
       var refreshShare = function () {
         var u = location.href, t = document.title || "Futures Atlas";
-        sh.querySelector('[data-act="composer"]').href = "/social-composer?transmutate=" + enc(u);
+        var comp = sh.querySelector('[data-act="composer"]');
+        if (comp) comp.href = "/social-composer?transmutate=" + enc(u);
         sh.querySelectorAll("[data-igf]").forEach(function (a) {
           a.href = "/social-composer?transmutate=" + enc(u) + "&format=" + a.getAttribute("data-igf");
         });
@@ -551,6 +714,9 @@
         sh.querySelector('[data-act="li"]').href = "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(u);
         sh.querySelector('[data-act="email"]').href = "mailto:?subject=" + enc(t) + "&body=" + enc(u);
       };
+      // Real hrefs from the start: a bare "#" resolves against a bundle's
+      // <base href> (The Odds), which is a page that does not exist.
+      refreshShare();
       var setShare = function (o) {
         if (o) refreshShare();
         sBtn.setAttribute("aria-expanded", o);

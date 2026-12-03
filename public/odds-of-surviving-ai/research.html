@@ -100,7 +100,7 @@ body{padding-top:var(--fa-nav-h)!important}
     <div class="frow" id="typebar" role="tablist" aria-label="Filter by type"></div>
   </div>
   <div class="grid" id="grid" data-fa-reveal-stagger></div>
-  <a href="/theodds" class="back">← Back to The Odds</a>
+  <a href="/max-tegmark-ai-futures" data-odds-home class="back">← Back to the game</a>
 </div>
 
 <script>
@@ -179,6 +179,20 @@ function render(){
 render();
 document.getElementById('typebar').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;filter=b.dataset.type;render();});
 document.getElementById('grid').addEventListener('click',e=>{const v=e.target.closest('.media.yt');if(!v||v.querySelector('iframe'))return;e.preventDefault();const id=v.dataset.yt;if(!id)return;v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});
+</script>
+<script>
+/* Where "back to the game" goes. The Odds itself is still a draft (absent on
+   production), and these pages are reached from the live Max Tegmark's AI
+   futures game, so: back to whichever game sent the reader here, else to that
+   live game. Point the fallback at /theodds when The Odds goes live. */
+(function () {
+  var home = '/max-tegmark-ai-futures';
+  try {
+    var r = new URL(document.referrer);
+    if (r.origin === location.origin && /^\/(theodds|max-tegmark-ai-futures)(\/|$)/.test(r.pathname) && !/^\/theodds\/(stats|research)/.test(r.pathname)) home = r.pathname;
+  } catch (e) {}
+  [].forEach.call(document.querySelectorAll('[data-odds-home]'), function (a) { a.href = home; });
+})();
 </script>
 </body>
 </html>
