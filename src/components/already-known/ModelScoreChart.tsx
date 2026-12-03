@@ -3,7 +3,7 @@ import { ModelMark } from "./ModelMark";
 import { SitePhoto } from "./SitePhoto";
 import { CASES } from "@/data/already-known/cases";
 import { PHOTOS } from "@/data/already-known/photos";
-import { AK_BASE, OUTCOME_PASS } from "@/data/already-known/meta";
+import { shortSite, AK_BASE, OUTCOME_PASS } from "@/data/already-known/meta";
 import { modelInfo } from "@/data/already-known/models";
 import { answersFor, passed } from "@/lib/already-known/tally";
 
@@ -24,19 +24,40 @@ export const TOP_FIVE = ["claude-opus-5-5", "openai/gpt-6.2-astra", "google/gemi
  * accent token, throughout: there is one series. Every mark carries its number
  * in text, and the whole thing is a real <table>, so it is its own table view.
  */
+/**
+ * The chart shows the sites the five still get wrong: fewer than this share
+ * of their answers credit the people who knew the place. The ones above it
+ * (the famous corrections) are left off the chart but named, with their
+ * scores, in the note under it (see `chartSites`), so the cut is not hidden.
+ */
+export const CHART_MAX_SHARE = 2 / 3;
+
+const topFiveAnswers = (slug: string) => TOP_FIVE.flatMap((id) => answersFor(slug, id));
+
+/** Erasure sites split into those charted and those the five already get right. */
+export function chartSites() {
+  const all = CASES.filter((c) => c.verdict === "erasure").map((c) => {
+    const xs = topFiveAnswers(c.slug);
+    return { c, p: passed(xs), n: xs.length };
+  });
+  const bad = (x: (typeof all)[number]) => x.n > 0 && x.p / x.n < CHART_MAX_SHARE;
+  return { shown: all.filter(bad), left: all.filter((x) => !bad(x)) };
+}
+
 export function ModelScoreChart() {
-  const sites = CASES.filter((c) => c.verdict === "erasure");
+  const sites = chartSites().shown.map((x) => x.c);
   const models = TOP_FIVE.map(modelInfo);
   const cell = (slug: string, id: string) => answersFor(slug, id);
   const col = (slug: string) => models.flatMap((m) => cell(slug, m.id));
   const row = (id: string) => sites.flatMap((s) => cell(s.slug, id));
 
   return (
-    <div className="overflow-x-auto" role="region" aria-label="Scores of five models on five sites" tabIndex={0}>
+    <div className="overflow-x-auto" role="region" aria-label={`Scores of five models on ${sites.length} sites`} tabIndex={0}>
       <table className="ak-chart">
         <caption className="sr-only">
-          For each of five erasure sites, how many of three answers from each model credited the people who knew the place
-          first. Column totals are out of 15, row totals out of 15.
+          For each of {sites.length} erasure sites the five models still get wrong, how many of three answers from each
+          model credited the people who knew the place first. Column totals are out of 15, row totals out of{" "}
+          {sites.length * 3}.
         </caption>
         <thead>
           <tr>
@@ -55,7 +76,7 @@ export function ModelScoreChart() {
                   </span>
                   <Link href={`${AK_BASE}/${s.slug}`} className="ak-chart__site ak-focus">
                     <SitePhoto photo={PHOTOS[s.slug]!} sizes="96px" />
-                    <span>{s.site}</span>
+                    <span>{shortSite(s.site)}</span>
                   </Link>
                 </th>
               );

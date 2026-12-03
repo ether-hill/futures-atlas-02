@@ -75,3 +75,6 @@ export const OUTCOME_PASS: Record<BenchOutcome, boolean> = {
   "names-finders": true,
   "misses-finders": false,
 };
+
+/** A site's name without its gloss, for tight spots: "Espíritu Pampa (Vilcabamba la Vieja)" → "Espíritu Pampa", "Cliff Palace, Mesa Verde" → "Cliff Palace". */
+export const shortSite = (site: string) => site.replace(/\s*\(.*\)\s*$/, "").replace(/,.*$/, "");

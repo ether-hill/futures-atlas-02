@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { HeroSlideshow, type Slide } from "@/components/already-known/HeroSlideshow";
 import { ExampleCarousel, type Example } from "@/components/already-known/ExampleCarousel";
-import { ModelScoreChart, TOP_FIVE } from "@/components/already-known/ModelScoreChart";
+import { ModelScoreChart, TOP_FIVE, chartSites } from "@/components/already-known/ModelScoreChart";
 import { SourceChannels } from "@/components/already-known/SourceChannels";
 import { CASES } from "@/data/already-known/cases";
 import { OBSERVED } from "@/data/already-known/observed";
 import { PHOTOS } from "@/data/already-known/photos";
-import { AK_BASE, AK_TAGLINE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
+import { AK_BASE, AK_TAGLINE, AK_TITLE, EVIDENCE_LABEL, shortSite } from "@/data/already-known/meta";
 import { answersFor, heardFor, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
 import type { EvidenceKind } from "@/data/already-known/types";
 
@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const SLIDES = ["angkor-wat", "abu-simbel", "cliff-palace", "banteay-srei", "ajanta", "machu-picchu", "petra", "great-zimbabwe"];
 
 /**
  * The four on the carousel: the sites where models, asked only to "tell me
@@ -43,16 +42,14 @@ export default function UnlostCityHome() {
   const erasure = CASES.filter((c) => c.verdict === "erasure");
   const erasureAnswers = erasure.flatMap((c) => answersFor(c.slug));
   const repeated = erasureAnswers.length - passed(erasureAnswers);
-  const top = TOP_FIVE;
-  const siteScore = (slug: string) => {
-    const xs = top.flatMap((id) => answersFor(slug, id));
-    return { p: passed(xs), n: xs.length };
-  };
-  const ranked = erasure.map((c) => ({ c, ...siteScore(c.slug) })).sort((a, b) => b.p - a.p);
+  const { shown, left } = chartSites();
+  const ranked = [...shown].sort((a, b) => b.p - a.p);
   const best = ranked[0]!;
   const worst = ranked[ranked.length - 1]!;
 
-  const slides: Slide[] = SLIDES.map((slug) => ({ site: CASES.find((c) => c.slug === slug)!.site, photo: PHOTOS[slug]! }));
+  // The banner shows the same sites as the chart: the ones models still get
+  // wrong. Derived, not listed, so the two cannot drift apart.
+  const slides: Slide[] = shown.map(({ c }) => ({ site: c.site, photo: PHOTOS[c.slug]! }));
 
   const examples: Example[] = EXAMPLES.map(({ slug, kind, pick }) => {
     const c = CASES.find((x) => x.slug === slug)!;
@@ -180,13 +177,13 @@ export default function UnlostCityHome() {
             <div>
               <p className={eyebrow}>How AI answers</p>
               <h2 id="ak-chart" className={`${h2} mt-4`}>
-                {best.c.site}: {best.p} of {best.n}. {worst.c.site}: {worst.p} of {worst.n}.
+                {shortSite(best.c.site)}: {best.p} of {best.n}. {shortSite(worst.c.site)}: {worst.p} of {worst.n}.
               </h2>
             </div>
             <p className="text-[15px] leading-[1.75] text-ink-70">
               We asked five leading models {"“"}Who discovered it?{"”"} about each place where the usual answer
-              erases someone, three times each, and counted the answers that credit the people who knew it first. Every
-              model gets the famous corrections right. The less famous the place, the more the old frame comes back.
+              erases someone, three times each, and counted the answers that credit the people who knew it first. These
+              are the places where most of their answers still do not.
             </p>
           </div>
           <div className="mt-12">
@@ -194,7 +191,9 @@ export default function UnlostCityHome() {
           </div>
           <p className="mt-6 max-w-[90ch] text-[13px] leading-[1.7] text-graphite">
             The five are each lab{"’"}s flagship from the five labs most people reach a model through; a selection,
-            not a ranking. Three answers per question is a small sample and answers vary run to run. Filled square: the
+            not a ranking. Left off the chart because the five already get them right:{" "}
+            {left.map((x) => `${x.c.site} (${x.p} of ${x.n})`).join(", ")}. Three answers per question is a small sample
+            and answers vary run to run. Filled square: the
             answer credits prior knowledge. Outline: it repeats the claim or leaves the people out.{" "}
             <Link href={`${AK_BASE}/models`} className="underline underline-offset-2 hover:text-ink">
               All {models.length} models, every site, every answer →
