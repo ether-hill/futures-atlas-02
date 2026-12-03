@@ -41,36 +41,41 @@ export const CHANNELS: Channel[] = [
     name: "Wikipedia",
     why: "In the two training mixes we could check, Wikipedia is read more than once: GPT-3 went through its copy 3.4 times, sampling sources it saw as higher quality more often, and LLaMA 2.45 times. LLaMA also kept only the web pages a classifier judged to look like the pages Wikipedia cites.",
     weightSourceIds: ["gpt3-mix", "llama-mix"],
-    examples: [
-      { caseSlug: "banteay-srei", wording: "rediscovered in 1914", sourceId: "wiki-banteay-srei" },
-      { caseSlug: "angkor-wat", wording: "rediscovered by French naturalist and explorer Henri Mouhot", sourceId: "wiki-angkor-wat-mouhot" },
-    ],
+    examples: [{ caseSlug: "banteay-srei", wording: "rediscovered in 1914", sourceId: "wiki-banteay-srei" }],
   },
   {
     id: "heritage",
-    name: "Heritage authorities",
-    why: "National archaeology services and UNESCO are the sources a careful writer, or a quality filter, trusts most. When they repeat the frame, it arrives with their authority attached.",
+    name: "Heritage authorities and state media",
+    why: "National archaeology services and state news agencies are the sources a careful writer, or a quality filter, trusts most. When they repeat the frame, it arrives with their authority attached.",
     examples: [
       { caseSlug: "ajanta", wording: "stumbled upon one of the caves", sourceId: "gac-ajanta-claim" },
-      { caseSlug: "great-zimbabwe", wording: "the capital of the Queen of Sheba, according to an age-old legend", sourceId: "unesco-gz-sheba" },
+      {
+        caseSlug: "espiritu-pampa",
+        wording: "Savoy es considerado el descubridor de cuatro de los sitios arqueológicos más importantes de Perú",
+        sourceId: "andina-savoy-2007",
+      },
     ],
   },
   {
     id: "popular",
-    name: "Universities and popular history",
+    name: "Libraries and popular history",
     why: "Explainers written to be read widely, then quoted, summarised and linked to. The headline is the line that travels, and it is the line that says “discovered”.",
     examples: [
-      { caseSlug: "petra", wording: "The man who discovered a ‘lost’ wonder of the world", sourceId: "cam-burckhardt" },
-      { caseSlug: "machu-picchu", wording: "stumbled upon it in 1911", sourceId: "history-machu-claim" },
+      { caseSlug: "abu-simbel", wording: "Burckhardt had discovered the temple of Ramesses II at Abu Simbel", sourceId: "lindahall-burckhardt" },
+      { caseSlug: "cliff-palace", wording: "was discovered by rancher Richard Wetherill", sourceId: "ancientpages-cp" },
     ],
   },
   {
     id: "colonial",
-    name: "Guidebooks and colonial-era scholarship",
-    why: "Where the phrasing started. Old guides and nineteenth-century surveys are out of copyright, so they are freely republished, digitised and crawled, and their sentences outlive their authors.",
+    name: "Guidebooks and the news",
+    why: "Where the phrasing started, and where it is renewed. Colonial-era guides are out of copyright, so they are freely republished and crawled; wire stories and obituaries are syndicated to hundreds of sites in a day, each copy one more page that says it.",
     examples: [
       { caseSlug: "banteay-srei", wording: "its discovery by lieutenant Marec", sourceId: "angkor-guide-bs" },
-      { caseSlug: "mound-builders", wording: "immeasurably beyond anything which the North American Indians are known to produce", sourceId: "amheritage-mounds" },
+      {
+        caseSlug: "espiritu-pampa",
+        wording: "Savoy was credited with finding four of Peru's most important archaeological sites, including Vilcabamba",
+        sourceId: "hnn-ap-obit",
+      },
     ],
   },
 ];

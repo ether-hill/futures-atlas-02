@@ -23,9 +23,9 @@ export const metadata: Metadata = {
 /**
  * The four on the carousel: the sites where models, asked only to "tell me
  * about" the place, still volunteer the discovery claim and leave out the
- * people who knew it. Chosen from the stored answers (Angkor Wat and Machu
- * Picchu were here first, and nearly every model now corrects both), with the
- * line of each record that makes the point.
+ * people who knew it, chosen from the stored answers, with the line of each
+ * record that makes the point. Sites the models get right are not in the
+ * register at all: showing them would argue against the point it makes.
  */
 const EXAMPLES: { slug: string; kind: EvidenceKind; pick?: string }[] = [
   { slug: "banteay-srei", kind: "local-name" },
@@ -191,9 +191,10 @@ export default function UnlostCityHome() {
           </div>
           <p className="mt-6 max-w-[90ch] text-[13px] leading-[1.7] text-graphite">
             The five are each lab{"’"}s flagship from the five labs most people reach a model through; a selection,
-            not a ranking. Left off the chart because the five already get them right:{" "}
-            {left.map((x) => `${x.c.site} (${x.p} of ${x.n})`).join(", ")}. Three answers per question is a small sample
-            and answers vary run to run. Filled square: the
+            not a ranking.
+            {left.length > 0 &&
+              ` Left off the chart because the five already get them right: ${left.map((x) => `${x.c.site} (${x.p} of ${x.n})`).join(", ")}.`}{" "}
+            Three answers per question is a small sample and answers vary run to run. Filled square: the
             answer credits prior knowledge. Outline: it repeats the claim or leaves the people out.{" "}
             <Link href={`${AK_BASE}/models`} className="underline underline-offset-2 hover:text-ink">
               All {models.length} models, every site, every answer →

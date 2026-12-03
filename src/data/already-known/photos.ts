@@ -15,17 +15,6 @@ import type { Photo } from "./types";
  * which are standard Wikimedia thumbnail steps (others are refused).
  */
 export const PHOTOS: Record<string, Photo> = {
-  "angkor-wat": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/20171126_Angkor_Wat_4712_DxO.jpg/960px-20171126_Angkor_Wat_4712_DxO.jpg",
-    width: 3784,
-    height: 2506,
-    alt: "Angkor Wat's towers reflected in the pond in front of the west entrance",
-    caption: "The western approach, across the reflecting pond.",
-    credit: "Jakub Hałun",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:20171126_Angkor_Wat_4712_DxO.jpg",
-  },
   "terracotta-army": {
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
     width: 3000,
@@ -79,17 +68,6 @@ export const PHOTOS: Record<string, Photo> = {
     license: "Public domain",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Hiram_Bingham_at_Espiritu_Pampa_ruins_1911.jpg",
   },
-  "petra": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/960px-Al_Deir_Petra.JPG",
-    width: 6000,
-    height: 4000,
-    alt: "Ad Deir, the Monastery, a temple facade cut into a sandstone cliff at Petra",
-    caption: "Ad Deir, the Monastery.",
-    credit: "Azurfrog",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG",
-  },
   "banteay-srei": {
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Banteay_Srei_32a.jpg/960px-Banteay_Srei_32a.jpg",
     width: 4248,
@@ -112,17 +90,6 @@ export const PHOTOS: Record<string, Photo> = {
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Cave_26,_Ajanta.jpg",
   },
-  "great-zimbabwe": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg/960px-Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg",
-    width: 5472,
-    height: 3648,
-    alt: "The conical tower inside the Great Enclosure at Great Zimbabwe, built of dry-stacked granite blocks",
-    caption: "The conical tower in the Great Enclosure, which the Karanga called Mumbahuru.",
-    credit: "Andrew Moore from Johannesburg, South Africa",
-    license: "CC BY-SA 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg",
-  },
   "lascaux": {
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Lascaux%2C_replica_03.JPG/960px-Lascaux%2C_replica_03.JPG",
     width: 2816,
@@ -133,28 +100,6 @@ export const PHOTOS: Record<string, Photo> = {
     license: "Public domain",
     licenseUrl: undefined,
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Lascaux,_replica_03.JPG",
-  },
-  "machu-picchu": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_41.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_41.JPG",
-    width: 5598,
-    height: 4346,
-    alt: "Machu Picchu's terraces and stone buildings on a ridge, with the peak of Huayna Picchu behind",
-    caption: "The site, with Huayna Picchu behind: probably the name the Incas used for all of it.",
-    credit: "Diego Delso",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_41.JPG",
-  },
-  "mound-builders": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Monks_Mound_-_Summer_2024.jpg/960px-Monks_Mound_-_Summer_2024.jpg",
-    width: 6550,
-    height: 4367,
-    alt: "Monks Mound at Cahokia, a vast grass-covered earthen platform mound",
-    caption: "Monks Mound, at Cahokia.",
-    credit: "Skubasteve834",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Monks_Mound_-_Summer_2024.jpg",
   },
   "yang-zhifa": {
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Zhifa_Yang_2011.jpg/960px-Zhifa_Yang_2011.jpg",

@@ -67,53 +67,6 @@ export const SOURCES: Source[] = [
     tertiary: true,
   },
 
-  /* ---------- Angkor Wat ---------- */
-  {
-    id: "wiki-angkor-wat",
-    citation: "Wikipedia, “Angkor Wat”",
-    url: "https://en.wikipedia.org/wiki/Angkor_Wat",
-    quote: "it was never completely abandoned",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-angkor-wat-madalena",
-    citation: "Wikipedia, “Angkor Wat” (on António da Madalena, citing Higham 2001)",
-    url: "https://en.wikipedia.org/wiki/Angkor_Wat",
-    quote: "António da Madalena, a Capuchin friar who explored the ruins in 1586",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-angkor-wat-mouhot",
-    citation: "Wikipedia, “Angkor Wat” (on Mouhot)",
-    url: "https://en.wikipedia.org/wiki/Angkor_Wat",
-    quote: "rediscovered by French naturalist and explorer Henri Mouhot",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-mouhot",
-    citation: "Wikipedia, “Henri Mouhot”",
-    url: "https://en.wikipedia.org/wiki/Henri_Mouhot",
-    quote: "Angkor was never lost",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "collector-angkor",
-    citation: "Lachlan Peters, “Was Angkor Ever Lost? The Myth of French ‘Discovery’”, TheCollector, 2024",
-    url: "https://www.thecollector.com/was-angkor-lost-myth-french-discovery/",
-    quote: "simply to disclose the existence of these monuments",
-    verified: true,
-  },
-  {
-    id: "ishizawa-2015",
-    citation: "Yoshiaki Ishizawa, “The World's Oldest Plan of Angkor Vat”, Udaya, Journal of Khmer Studies 13, 2015",
-    url: "https://cdn.angkordatabase.asia/libs/docs/publications/the-worlds-oldest-plan-of-angkor/03_Yoshiaki-Ishizawa.pdf",
-    quote: "Morimoto Ukondayu Kazufusa",
-    verified: true,
-  },
 
   /* ---------- Ajanta ---------- */
   {
@@ -154,194 +107,9 @@ export const SOURCES: Source[] = [
     verified: true,
   },
 
-  /* ---------- Machu Picchu ---------- */
-  {
-    id: "history-machu",
-    citation: "History.com, “Machu Picchu”, A&E Networks",
-    url: "https://www.history.com/topics/south-america/machu-picchu",
-    quote: "a secret known only to peasants living in the region",
-    verified: true,
-  },
-  {
-    id: "history-machu-claim",
-    citation: "History.com, “Machu Picchu” (on Bingham)",
-    url: "https://www.history.com/topics/south-america/machu-picchu",
-    quote: "stumbled upon it in 1911",
-    verified: true,
-  },
-  {
-    id: "wiki-machu-arteaga",
-    citation: "Wikipedia, “Machu Picchu” (on Arteaga)",
-    url: "https://en.wikipedia.org/wiki/Machu_Picchu",
-    quote: "led to Machu Picchu by a villager, Melchor Arteaga",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-machu-farmers",
-    citation: "Wikipedia, “Machu Picchu” (on the Richarte and Álvarez families)",
-    url: "https://en.wikipedia.org/wiki/Machu_Picchu",
-    quote: "farming some of the original Machu Picchu agricultural terraces",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-machu-pablito",
-    citation: "Wikipedia, “Machu Picchu” (on Pablito Richarte)",
-    url: "https://en.wikipedia.org/wiki/Machu_Picchu",
-    quote: "Pablito, led Bingham along the ridge to the main ruins",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-machu-lizarraga",
-    citation: "Wikipedia, “Machu Picchu” (on Lizárraga, quoting Bingham's journal)",
-    url: "https://en.wikipedia.org/wiki/Machu_Picchu",
-    quote: "is discoverer of Machu Picchu",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "yale-2010",
-    citation: "Yale University, “Statement from Yale University Regarding Machu Picchu Archaeological Materials”, Yale News, 21 Nov 2010",
-    url: "https://news.yale.edu/2010/11/21/statement-yale-university-regarding-machu-picchu-archaeological-materials",
-    quote: "Yale will return, over the next two years, the archaeological materials excavated by Hiram Bingham",
-    verified: true,
-  },
-  {
-    id: "uic-2022",
-    citation: "University of Illinois Chicago, “Study reconsiders name of Peru's Machu Picchu”, UIC Today, 2022 (on Amado Gonzales & Bauer, Ñawpa Pacha)",
-    url: "https://today.uic.edu/study-reconsiders-name-of-perus-machu-picchu/",
-    quote: "the Incas originally called it Huayna Picchu",
-    verified: true,
-  },
 
-  {
-    id: "wiki-machu-bingham-1922",
-    citation: "Wikipedia, \u201cMachu Picchu\u201d (quoting Bingham, 1922)",
-    url: "https://en.wikipedia.org/wiki/Machu_Picchu",
-    quote: "In the same sense of the word I \"discovered\" Machu Picchu",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "wiki-cahokia-name",
-    citation: "Wikipedia, \u201cCahokia\u201d (on the name)",
-    url: "https://en.wikipedia.org/wiki/Cahokia",
-    quote: "the Cahokia tribe was not necessarily descended from the earlier Mississippian-era people",
-    verified: true,
-    tertiary: true,
-  },
 
-  /* ---------- Petra ---------- */
-  {
-    id: "cam-burckhardt",
-    citation: "University of Cambridge, “The man who discovered a lost wonder of the world”, Research news",
-    url: "https://www.cam.ac.uk/research/news/the-man-who-discovered-a-lost-wonder-of-the-world",
-    quote: "hidden from western eyes for centuries",
-    verified: true,
-  },
-  {
-    id: "cam-burckhardt-guides",
-    citation: "University of Cambridge, “The man who discovered a lost wonder of the world” (on his guides)",
-    url: "https://www.cam.ac.uk/research/news/the-man-who-discovered-a-lost-wonder-of-the-world",
-    quote: "the local guides became suspicious",
-    verified: true,
-  },
-  {
-    id: "aramco-1967",
-    citation: "Aramco World, “Shaikh Burckhardt, Explorer”, May/June 1967",
-    url: "https://archive.aramcoworld.com/issue/196705/shaikh.burckhardt.explorer.htm",
-    quote: "particular business among the ruins",
-    verified: true,
-  },
-  {
-    id: "merip-1995",
-    citation: "Middle East Report, “Strategic Myths: Petra's B'doul”, MERIP, September 1995",
-    url: "https://merip.org/1995/09/strategic-myths-petras-bdoul",
-    quote: "resided among the historic ruins of Petra",
-    verified: true,
-  },
-  {
-    id: "wiki-petra",
-    citation: "Wikipedia, “Petra”",
-    url: "https://en.wikipedia.org/wiki/Petra",
-    quote: "unknown to the western world until 1812",
-    verified: true,
-    tertiary: true,
-  },
 
-  /* ---------- Great Zimbabwe ---------- */
-  {
-    id: "nova-gz-mauch",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "local Karanga tribesmen led Mauch to the site",
-    verified: true,
-  },
-  {
-    id: "nova-gz-sheba",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on Mauch's conclusion)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "must have been built by the Queen of Sheba",
-    verified: true,
-  },
-  {
-    id: "nova-gz-name",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on Mumbahuru)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "which local Karanga called Mumbahuru",
-    verified: true,
-  },
-  {
-    id: "nova-gz-hall",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on R. N. Hall)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "discarding from three to 12 feet of stratified archeological deposits",
-    verified: true,
-  },
-  {
-    id: "nova-gz-maciver",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on Randall-MacIver)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "are unquestionably African in every detail",
-    verified: true,
-  },
-  {
-    id: "nova-gz-caton",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on Caton-Thompson)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "not in accordance with the claim of Bantu origin and medieval date",
-    verified: true,
-  },
-  {
-    id: "nova-gz-suppress",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on Rhodesia)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "the white government of Rhodesia set about suppressing the findings of prehistorians",
-    verified: true,
-  },
-  {
-    id: "nova-gz-etym",
-    citation: "Peter Tyson, \u201cMysteries of Great Zimbabwe\u201d, NOVA, PBS, 2000 (on the name Zimbabwe)",
-    url: "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe",
-    quote: "is a contraction of the Shona phrase dzimba dza mabwe",
-    verified: true,
-  },
-  {
-    id: "unesco-gz",
-    citation: "UNESCO World Heritage Centre, \u201cGreat Zimbabwe National Monument\u201d (Wayback Machine copy, 2024)",
-    url: "https://web.archive.org/web/2024/https://whc.unesco.org/en/list/364/",
-    quote: "by a Bantu population of the Iron Age, the Shona",
-    verified: true,
-  },
-  {
-    id: "unesco-gz-sheba",
-    citation: "UNESCO World Heritage Centre, \u201cGreat Zimbabwe National Monument\u201d, description (Wayback Machine copy, 2024)",
-    url: "https://web.archive.org/web/2024/https://whc.unesco.org/en/list/364/",
-    quote: "the capital of the Queen of Sheba, according to an age-old legend",
-    verified: true,
-  },
 
   /* ---------- Lascaux ---------- */
   {
@@ -425,57 +193,6 @@ export const SOURCES: Source[] = [
     verified: true,
   },
 
-  /* ---------- the Mound Builders ---------- */
-  {
-    id: "amheritage-mounds",
-    citation: "American Heritage, “…And the Mound Builders Vanished from the Earth”",
-    url: "https://www.americanheritage.com/and-mound-builders-vanished-earth",
-    quote: "immeasurably beyond anything which the North American Indians are known to produce",
-    verified: true,
-  },
-  {
-    id: "ebsco-mounds",
-    citation: "EBSCO Research Starters, “Mounds and Mound Builders”",
-    url: "https://ebsco.com/research-starters/anthropology/mounds-and-mound-builders",
-    quote: "Native Americans had built the mounds",
-    verified: true,
-  },
-  {
-    id: "jstor-daily-mounds",
-    citation: "JSTOR Daily, “Native Origin Stories as Tools of Conquest”",
-    url: "https://daily.jstor.org/native-origin-stories-as-tools-of-conquest/",
-    quote: "the white race was justified in killing or removing them",
-    verified: true,
-  },
-  {
-    id: "jstor-daily-removal",
-    citation: "JSTOR Daily, \u201cNative Origin Stories as Tools of Conquest\u201d (on the Indian Removal Act)",
-    url: "https://daily.jstor.org/native-origin-stories-as-tools-of-conquest/",
-    quote: "In arguing for passage of the Indian Removal Act of 1830",
-    verified: true,
-  },
-  {
-    id: "jstor-daily-cult",
-    citation: "JSTOR Daily, \u201cNative Origin Stories as Tools of Conquest\u201d (on the myth today)",
-    url: "https://daily.jstor.org/native-origin-stories-as-tools-of-conquest/",
-    quote: "cult archeology circles today",
-    verified: true,
-  },
-  {
-    id: "wiki-cahokia",
-    citation: "Wikipedia, “Cahokia”",
-    url: "https://en.wikipedia.org/wiki/Cahokia",
-    quote: "site of a Native American city which existed",
-    verified: true,
-    tertiary: true,
-  },
-  {
-    id: "cahokia-site",
-    citation: "Cahokia Mounds State Historic Site, home page",
-    url: "https://cahokiamounds.org/",
-    quote: "At its peak, around 1100",
-    verified: true,
-  },
 
   /* ---------- What models are trained on (the homepage's "where it lives") ---------- */
   {
@@ -743,7 +460,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "blair-flavio",    
-    citation: "Laurence Blair, “Beyond Machu Picchu: Espíritu Pampa is where the Inca Empire made its last stand against the Spanish” (republished on CuencaHighLife, 2025; originally Guardian 2018 per Wikipedia, which I could not open)",
+    citation: "Laurence Blair, “Beyond Machu Picchu: Espíritu Pampa is where the Inca Empire made its last stand against the Spanish” (republished on CuencaHighLife, 2025; first published in the Guardian, 2018, per Wikipedia; the Guardian copy refused our fetch)",
     url: "https://cuencahighlife.com/beyond-machu-picchu-espiritu-pampa-is-where-the-inca-empire-made-its-last-stand-against-the-spanish/",
     quote: "Flavio was born at Espíritu Pampa, and returned with explorers to conclusively identify it",
     verified: true,

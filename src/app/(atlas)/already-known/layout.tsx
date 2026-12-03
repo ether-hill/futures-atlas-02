@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container } from "@/components/Container";
 import { AkSubNav } from "@/components/already-known/AkSubNav";
 import { assertIntegrity } from "@/lib/already-known/integrity";
@@ -19,12 +18,9 @@ export default function AlreadyKnownLayout({ children }: { children: React.React
   return (
     <div className="ak">
       <Container>
-        <div className="flex justify-end pt-4">
-          <Link href="/projects" className="ak-focus inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.14em] text-graphite hover:text-ink">
-            ← All projects
-          </Link>
+        <div className="pt-2">
+          <AkSubNav />
         </div>
-        <AkSubNav />
       </Container>
       {children}
     </div>

@@ -486,6 +486,14 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   pausable, no autoplay under reduced motion, every slide credited), the why,
   a four-example carousel, a five-model chart, and "where the wrong version
   lives". Every number on it is computed from the stored answers, none typed.
+- **The register holds the cases models still get wrong, and only those**
+  (decided 2026-12-03). Angkor Wat, Machu Picchu, Petra, Great Zimbabwe and
+  the Mound Builders were cut because nearly every model already corrects
+  them: showing them argued against the project's point. The bar for a new
+  erasure case is a screen first (`--kind=about`, a cheap sample) and the
+  record only if models volunteer the claim. The chart and the banner take
+  their sites from `chartSites()` (below 2/3 for the five), so they follow
+  the data. The two `holds` controls stay (see below).
 - **"Where it lives" is not a training-data ranking**, and must not be retitled
   as one: no frontier lab publishes its mix. `channels.ts` holds four KINDS of
   source, each example a verbatim sighting (the integrity check matches the
