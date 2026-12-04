@@ -662,7 +662,8 @@
 
 /* Evidence: one card per site, paging through the models that got it wrong. */
 .ak-ev-grid { display: grid; gap: 20px; grid-template-columns: 1fr; list-style: none; padding: 0; }
-@media (min-width: 900px) { .ak-ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .ak-ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .ak-ev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ak-ev-grid > li { display: flex; }
 .ak-ev { display: flex; flex-direction: column; width: 100%; overflow: hidden; padding: 0; }
 .ak-ev__plate { position: relative; aspect-ratio: 16 / 9; background: var(--panel); overflow: hidden; }
@@ -671,14 +672,18 @@
   position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px;
   background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
 }
-.ak-ev__site { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--text); }
+.ak-ev__site { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--text); }
 .ak-ev__place { margin: 4px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-body); }
 .ak-ev__body { display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 18px; flex: 1; }
-.ak-ev__slide { display: flex; flex-direction: column; gap: 14px; }
-.ak-ev__quote { margin: 0; min-height: 5.8em; animation: ak-ev-in 0.25s ease-out; }
-@media (prefers-reduced-motion: reduce) { .ak-ev__quote { animation: none; } }
-@keyframes ak-ev-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.ak-ev__quote p { margin: 0; font-size: 20px; line-height: 1.42; font-weight: 600; color: var(--text); text-wrap: pretty; }
+/* The slides sit side by side and the track slides; the viewport is as tall
+   as the longest quote, so paging never makes the card jump. */
+.ak-ev__viewport { overflow: hidden; touch-action: pan-y; margin: 0 -20px; }
+.ak-ev__track { display: flex; transition: transform 0.38s cubic-bezier(0.22, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .ak-ev__track { transition: none; } }
+.ak-ev__slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 0 20px; transition: opacity 0.38s; }
+.ak-ev__slide[aria-hidden] { opacity: 0.25; }
+.ak-ev__quote { margin: 0; flex: 1; }
+.ak-ev__quote p { margin: 0; font-size: 18px; line-height: 1.42; font-weight: 600; color: var(--text); text-wrap: pretty; }
 .ak-ev__hit { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ak-ev__model { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .ak-ev__shot { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
