@@ -246,8 +246,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
               What this record shows, and what it does not
             </h2>
             <p className="mt-4 text-[15px] leading-[1.75] text-ink">{c.scope}</p>
-            <Link href={`${AK_BASE}/register`} className="mt-8 inline-block border-b border-ink pb-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink hover:text-accent">
-              ← The register
+            <Link href={AK_BASE} className="mt-8 inline-block border-b border-ink pb-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink hover:text-accent">
+              ← All sites
             </Link>
           </div>
         </Container>

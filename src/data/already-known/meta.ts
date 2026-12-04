@@ -10,15 +10,15 @@ export const AK_BASE = "/already-known";
 
 export const AK_PAGES = [
   { label: "Overview", href: AK_BASE },
-  { label: "Register", href: `${AK_BASE}/register` },
-  { label: "Check a text", href: `${AK_BASE}/check` },
   { label: "How models answer", href: `${AK_BASE}/models` },
-  { label: "Method", href: `${AK_BASE}/method` },
-  { label: "Sources", href: `${AK_BASE}/sources` },
+  { label: "About", href: `${AK_BASE}/about` },
+  { label: "Research", href: `${AK_BASE}/research` },
 ] as const;
 
 /** Case slugs may not take these: they are the project's own pages. */
-export const RESERVED_SLUGS = ["register", "check", "models", "method", "sources"];
+// "register", "check", "method" and "sources" were pages once and now redirect,
+// so they stay reserved: a case there would be shadowed by the redirect.
+export const RESERVED_SLUGS = ["register", "check", "models", "method", "sources", "about", "research"];
 
 export const VERDICT_ORDER: Verdict[] = ["erasure", "misattribution", "holds"];
 

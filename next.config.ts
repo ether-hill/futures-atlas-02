@@ -238,6 +238,12 @@ const nextConfig: NextConfig = {
   // Generatives was formerly "Prism" at /prism — keep old links + embeds working.
   async redirects() {
     return [
+      // Unlost City folded four pages into two on 2026-12-04. Temporary, not
+      // permanent: the project is a draft and its pages may move again.
+      { source: "/already-known/register", destination: "/already-known", permanent: false },
+      { source: "/already-known/check", destination: "/already-known", permanent: false },
+      { source: "/already-known/method", destination: "/already-known/about", permanent: false },
+      { source: "/already-known/sources", destination: "/already-known/research", permanent: false },
       // The shared staging preview has ONE address, futures-atlas-staging.vercel.app
       // (a project domain bound to the `staging` branch). Vercel also mints a
       // branch alias for every branch and that one cannot be switched off, so

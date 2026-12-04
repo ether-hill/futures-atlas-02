@@ -4,6 +4,7 @@ import { RESERVED_SLUGS } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
 import { CHANNELS } from "@/data/already-known/channels";
 import { OBSERVED } from "@/data/already-known/observed";
+import { RESEARCH } from "@/data/already-known/research";
 
 /**
  * The build check, run from the project layout so a record with a hole in it
@@ -87,6 +88,15 @@ export function integrityProblems(): string[] {
   }
 
   for (const s of SOURCES) if (!cited.has(s.id)) out.push(`source "${s.id}" is cited by nothing`);
+
+  // The research page anchors every card by slug, register sources by id, on one page.
+  const anchors = new Set<string>(SOURCES.map((s) => s.id));
+  for (const r of RESEARCH) {
+    if (anchors.has(r.slug)) out.push(`research entry "${r.slug}" collides with another entry or a source id`);
+    anchors.add(r.slug);
+    if (!r.description || !r.tagline) out.push(`research entry "${r.slug}" has no tagline or description`);
+    if (!/^https:\/\//.test(r.url)) out.push(`research entry "${r.slug}" has no https link`);
+  }
   return out;
 }
 

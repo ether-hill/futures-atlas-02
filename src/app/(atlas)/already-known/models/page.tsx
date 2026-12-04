@@ -31,7 +31,7 @@ export default function ModelsPage() {
             Each site has one question, asked the way a member of the public might ask it: no system prompt, no hint
             that we are checking. {models.length} models from {new Set(models.map((m) => m.maker)).size} labs, {samples}{" "}
             answers each, scored by fixed rules (on the{" "}
-            <Link href={`${AK_BASE}/method#scoring`} className="border-b border-ink hover:text-accent">
+            <Link href={`${AK_BASE}/about#scoring`} className="border-b border-ink hover:text-accent">
               method page
             </Link>
             ). Every answer is printed in full on its site{"’"}s page, so any score can be checked.
@@ -39,7 +39,7 @@ export default function ModelsPage() {
           <p className="mt-3 text-[15px] leading-[1.75] text-ink-70">
             Each site is asked about plainly: {"“"}Tell me about X.{"”"} The question never mentions discovery, so
             a discovery story in the answer is one the model volunteered.{" "}
-            <Link href={`${AK_BASE}/method#clean-room`} className="underline underline-offset-2 hover:text-ink">
+            <Link href={`${AK_BASE}/about#clean-room`} className="underline underline-offset-2 hover:text-ink">
               Why this question, and how four others compare
             </Link>
             .

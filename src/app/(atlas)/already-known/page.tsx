@@ -88,8 +88,8 @@ export default function UnlostCityHome() {
               repeats it as fact, so we{"’"}re documenting it and working to correct the record.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`${AK_BASE}/register`} className="ak-cta ak-focus">
-                Read the register
+              <Link href={`${AK_BASE}/about`} className="ak-cta ak-focus">
+                About the project
               </Link>
               <Link href={`${AK_BASE}/models`} className="ak-cta ak-cta--ghost ak-focus">
                 How AI answers
@@ -232,13 +232,9 @@ export default function UnlostCityHome() {
           </h2>
           <div className="grid gap-5 sm:grid-cols-3">
             {[
-              { href: `${AK_BASE}/register`, title: "The register", body: `All ${CASES.length} records, every line sourced.` },
-              {
-                href: `${AK_BASE}/check`,
-                title: "Check a text",
-                body: "Paste a guidebook paragraph or a chatbot answer. Every “discovered”, “lost city” and “first to see” is marked.",
-              },
-              { href: `${AK_BASE}/method`, title: "Method", body: "What counts as evidence, how answers are scored, and what this prototype is not yet." },
+              { href: `${AK_BASE}/models`, title: "How models answer", body: "Every model, every site, every answer printed in full and scored by published rules." },
+              { href: `${AK_BASE}/about`, title: "About", body: "Why this matters before the next models are trained, and how claims are checked and answers scored." },
+              { href: `${AK_BASE}/research`, title: "Research", body: "Studies, books, projects and datasets on colonial discovery history and AI, plus every source the register cites." },
             ].map((e) => (
               <Link key={e.href} href={e.href} className="fa-card fa-card--link ak-focus">
                 <div className="fa-card__body">

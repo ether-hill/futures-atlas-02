@@ -204,11 +204,9 @@
     ] },
     { name: "Unlost City", path: "/already-known", draft: true, pages: [
       { name: "Overview", path: "/already-known" },
-      { name: "Register", path: "/already-known/register" },
-      { name: "Check a text", path: "/already-known/check" },
       { name: "How models answer", path: "/already-known/models" },
-      { name: "Method", path: "/already-known/method" },
-      { name: "Sources", path: "/already-known/sources" },
+      { name: "About", path: "/already-known/about" },
+      { name: "Research", path: "/already-known/research" },
     ] },
     { name: "Literal Frequency", path: "/literal-frequency", draft: true },
     { name: "Quantum Sandbox", path: "/quantum-sandbox", draft: true },

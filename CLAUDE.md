@@ -481,8 +481,27 @@ place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`;
 renamed from "Already Known" on 2026-12-03, and the slug, the `ak-` prefix and
 the file paths deliberately kept the old name (renaming must not move URLs).
 
-- **The overview (`/already-known`) is the visual introduction**; the register
-  itself is `/already-known/register`. Banner slideshow (`HeroSlideshow`:
+- **Four pages, one sticky tab row** (since 2026-12-04): Overview, How models
+  answer, About, Research. Register and Check a text were removed and Method
+  became About; `/register`, `/check`, `/method` and `/sources` redirect
+  (temporary) in `next.config.ts` and stay in `RESERVED_SLUGS`. The tab row
+  pins to `--fa-nav-now` (the site bar's live on-screen height), not
+  `--fa-nav-h`, or a band of page shows above it when the bar slides away.
+- **About** is the case for the project, then the method: computed key
+  figures (`CountUp`), the 1911 Espíritu Pampa photograph, the record → web →
+  training data → answer → web loop (`RecordLoop`), what we do, then the full
+  scoring rules. `Reveal` only hides a block that starts below the fold, and
+  never under reduced motion.
+- **Research** (`/research`) is ToneGen's directory ported (cymatics repo,
+  `components/directory/*`, `.dir-*` CSS → `.rs-*` on site tokens). Entries
+  live in `src/data/already-known/research.ts` (from four research passes,
+  each URL opened); the register's own SOURCES are appended as a kind, tagged
+  by the sites that cite them, so `/research#<source-id>` lands on a card.
+  An entry whose description was not read off a page is `verified: false`
+  and shows "Not fully checked". The integrity check fails on a slug that
+  collides with a source id.
+- **The overview (`/already-known`) is the visual introduction**; the list of
+  every case was the register page and is gone. Banner slideshow (`HeroSlideshow`:
   pausable, no autoplay under reduced motion, every slide credited), the why,
   a four-example carousel, a five-model chart, and "where the wrong version
   lives". Every number on it is computed from the stored answers, none typed.
@@ -557,8 +576,6 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   qualifiers. `max_tokens` is 4096 because these models think by default:
   at 500 a third of answers came back cut off or empty and scored as misses.
   The headline tally counts erasure questions only.
-- The text checker (`/check`) is pattern matching in the browser, no model and
-  nothing sent anywhere. Its rules are printed on the page from `flag.ts`.
 - **Models** live in `src/data/already-known/models.ts`. Claude goes direct
   (Anthropic API); everything else through OpenRouter (`OPENROUTER_API_KEY`,
   in `.env.local` only, never Vercel: the bench runs by hand). Each answer

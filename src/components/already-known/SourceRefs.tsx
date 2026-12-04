@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SOURCES } from "@/data/already-known/sources";
 import { AK_BASE } from "@/data/already-known/meta";
 
-/** The sources behind one line, numbered as on /sources, with their state. */
+/** The sources behind one line, numbered in register order, with their state; each also has a card on /research. */
 export function SourceRefs({ ids }: { ids: string[] }) {
   return (
     <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-graphite">
@@ -16,7 +16,7 @@ export function SourceRefs({ ids }: { ids: string[] }) {
               [{n}] {s.citation.split(",")[0]}
             </a>
             {!s.verified && (
-              <Link href={`${AK_BASE}/sources#${id}`} className="ak-focus text-accent-deep">
+              <Link href={`${AK_BASE}/research#${id}`} className="ak-focus text-accent-deep">
                 not yet checked
               </Link>
             )}

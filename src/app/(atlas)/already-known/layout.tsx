@@ -17,11 +17,11 @@ export default function AlreadyKnownLayout({ children }: { children: React.React
   assertIntegrity();
   return (
     <div className="ak">
-      <Container>
-        <div className="pt-2">
+      <div className="ak-subnav-bar">
+        <Container>
           <AkSubNav />
-        </div>
-      </Container>
+        </Container>
+      </div>
       {children}
     </div>
   );

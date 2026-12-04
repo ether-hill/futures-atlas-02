@@ -1,0 +1,95 @@
+import { KIND_SINGULAR, hostOf, type ResearchEntry } from "@/data/already-known/research-types";
+
+/** Initials for the monogram shown when an entry has no image of its own. */
+function initials(name: string) {
+  const words = name.replace(/\(.*?\)/g, " ").replace(/[“”"‘’]/g, "").split(/[\s/]+/).filter(Boolean);
+  const letters = words.filter((w) => /[A-Za-z0-9]/.test(w[0]!)).slice(0, 2).map((w) => w[0]!.toUpperCase());
+  return letters.join("") || name.slice(0, 2).toUpperCase();
+}
+
+/**
+ * One research card, ported from ToneGen's DirectoryCard. Images are
+ * hot-linked from the publisher, never copied, and an entry with no checked
+ * image gets a monogram: a directory that invents covers would be worse than
+ * one that admits a gap. A register source shows the line we cite instead.
+ */
+export function ResearchCard({ entry: e, activeTag, onTag }: { entry: ResearchEntry; activeTag: string | null; onTag: (t: string) => void }) {
+  const isSource = e.kind === "source";
+  return (
+    <article id={e.slug} className="rs-card" data-kind={e.kind}>
+      {!isSource && (
+        <a className="rs-shot" href={e.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+          {e.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={e.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          ) : (
+            <span className="rs-mono" data-kind={e.kind}>
+              {initials(e.name)}
+            </span>
+          )}
+        </a>
+      )}
+
+      <div className="rs-body">
+        <div className="rs-meta">
+          <span className="rs-badge">{KIND_SINGULAR[e.kind]}</span>
+          {e.era && <span className="rs-date">{e.era}</span>}
+          {e.location && <span className="rs-date">{e.location}</span>}
+          {!e.verified && (
+            <span className="rs-unverified" title={e.verifiedHow || "The link was not reachable when this entry was written."}>
+              {isSource ? "Not yet checked" : "Not fully checked"}
+            </span>
+          )}
+        </div>
+
+        <h3 className={isSource ? "rs-cite" : "rs-name"}>
+          <a href={e.url} target="_blank" rel="noopener noreferrer" className="rs-link">
+            {e.name}
+          </a>
+        </h3>
+        {isSource ? (
+          e.quote && <p className="rs-quote">{"“"}{e.quote}{"”"}</p>
+        ) : (
+          <p className="rs-tagline">{e.tagline}</p>
+        )}
+        {e.description && <p className="rs-desc">{e.description}</p>}
+
+        {e.tags.length > 0 && (
+          <div className="rs-tags">
+            {e.tags.map((t) => (
+              <button key={t} type="button" className="rs-tag" onClick={() => onTag(t)} data-on={activeTag === t}>
+                {t}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="rs-foot">
+          <a className="rs-host" href={e.url} target="_blank" rel="noopener noreferrer">
+            {hostOf(e.url)} ↗
+          </a>
+          <span className="rs-links">
+            {(e.links ?? []).slice(0, 3).map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label}
+              </a>
+            ))}
+          </span>
+        </div>
+
+        {e.imageCredit && (
+          <p className="rs-credit">
+            Image:{" "}
+            {e.imageCreditUrl ? (
+              <a href={e.imageCreditUrl} target="_blank" rel="noopener noreferrer">
+                {e.imageCredit}
+              </a>
+            ) : (
+              e.imageCredit
+            )}
+          </p>
+        )}
+      </div>
+    </article>
+  );
+}
