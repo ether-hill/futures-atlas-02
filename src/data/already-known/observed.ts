@@ -44,7 +44,7 @@ export const OBSERVED: Observation[] = [
     mode: "unrecorded",
     prompt: "tell me about banteay srei",
     framing: "French archaeologists found the temple in 1914.",
-    image: "/already-known/observed/claude-banteay-srei-2026-12.png",
+    image: "/unlost-city/observed/claude-banteay-srei-2026-12.png",
     note:
       "Nobody asked who discovered it. The answer names the temple's patron and its tenth-century name from the record, then gives the finding to French archaeologists in a sentence with no hedge at all, and the people who lived beside the temple and called it Banteay Srei appear nowhere. It does not use the word “discovered”, which is why it reads as plain fact.",
     transcript: `Banteay Srei is often called the “jewel of Khmer art”: a small, rose-pink sandstone temple near Angkor famous for the finest stone carving in Cambodia.

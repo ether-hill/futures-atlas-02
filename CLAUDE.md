@@ -474,12 +474,16 @@ where the analogy breaks. Draft. Title is `SW_TITLE` in
   was 2 s of blocking time on a throttled phone. Read its comment before
   touching it.
 
-## Unlost City (`/already-known`)
+## Unlost City (`/unlost-city`)
 
 A register of archaeology "discovery" claims, each checked against who knew the
 place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`;
-renamed from "Already Known" on 2026-12-03, and the slug, the `ak-` prefix and
-the file paths deliberately kept the old name (renaming must not move URLs).
+renamed from "Already Known" on 2026-12-03. **The URL moved from
+`/already-known` to `/unlost-city` on 2026-12-04** (`AK_BASE`, the project's
+`path`, the route folder and `public/unlost-city/`); `next.config.ts` 308s every
+old path, so keep those redirects. The `ak-` prefix and the
+`src/{data,lib,components}/already-known/` folders deliberately keep the old
+name: they are not URLs.
 
 - **Five pages, one sticky tab row** (since 2026-12-04): Overview, How models
   answer, Evidence, About, Research. Register and Check a text were removed and Method
@@ -500,16 +504,19 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   An entry whose description was not read off a page is `verified: false`
   and shows "Not fully checked". The integrity check fails on a slug that
   collides with a source id.
-- **Evidence** (`/evidence`) is twenty cards, each one false sentence quoted
-  exactly, with site, place and the model's mark. Hand-curated in
-  `src/data/already-known/evidence.ts`; each entry names the stored answer by
-  case, model, question and sample, and `evidenceProblems()` (run by
-  `assertIntegrity`) fails the build if the sentence is no longer one of that
-  answer's framing sentences or the answer is no longer scored `repeats`, so a
-  rule change cannot leave a quote on the page that the scorer has withdrawn.
-  The lead card is the claude.ai capture from `observed.ts`. Leave out any
-  sentence that mentions local people or guides even if it scored `repeats`.
-  The underline on the verb is the only mark we add.
+- **Evidence** (`/evidence`) is one card per site, paging through every model
+  that made the claim (one quote per model), with a short "what the record
+  shows" line under it. Only plain claims of FINDING: discovered, found,
+  stumbled upon, came upon/across. "Rediscovered" is excluded even unhedged,
+  because it concedes prior knowledge, which is why Khajuraho and Jerash have no
+  card. Data in `src/data/already-known/evidence.ts`; each quote names its
+  stored answer, and `evidenceProblems()` (run by `assertIntegrity`) fails the
+  build if the sentence is no longer one of that answer's framing sentences,
+  the answer is no longer `repeats`, a model appears twice on a site, or a quote
+  says "rediscover". `truth` summarises the record's own finding and claims
+  nothing beyond it. The claude.ai capture leads the Banteay Srei card. Leave
+  out sentences that mention locals or guides, or only say the site "entered
+  written accounts" (fair). The underline on the verb is the only mark we add.
 - **Research images**: every directory card has one, hot-linked. The work's own
   image first (cover, arXiv figure, og:image); a Commons photo of the subject
   or an org logo only where there is none, and those carry `imageCaption`,

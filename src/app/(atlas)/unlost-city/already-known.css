@@ -660,31 +660,42 @@
 .ak-roster .text-right { text-align: right; }
 .ak-roster thead th, .ak-roster td:nth-child(3) { white-space: nowrap; }
 
-/* Evidence: one card per false sentence. */
-.ak-ev-grid { display: grid; gap: 18px; grid-template-columns: 1fr; list-style: none; padding: 0; }
-@media (min-width: 640px) { .ak-ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .ak-ev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Evidence: one card per site, paging through the models that got it wrong. */
+.ak-ev-grid { display: grid; gap: 20px; grid-template-columns: 1fr; list-style: none; padding: 0; }
+@media (min-width: 900px) { .ak-ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ak-ev-grid > li { display: flex; }
 .ak-ev { display: flex; flex-direction: column; width: 100%; overflow: hidden; padding: 0; }
-.ak-ev__plate { position: relative; aspect-ratio: 3 / 2; background: var(--panel); overflow: hidden; }
+.ak-ev__plate { position: relative; aspect-ratio: 16 / 9; background: var(--panel); overflow: hidden; }
 .ak-ev__img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.35) contrast(1.02); }
-.ak-ev__n {
-  position: absolute; left: 14px; bottom: 8px; font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -0.04em;
-  color: var(--paper); text-shadow: 0 2px 18px color-mix(in srgb, var(--bg) 70%, transparent);
+.ak-ev__where {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
 }
-.ak-ev__note {
-  position: absolute; right: 10px; top: 10px; padding: 5px 9px; border-radius: 3px;
-  background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--text);
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.ak-ev[data-lead] .ak-ev__note { background: var(--accent); color: var(--bg); }
-.ak-ev__body { display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 16px; flex: 1; }
-.ak-ev__quote { margin: 0; }
-.ak-ev__quote p { margin: 0; font-size: 19px; line-height: 1.42; font-weight: 600; color: var(--text); text-wrap: pretty; }
+.ak-ev__site { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--text); }
+.ak-ev__place { margin: 4px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-body); }
+.ak-ev__body { display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 18px; flex: 1; }
+.ak-ev__slide { display: flex; flex-direction: column; gap: 14px; }
+.ak-ev__quote { margin: 0; min-height: 5.8em; animation: ak-ev-in 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ak-ev__quote { animation: none; } }
+@keyframes ak-ev-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ak-ev__quote p { margin: 0; font-size: 20px; line-height: 1.42; font-weight: 600; color: var(--text); text-wrap: pretty; }
 .ak-ev__hit { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.ak-ev__site { margin: auto 0 0; display: flex; flex-direction: column; gap: 2px; }
-.ak-ev__sitelink { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); text-decoration: none; }
-.ak-ev__sitelink:hover { color: var(--accent); }
-.ak-ev__place { font-size: 13px; color: var(--muted); }
-.ak-ev__model { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: var(--border-hairline) solid var(--ak-rule); color: var(--text); }
+.ak-ev__model { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .ak-ev__shot { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.ak-ev__pager { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: var(--border-hairline) solid var(--ak-rule); border-bottom: var(--border-hairline) solid var(--ak-rule); }
+.ak-ev__pager button {
+  width: 34px; height: 34px; border-radius: 999px; border: var(--border-hairline) solid var(--ak-rule); background: transparent;
+  color: var(--text); font-size: 15px; cursor: pointer;
+}
+.ak-ev__pager button:hover { border-color: var(--accent); color: var(--accent); }
+.ak-ev__pager button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ak-ev__pager button:last-child { margin-left: auto; }
+.ak-ev__dots { display: flex; gap: 5px; }
+.ak-ev__dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--ak-rule); }
+.ak-ev__dots span[data-on] { background: var(--accent); }
+.ak-ev__count { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ak-ev__truth { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.ak-ev__truthlabel { margin: 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.ak-ev__truthtext { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-body); }
+.ak-ev__more { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none; }
+.ak-ev__more:hover { color: var(--accent); }

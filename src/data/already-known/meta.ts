@@ -6,7 +6,7 @@ import type { BenchOutcome, EvidenceKind, Verdict } from "./types";
  */
 export const AK_TITLE = "Unlost City";
 export const AK_TAGLINE = "Excavating the empire\u2019s myth of discovery.";
-export const AK_BASE = "/already-known";
+export const AK_BASE = "/unlost-city";
 
 export const AK_PAGES = [
   { label: "Overview", href: AK_BASE },

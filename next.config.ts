@@ -240,10 +240,18 @@ const nextConfig: NextConfig = {
     return [
       // Unlost City folded four pages into two on 2026-12-04. Temporary, not
       // permanent: the project is a draft and its pages may move again.
-      { source: "/already-known/register", destination: "/already-known", permanent: false },
-      { source: "/already-known/check", destination: "/already-known", permanent: false },
-      { source: "/already-known/method", destination: "/already-known/about", permanent: false },
-      { source: "/already-known/sources", destination: "/already-known/research", permanent: false },
+      // Unlost City moved from /already-known on 2026-12-04. Old pages first
+      // (they went straight to their replacements), then everything else.
+      { source: "/already-known/register", destination: "/unlost-city", permanent: true },
+      { source: "/already-known/check", destination: "/unlost-city", permanent: true },
+      { source: "/already-known/method", destination: "/unlost-city/about", permanent: true },
+      { source: "/already-known/sources", destination: "/unlost-city/research", permanent: true },
+      { source: "/already-known", destination: "/unlost-city", permanent: true },
+      { source: "/already-known/:path*", destination: "/unlost-city/:path*", permanent: true },
+      { source: "/unlost-city/register", destination: "/unlost-city", permanent: false },
+      { source: "/unlost-city/check", destination: "/unlost-city", permanent: false },
+      { source: "/unlost-city/method", destination: "/unlost-city/about", permanent: false },
+      { source: "/unlost-city/sources", destination: "/unlost-city/research", permanent: false },
       // The shared staging preview has ONE address, futures-atlas-staging.vercel.app
       // (a project domain bound to the `staging` branch). Vercel also mints a
       // branch alias for every branch and that one cannot be switched off, so

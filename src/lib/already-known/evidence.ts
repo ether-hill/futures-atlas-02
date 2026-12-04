@@ -1,63 +1,72 @@
 import { BENCH } from "@/data/already-known/bench";
 import { CASES } from "@/data/already-known/cases";
-import { EVIDENCE, EVIDENCE_LEAD, PLACE } from "@/data/already-known/evidence";
+import { EVIDENCE, EVIDENCE_OBSERVED, PLACE } from "@/data/already-known/evidence";
 import { OBSERVED } from "@/data/already-known/observed";
 import type { BenchKind } from "@/data/already-known/types";
 
 const clean = (t: string) => t.replace(/\*\*|__/g, "").replace(/\s+/g, " ").trim();
 
-export interface EvidenceCard {
-  key: string;
-  caseSlug: string;
-  site: string;
-  place: string;
+export interface EvidenceQuote {
   model: string; // model id, for the logo
-  modelLabel?: string; // overrides the registry label (the app capture)
+  modelLabel?: string; // overrides the registry label (an app capture)
   quote: string;
   kind: BenchKind | "app";
   screenshot?: string;
 }
 
+export interface EvidenceSiteCard {
+  caseSlug: string;
+  site: string;
+  place: string;
+  truth: string;
+  quotes: EvidenceQuote[];
+}
+
 /** Problems with the evidence list; empty when every quote is still in its answer. */
 export function evidenceProblems(): string[] {
   const out: string[] = [];
-  for (const e of EVIDENCE) {
-    const a = (BENCH?.answers ?? []).find(
-      (x) => x.caseSlug === e.caseSlug && x.model === e.model && (x.kind ?? "who") === e.kind && x.sample === e.sample,
-    );
-    const tag = `evidence ${e.caseSlug}/${e.model}/${e.kind}#${e.sample}`;
-    if (!a) out.push(`${tag}: no such stored answer`);
-    else if (a.outcome !== "repeats") out.push(`${tag}: answer is now scored "${a.outcome}", not "repeats"`);
-    else if (!a.hits.framing.some((s) => clean(s) === e.quote)) out.push(`${tag}: quote is not one of the answer's framing sentences`);
-    if (!PLACE[e.caseSlug]) out.push(`${tag}: no PLACE for the site`);
+  for (const s of EVIDENCE) {
+    if (!CASES.some((c) => c.slug === s.caseSlug)) out.push(`evidence site "${s.caseSlug}" is not a case`);
+    if (!PLACE[s.caseSlug]) out.push(`evidence site "${s.caseSlug}" has no PLACE`);
+    if (!s.truth) out.push(`evidence site "${s.caseSlug}" has no truth line`);
+    const seen = new Set<string>();
+    for (const e of s.quotes) {
+      const tag = `evidence ${s.caseSlug}/${e.model}/${e.kind}#${e.sample}`;
+      if (seen.has(e.model)) out.push(`${tag}: a second quote from the same model`);
+      seen.add(e.model);
+      if (/re-?discover/i.test(e.quote)) out.push(`${tag}: "rediscovered" does not belong on the evidence page`);
+      const a = (BENCH?.answers ?? []).find(
+        (x) => x.caseSlug === s.caseSlug && x.model === e.model && (x.kind ?? "who") === e.kind && x.sample === e.sample,
+      );
+      if (!a) out.push(`${tag}: no such stored answer`);
+      else if (a.outcome !== "repeats") out.push(`${tag}: answer is now scored "${a.outcome}", not "repeats"`);
+      else if (!a.hits.framing.some((f) => clean(f) === e.quote)) out.push(`${tag}: quote is not one of the answer's framing sentences`);
+    }
   }
-  if (!OBSERVED.some((o) => o.id === EVIDENCE_LEAD)) out.push(`evidence lead "${EVIDENCE_LEAD}" is not in observed.ts`);
+  for (const id of EVIDENCE_OBSERVED) {
+    const o = OBSERVED.find((x) => x.id === id);
+    if (!o) out.push(`evidence observation "${id}" is not in observed.ts`);
+    else if (!EVIDENCE.some((s) => s.caseSlug === o.caseSlug)) out.push(`evidence observation "${id}" has no site card`);
+  }
   return out;
 }
 
-export function evidenceCards(): EvidenceCard[] {
-  const site = (slug: string) => CASES.find((c) => c.slug === slug)!.site;
-  const lead = OBSERVED.find((o) => o.id === EVIDENCE_LEAD)!;
-  return [
-    {
-      key: lead.id,
-      caseSlug: lead.caseSlug,
-      site: site(lead.caseSlug),
-      place: PLACE[lead.caseSlug]!,
+export function evidenceSites(): EvidenceSiteCard[] {
+  return EVIDENCE.map((s) => {
+    const c = CASES.find((x) => x.slug === s.caseSlug)!;
+    const app: EvidenceQuote[] = OBSERVED.filter((o) => EVIDENCE_OBSERVED.includes(o.id) && o.caseSlug === s.caseSlug).map((o) => ({
       model: "claude-opus-5-5",
-      modelLabel: lead.assistant,
-      quote: lead.framing,
+      modelLabel: o.assistant,
+      quote: o.framing,
       kind: "app",
-      screenshot: lead.image,
-    },
-    ...EVIDENCE.map((e) => ({
-      key: `${e.caseSlug}-${e.model}-${e.kind}-${e.sample}`,
-      caseSlug: e.caseSlug,
-      site: site(e.caseSlug),
-      place: PLACE[e.caseSlug]!,
-      model: e.model,
-      quote: e.quote,
-      kind: e.kind,
-    })),
-  ];
+      screenshot: o.image,
+    }));
+    return {
+      caseSlug: s.caseSlug,
+      site: c.site,
+      place: PLACE[s.caseSlug]!,
+      truth: s.truth,
+      quotes: [...app, ...s.quotes.map((q) => ({ model: q.model, quote: q.quote, kind: q.kind }))],
+    };
+  });
 }

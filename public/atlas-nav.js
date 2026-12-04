@@ -202,12 +202,12 @@
       { name: "Simulator", path: "/standing-waves/simulator" },
       { name: "Sources", path: "/standing-waves/sources" },
     ] },
-    { name: "Unlost City", path: "/already-known", draft: true, pages: [
-      { name: "Overview", path: "/already-known" },
-      { name: "How models answer", path: "/already-known/models" },
-      { name: "Evidence", path: "/already-known/evidence" },
-      { name: "About", path: "/already-known/about" },
-      { name: "Research", path: "/already-known/research" },
+    { name: "Unlost City", path: "/unlost-city", draft: true, pages: [
+      { name: "Overview", path: "/unlost-city" },
+      { name: "How models answer", path: "/unlost-city/models" },
+      { name: "Evidence", path: "/unlost-city/evidence" },
+      { name: "About", path: "/unlost-city/about" },
+      { name: "Research", path: "/unlost-city/research" },
     ] },
     { name: "Literal Frequency", path: "/literal-frequency", draft: true },
     { name: "Quantum Sandbox", path: "/quantum-sandbox", draft: true },

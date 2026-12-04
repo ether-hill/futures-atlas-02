@@ -1,5 +1,5 @@
 /**
- * The research directory (/already-known/research): studies, books,
+ * The research directory (/unlost-city/research): studies, books,
  * journalism, projects, organisations and datasets on colonial "discovery"
  * history in archaeology and on how it reaches AI, plus every source the
  * register cites. Same shape as ToneGen's directory, on purpose: one way of

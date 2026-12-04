@@ -5,7 +5,7 @@ import { EvidenceCard } from "@/components/already-known/EvidenceCard";
 import { CreditList } from "@/components/already-known/SitePhoto";
 import { CASES } from "@/data/already-known/cases";
 import { AK_BASE, AK_TITLE } from "@/data/already-known/meta";
-import { evidenceCards } from "@/lib/already-known/evidence";
+import { evidenceSites } from "@/lib/already-known/evidence";
 
 export const metadata: Metadata = {
   title: `Evidence. ${AK_TITLE}. Futures Atlas`,
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default function EvidencePage() {
-  const cards = evidenceCards();
-  const shown = CASES.filter((c) => cards.some((k) => k.caseSlug === c.slug));
+  const sites = evidenceSites();
+  const shown = CASES.filter((c) => sites.some((k) => k.caseSlug === c.slug));
   return (
     <section className="py-[clamp(36px,5vw,72px)]">
       <Container>
@@ -25,27 +25,29 @@ export default function EvidencePage() {
             In their own words.
           </h1>
           <p className="mt-4 text-[16px] leading-[1.75] text-ink">
-            Sentences from AI models that give an ancient place to the outsider who arrived last, with no hedge and
-            no mention of the people who already knew it. Each one is quoted exactly as the model wrote it; only the
-            underline is ours.
+            Sentences from AI models that say a European found an ancient place, with no hedge and no mention of the
+            people who already knew it. Each is quoted exactly as the model wrote it; only the underline is ours.
+            Page through each card to see every model that said it, then what the record actually shows.
           </p>
           <p className="mt-3 text-[14px] leading-[1.7] text-ink-70">
-            Most were unprompted: the model was only asked {"“"}Tell me about{"”"} the site, so nobody raised discovery.
-            Each was a single fresh request with no history or instructions, as described on{" "}
+            Only plain claims of finding are here: discovered, found, stumbled upon, came upon. Models that say
+            {" \u201c"}rediscovered{"\u201d"} are left out, since the word admits someone knew the place first. Most answers
+            came from a plain {"\u201c"}Tell me about{"\u201d"} question in a fresh request with no history or instructions,
+            as described on{" "}
             <Link href={`${AK_BASE}/about#clean-room`} className="underline underline-offset-2 hover:text-ink">
               About
             </Link>
-            . The full answers, including the ones that got it right, are on each site{"’"}s page.
+            ; every full answer is on its site{"\u2019"}s page.
           </p>
         </div>
 
-        <ol className="ak-ev-grid mt-10" role="list">
-          {cards.map((c, i) => (
-            <li key={c.key}>
-              <EvidenceCard card={c} n={i + 1} />
+        <ul className="ak-ev-grid mt-10" role="list">
+          {sites.map((c) => (
+            <li key={c.caseSlug}>
+              <EvidenceCard card={c} />
             </li>
           ))}
-        </ol>
+        </ul>
 
         <CreditList cases={shown} className="mt-12" />
       </Container>

@@ -143,7 +143,7 @@ export const projects: Project[] = [
     kind: "tool",
     status: "live",
     visibility: "draft",
-    path: "/already-known",
+    path: "/unlost-city",
     cta: "Open the project",
   },
   /*
