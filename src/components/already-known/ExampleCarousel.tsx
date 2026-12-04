@@ -21,7 +21,7 @@ export interface Example {
 }
 
 /**
- * Four records where the error is plain once you see the evidence. A native
+ * Records where the error is plain once you see the evidence. A native
  * scroll-snap track (swipe, trackpad and keyboard all work without script)
  * with buttons on top that move exactly one card.
  */
@@ -67,7 +67,7 @@ export function ExampleCarousel({ examples }: { examples: Example[] }) {
   };
 
   return (
-    <div aria-roledescription="carousel" aria-label="Four examples">
+    <div aria-roledescription="carousel" aria-label="Examples">
       <div className="flex items-center justify-end gap-3">
         <span className="font-mono text-[12px] tracking-[0.1em] text-graphite" aria-live="polite">
           {String(cur + 1).padStart(2, "0")} / {String(examples.length).padStart(2, "0")}

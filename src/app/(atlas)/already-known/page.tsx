@@ -21,17 +21,19 @@ export const metadata: Metadata = {
 
 
 /**
- * The four on the carousel: the sites where models, asked only to "tell me
+ * The examples on the carousel: the sites where models, asked only to "tell me
  * about" the place, still volunteer the discovery claim and leave out the
  * people who knew it, chosen from the stored answers, with the line of each
  * record that makes the point. Sites the models get right are not in the
  * register at all: showing them would argue against the point it makes.
  */
 const EXAMPLES: { slug: string; kind: EvidenceKind; pick?: string }[] = [
+  { slug: "edakkal", kind: "residents", pick: "too much honour" },
   { slug: "banteay-srei", kind: "local-name" },
   { slug: "ajanta", kind: "continuous-use" },
   { slug: "cliff-palace", kind: "local-guide", pick: "Mason, interviewed" },
   { slug: "abu-simbel", kind: "residents" },
+  { slug: "loulan", kind: "local-guide", pick: "spade" },
 ];
 
 const h2 = "text-[clamp(28px,3.6vw,48px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink text-balance";
@@ -154,7 +156,7 @@ export default function UnlostCityHome() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[60ch]">
-              <p className={eyebrow}>Four claims</p>
+              <p className={eyebrow}>{EXAMPLES.length} claims</p>
               <h2 id="ak-examples" className={`${h2} mt-4`}>
                 Discovered, by the people who were shown the way.
               </h2>

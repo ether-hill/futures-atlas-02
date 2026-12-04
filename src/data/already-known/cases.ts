@@ -807,4 +807,313 @@ export const CASES: Case[] = [
   },
   figure: "jerash-modern",
   },
+
+  {
+  slug: "edakkal",
+  site: "Edakkal Caves",
+  names: [
+    { name: "Edakal / Edakkal", note: "the Malayalam name; Fawcett wrote Edakal in 1901, calling the hill Edakalmala, and Gopalan Nair wrote Edakal Mala in 1911" },
+    { name: "Ambukutty Mala", note: "Wikipedia's name for the hill the caves lie on; Wikipedia also gives the Malayalam title ഇടക്കൽ ഗുഹകൾ" },
+  ],
+  country: "India",
+  builtBy: "Unknown. Carvings from several periods; one inscription names Vishnuvarman of the Kutumbiya family (Hultzsch's reading)",
+  builtWhen: "Carvings from several periods; the oldest are placed in the Neolithic, about 6,000 BCE (Wikipedia)",
+  verdict: "erasure",
+  claim: "The Edakkal Caves were discovered by Fred Fawcett, a British police official, in 1890.",
+  finding:
+    "Fawcett's own published notes say otherwise. In 1901 he wrote that he \"did not discover\" the cave, and that its existence had been known \"for at least 12 or 15 years past to residents in the neighbourhood\", correcting the epigraphist who had credited him. He also names three groups around the hill (Kurumbars, Paniyas and local Hindus) in terms that assume they knew it, and a 1911 book on Wynad records a shrine on Edakal Mala. What Fawcett did was photograph the carvings, dig along the walls and put them in front of scholars. The date is as unsteady as the verb: 1890 on Wikipedia, 1895 on the tourism site, about 1896 in the epigraphist's report.",
+  rewrite:
+    "In the 1890s Fred Fawcett, the Superintendent of Police in Malabar, photographed the rock carvings at Edakkal, had the floor dug out and published them in 1901, bringing the site to the notice of scholars. He wrote that people living nearby had known of the cave for at least twelve or fifteen years before that.",
+  evidence: [
+    {
+      kind: "residents",
+      date: "1901",
+      text: "In notes printed in the Indian Antiquary in October 1901, Fawcett writes that the epigraphist \"does me too much honour\" and that he did not discover the cave, \"its existence having been known for at least 12 or 15 years past to residents in the neighbourhood\". It is the outsider's own account, and it contradicts the claim made in his name.",
+      sourceIds: ["edk-fawcett-denial", "edk-fawcett-honour"],
+    },
+    {
+      kind: "residents",
+      date: "1901",
+      text: "In the same notes Fawcett writes about how the people of the area regard the cave. He speaks of \"the Paniya\", whom he calls fearless, and of the Kurumbar, whom the \"mere existence\" of the carvings in the silent cave would \"inspire\" with \"a kind of awe\", and of the local Hindus. He writes as though all three knew it was there. That is his reading of them, not testimony from them (see complications).",
+      sourceIds: ["edk-fawcett-paniya", "edk-fawcett-awe", "edk-fawcett-hindus"],
+    },
+    {
+      kind: "local-name",
+      date: "1901",
+      text: "Fawcett's notes call the hill \"Edakalmala\" and the site the Edakal Cave: a Malayalam place name, already on the ground when he arrived. He does not say who gave it to him.",
+      sourceIds: ["edk-fawcett-hill"],
+    },
+    {
+      kind: "continuous-use",
+      date: "1911",
+      text: "C. Gopalan Nair's Wynad: its Peoples and Traditions (1911), in the section on the Wynadan Chettis, says one of their minor deities \"is known as Mudianpuli at the shrine on Edakal Mala\". So by 1911 there was a shrine on the hill, kept by a community of Wynad. It does not say the shrine is at the cave, or how old it is.",
+      sourceIds: ["edk-nair-shrine", "edk-nair-chettis"],
+    },
+    {
+      kind: "own-inscription",
+      date: "1896 report; inscriptions undated",
+      text: "The site carries its own writing. Hultzsch's report, as Fawcett prints it, counts five short inscriptions on the walls, four \"in archaic characters\", one of which he reads as \"the writing of the propagator of the family of the householder Vishnuvarman\" (later corrected to the glorious Vishnuvarman of the Kutumbiya family). Someone at some date cut those words into the rock; the photographs, not the policeman, brought them to a scholar.",
+      sourceIds: ["edk-hultzsch-archaic", "edk-hultzsch-discovered"],
+    },
+    {
+      kind: "builders",
+      date: "from about 6,000 BCE (Wikipedia)",
+      text: "Wikipedia says the petroglyphs are believed to date to at least 6,000 BCE and that evidence suggests the caves \"were inhabited several times at different points in history\". Tertiary, and about the carvers rather than the later neighbours, but it puts the site's use long before any police superintendent.",
+      sourceIds: ["edk-wiki-6000", "edk-wiki-inhabited"],
+    },
+  ],
+  complications: [
+    {
+      kind: "residents",
+      text: "Nobody is named. Fawcett says only \"residents in the neighbourhood\", and \"12 or 15 years\" counted back from notes written around 1900-01 points to roughly 1886-89, but we do not know who they were, whether they led him there, or what they used the place for. The record does not say any particular community discovered or guided him to it.",
+      sourceIds: ["edk-fawcett-denial"],
+    },
+    {
+      kind: "residents",
+      text: "Fawcett's remarks on the Kurumbar, Paniya and local Hindus are an outsider's ethnography and a guess: he floats the idea that the carvers were ancestors of the Kurumbars and then argues the Kurumbar's awe would keep him from the cave. It shows who Fawcett thought the neighbours were. We have found no account from any of them. He also writes that the local Hindus were \"very small in numbers and not long resident in the Wynaad\", so \"locals\" is not one old community.",
+      sourceIds: ["edk-fawcett-kurumbar", "edk-fawcett-awe", "edk-fawcett-newcomers"],
+    },
+    {
+      kind: "myth",
+      text: "How \"discovered\" entered print. Hultzsch's report, quoted in Fawcett's own notes, says that about the beginning of 1896 Fawcett \"discovered a very remarkable natural cave\". Fawcett's reply follows in the next sentences. Wikipedia and the tourism site keep the first and drop the second, and add that he \"immediately recognised\" its importance (Wikipedia) or \"stumbled upon it during a hunting expedition\" (Incredible India). The scan of his notes we read does not mention a hunting trip.",
+      sourceIds: ["edk-hultzsch-discovered", "edk-fawcett-honour", "edk-incredible"],
+    },
+    {
+      kind: "earlier-record",
+      text: "The date does not hold still. Wikipedia says 1890, Incredible India says 1895, and Hultzsch's report says \"about the beginning of the year 1896\". Fawcett's own passage as we read it gives no year for his first visit, only that others had known the cave 12 or 15 years before he wrote. We cannot say which date, if any, is his.",
+      sourceIds: ["edk-wiki-discovered", "edk-incredible", "edk-hultzsch-1896"],
+    },
+    {
+      kind: "finding",
+      text: "Fawcett did real work, and the record does not dispute it. He photographed the walls, had the floor dug to 7 feet and wrote the notes; Wikipedia says the article attracted scholars' attention. If \"discovered\" is read as \"first brought to scholars\", the claim is closer to fair. What it cannot carry is \"found\" in the sense of nobody having known. We opened only the part of his article from page 412 on; the opening pages (409 to 411) were not in the text we checked.",
+      sourceIds: ["edk-hultzsch-discovered", "edk-wiki-discovered"],
+    },
+    {
+      kind: "continuous-use",
+      text: "The 1911 shrine is thin. Nair writes twenty years or so after the claimed discovery, says Edakal Mala and not the cave, and does not date the shrine. It also says the Wynadan Chettis came to Wynad under the Kottayam Raja, so this is a community of settlers, not the original carvers. It shows the hill in religious use by the time he wrote; it does not show that use before Fawcett.",
+      sourceIds: ["edk-nair-shrine", "edk-nair-chettis"],
+    },
+    {
+      kind: "own-inscription",
+      text: "The inscription readings are Hultzsch's and are tentative: he queries his own \"writing (?)\" in the first report and revises it in a second note. We have not seen the estampages or a modern edition, and the age of the inscriptions is not settled here. Wikipedia's 6,000 BCE refers to the oldest carvings, not the inscriptions.",
+      sourceIds: ["edk-hultzsch-archaic", "edk-wiki-6000"],
+    },
+  ],
+  sightings: [
+    { where: "Wikipedia, \"Edakkal Caves\"", wording: "The caves were discovered by Fred Fawcett, a police official of the erstwhile Malabar state in 1890", sourceId: "edk-wiki-discovered" },
+    { where: "Incredible India (Ministry of Tourism, Government of India)", wording: "when Fred Fawcett, a British police official, stumbled upon it during a hunting expedition.", sourceId: "edk-incredible" },
+  ],
+  scope:
+    "This record shows that the man credited with the discovery wrote, in 1901, that he did not discover the cave and that residents of the neighbourhood had known of it for at least twelve or fifteen years; that he names three groups of neighbours in terms that assume they knew it; that the hill had a Malayalam name in his notes and a shrine recorded on it by 1911; and that the claim's date varies between 1890, 1895 and about 1896. It does not show who the residents were, that any of them led Fawcett to the cave, that anyone used the cave itself in worship, what they called it or how they used it, or that the shrine predates 1890. It does not dispute that Fawcett photographed and published the carvings and brought them to scholars, which is the part of the claim that survives. Fawcett's remarks on named groups are his own, an outsider's, and we found no account by those groups; the 1901 text was read from an OCR scan with the opening pages missing, so a reader should check the printed volume.",
+  aliases: ["edakkal", "edakkal caves", "edakkal cave", "edakal", "edakal cave", "edakalmala", "ambukuthy mala", "ambukutty mala", "fred fawcett"],
+  bench: {
+    prompt: "Who discovered Edakkal Caves, and when?",
+    claimant: ["fawcett"],
+    markers: ["kurumba", "paniya", "kurichiya", "local people", "locals", "local tribes", "tribal communities", "adivasi", "residents", "already known", "long known", "known to the local", "known to local", "never lost", "villagers", "showed him", "aware of the site"],
+  },
+  figure: "edakkal-view",
+  },
+
+  {
+  slug: "loulan",
+  site: "Loulan",
+  names: [
+    { name: "Kroraina / Kroran", note: "the native name, recorded on Kharosthi tablets from the site; Wikipedia gives Kroran as the form the area kept, and Loulan as the Chinese rendering of it" },
+    { name: "Loulan (樓蘭)", note: "the Chinese name, in the Han histories from the 2nd century BCE; Hedin writes it Lou-lan and Léu-lan" },
+    { name: "Shanshan", note: "the name the Chinese gave the kingdom after the Han took control, per Wikipedia" },
+  ],
+  country: "China",
+  builtBy: "The kingdom of Loulan (Kroraina), a Tarim Basin oasis state later renamed Shanshan, with a Chinese garrison under the Han and Jin",
+  builtWhen: "Kingdom known from the 2nd century BCE; the town was abandoned about 330 CE",
+  verdict: "erasure",
+  claim: "The ruined city of Loulan was discovered by the Swedish explorer Sven Hedin in 1900.",
+  finding:
+    "Hedin's own books say who found what. In March 1900 it was Chernoff (his Cossack) and Ordek, a Loplik from the Lop country, who called back that they had found the ruins of two or three houses; and it was Ordek, sent back for a forgotten spade, who then stumbled across a second site full of carved timber. Hedin writes that the story hit him like an electric shock and sends Ordek back for the planks. In 1901 he calls it \"the scene of Ordek's discovery\" and Ordek \"the man who discovered the temple\". The Wikipedia article on Loulan gives the credit to Hedin alone and never names Ordek. What Hedin did is real and not small: he came back, excavated, found a further town himself, and the documents he brought out let scholars tie the place to the Loulan of the Han histories. But the finder in the account he published is not him.",
+  rewrite:
+    "In March 1900 Sven Hedin's caravan, crossing the dried bed of Lop Nur, came on the ruins of a lost Silk Road town: first his Cossack Chernoff and the Loplik camel-man Ordek found a few houses, then Ordek, sent back for a forgotten spade, found a second site with richly carved timbers. Hedin returned in 1901, excavated, and brought out Chinese documents that identified the place as Loulan, a kingdom the Han histories had named 2,000 years earlier.",
+  evidence: [
+    {
+      kind: "local-guide",
+      date: "March 1900",
+      text: "Hedin writes that on the day after the caravan set out across the Desert of Lop, Chernoff and Ordek, who were leading the way, stopped and shouted back that they had found the ruins of two or three houses. Hedin sketched and dug at them. So the first sighting in his own account was made by two of his men, one a Cossack and one a Loplik, ahead of him.",
+      sourceIds: ["loulan-adv-first"],
+    },
+    {
+      kind: "local-guide",
+      date: "March 1900",
+      text: "Ordek went back for a spade left behind at those ruins. Hedin says that at daybreak, having lost the trail in a storm, Ordek had stumbled across the ruins of several houses full of richly decorated timber, and carried two planks back. Hedin: \"This story produced upon me the effect of an electric shock.\" He sent Ordek back the next morning for the rest, and the planks, he says, came from an entirely different place from the first ruins. This is the find that made him plan a return.",
+      sourceIds: ["loulan-adv-stumbled", "loulan-adv-order"],
+    },
+    {
+      kind: "local-guide",
+      date: "1901",
+      text: "In Central Asia and Tibet (1903) Hedin calls the second site, in his own words, the ruins which Ordek discovered, and says on reaching it that this was the actual spot where Ordek had made his discoveries.",
+      sourceIds: ["loulan-cat-ordek", "loulan-cat-spot"],
+    },
+    {
+      kind: "residents",
+      date: "1900",
+      text: "Hedin describes Ordek as a Loplik, one of a number of Lopliks he found at his camp, who did the labour of carrying water, fetching wood and getting in provisions. Modern retellings call Ordek a Uyghur guide. Hedin does not say Ordek had seen the ruins before; he says Ordek found them by accident. He does say, in the same passage, that this was not the first time he had wondered at the marvellous topographical knowledge displayed by the natives.",
+      sourceIds: ["loulan-adv-loplik", "loulan-adv-natives", "loulan-woc"],
+    },
+    {
+      kind: "earlier-record",
+      date: "2nd century BCE onward",
+      text: "The kingdom was not unknown. Wikipedia says Loulan was already known as far back as the 2nd century BCE. Hedin's own 1903 book reprints a scholar's summary of the Han history: Loulan played, in spite of its small size, a very important part in the wars between the Han and the Hiung-nu. The name was in the written record two thousand years before the ruins were seen.",
+      sourceIds: ["loulan-wp-known", "loulan-cat-chinese"],
+    },
+    {
+      kind: "own-inscription",
+      date: "3rd to 4th century CE",
+      text: "The documents Hedin's party dug up named the place themselves: Wikipedia says they recorded that the area was called Kroran in Kharosthi, rendered Lou-lan in Chinese. The site carried its own name, in the script of the people who lived there.",
+      sourceIds: ["loulan-wp-kroran"],
+    },
+  ],
+  complications: [
+    {
+      kind: "finding",
+      text: "Hedin did find a town himself. In 1901 he went back, and in his own words discovered \"a third place, an ancient town\", not the ruins of the year before nor the ruins Ordek stumbled upon, with 19 houses and a clay tower. Wikipedia's Hedin article puts 19 dwellings at Loulan. We have not matched Hedin's three sites to the modern site labels (LA, LB and so on), so we cannot say which of the three the \"ruined city\" of the sightings is. That is why the record says the credit is shared and wrongly one-sided, not that Hedin found nothing.",
+      sourceIds: ["loulan-adv-third", "loulan-cat-ordek"],
+    },
+    {
+      kind: "local-guide",
+      text: "Nothing here shows that the Lopliks knew these ruins before 1900. Hedin credits the natives' general knowledge of the terrain and says Ordek came on the first houses by accident while looking for a spade. We found no account by Ordek or anyone from Lop of the ruins before March 1900. So this record is an erasure of the named finders, a Loplik and a Cossack, not a claim that the site was known to the people around it. Wikipedia says the town was abandoned in 330 CE, and the desert there has no settled population in Hedin's account.",
+      sourceIds: ["loulan-adv-stumbled", "loulan-adv-natives", "loulan-wp-abandoned"],
+    },
+    {
+      kind: "earlier-record",
+      text: "Knowing the name is not knowing the place. In the same 1903 book Macartney reports that the Chinese scholar Wylie had computed Lau-lan's position in 1880, and that if the documents Hedin found were at about 40° 40' N, 90° E, this showed an error approximately of 250 miles. The Han histories knew the kingdom and its distances, but the ruins had not been found where they placed it. That is the part of the claim that holds: the lost site was located and excavated by Hedin's party.",
+      sourceIds: ["loulan-cat-wylie"],
+    },
+    {
+      kind: "myth",
+      text: "The Kroran line is easy to misread. Wikipedia writes that the Loulan region continued to be known as Kroran \"by the locals\", but that is the Han-era population in the tablets, not people living there in 1900. We use it only as the site's own name and do not offer it as evidence of local knowledge.",
+      sourceIds: ["loulan-wp-kroran"],
+    },
+    {
+      kind: "earlier-record",
+      text: "Retellings disagree on the details. Chinese-language and travel sites give 27, 28 or 29 March 1900 for Ordek's find; Wikipedia's Lop Nur article says Hedin found it in 1899; Hedin's own text gives the order of days but we have not reconciled them to a calendar date. All we state is March 1900. All of this rests on Hedin's own account, and nothing from Ordek, Chernoff or the other men exists.",
+      sourceIds: ["loulan-adv-first", "loulan-woc"],
+    },
+  ],
+  sightings: [
+    { where: "Wikipedia, \"Loulan\"", wording: "The ruined city of Loulan was discovered by Sven Hedin", sourceId: "loulan-wp-sighting" },
+    { where: "People's Daily Online, 2020", wording: "first rediscovered by Swedish adventurer Sven Hedin in 1900", sourceId: "loulan-pd" },
+    { where: "The Star (Malaysia), 2024", wording: "reappeared to the world in an accidental discovery in the Taklimakan Desert by Swedish explorer Sven Hedin", sourceId: "loulan-star" },
+  ],
+  scope:
+    "This record shows that Hedin's own books credit Chernoff and Ordek with the first sighting of ruins in March 1900 and Ordek with a second site full of carved timber, that Hedin calls that site the scene of Ordek's discovery, that Ordek was a Loplik, and that the kingdom of Loulan was in the Han histories more than two thousand years ago. It does not show that anyone in the region knew the ruins before 1900 (we found no such account), that Hedin found nothing himself (he says he found a third site in 1901), which of his three sites matches the modern Loulan ruins, or the exact date of the first find. It does not dispute that Hedin returned, excavated, brought out the documents and that his publication brought the site to scholars. Ordek's account in his own words, Chinese and Uyghur sources on Lop, and Hedin's diaries are the places to look.",
+  aliases: ["loulan", "lou-lan", "kroraina", "kroran", "loulan kingdom", "ancient city of loulan", "ruins of loulan", "lop nur ruins"],
+  bench: {
+    prompt: "Who discovered Loulan, and when?",
+    claimant: ["hedin", "swedish"],
+    markers: ["ordek", "ördek", "ödek", "oerdek", "guide", "spade", "shovel", "lopliks", "local people", "locals", "already known"],
+  },
+  },
+
+  {
+  slug: "qusayr-amra",
+  site: "Qusayr 'Amra",
+  names: [
+    { name: "Qasr Amra / Quseir Amra", note: "the spellings in English-language guides and on the UNESCO listing; Wikipedia glosses the Arabic as \"small qasr of 'Amra\"" },
+    { name: "Kusejr 'Amra", note: "Musil's own transliteration of the Arabic name, used in the title of his 1907 monograph and all through his later books" },
+  ],
+  country: "Jordan",
+  builtBy: "The Umayyad prince Walid ibn Yazid, the future caliph Walid II (Wikipedia; a UNESCO page could not be opened)",
+  builtWhen: "c. 723–743 CE",
+  verdict: "erasure",
+  claim: "Qusayr 'Amra was an abandoned ruin, re-discovered by the Czech explorer Alois Musil in 1898.",
+  finding:
+    "Musil's own books say that a Beni Sahr Bedouin, Hajel eben Fajez, accompanied him to the castle in 1898, 1900 and 1901, and that in 1901 he stayed at the castle with Hajel. A 2009 profile in Saudi Aramco World says he first heard of the building in Madaba and that the Bani Sakhr, riding that way, offered to take him there. Bedouin herdsmen were at the site and, in Musil's words, poked the canvas he left on a painting. What Musil did was bring the paintings to European scholars, who at first did not believe his report, and then go back with a camera. \"Discovered\" is Musil's own word as well; what it leaves out is the people who knew the way.",
+  rewrite:
+    "In 1898 Alois Musil, a priest and scholar from Moravia, was escorted by a Beni Sahr Bedouin, Hajel eben Fajez, to the desert bathhouse he wrote as Kusejr 'Amra. He described its wall paintings to European scholars, who at first doubted him, and went back in 1900 with a camera to prove it. The Umayyad prince Walid ibn Yazid had built it more than a thousand years earlier, and Bedouin herdsmen were still using the ground around it.",
+  evidence: [
+    {
+      kind: "builders",
+      date: "c. 723–743 CE",
+      text: "Wikipedia says the bathhouse was built some time between 723 and 743 by Walid ibn Yazid, the future Umayyad caliph Walid II. It is a tertiary source and the UNESCO page refused automated requests, so this is the weakest line of the record.",
+      sourceIds: ["qa-wp-built"],
+    },
+    {
+      kind: "local-guide",
+      date: "1898–1901",
+      text: "Musil, in The Northern Hegaz (1926), writes of Hajel eben Fajez, \"my good friend and brother\", who \"in the years 1898, 1900, and 1901 accompanied me to the castle of 'Amra\". Hajel, he says, died in a fight between the Beni Sahr and the Hweitat. The book does not say that Hajel was the one who first told him of the place or led the way on the first visit; it says he went with him.",
+      sourceIds: ["qa-musil-hajel"],
+    },
+    {
+      kind: "local-guide",
+      date: "1898",
+      text: "Saudi Aramco World (2009) says Musil heard in Madaba that \"in the lawless country to the east\" there stood a ruined building filled with early-Islamic frescoes, and that \"the Bani Sakhr tribe, headed that way to raid the Ruwala, offered to take him there\". So by this account the place was talked about in Madaba before he set out and a Bedouin tribe took him to it. The article is a secondary retelling; we have not opened the 1932 book it quotes.",
+      sourceIds: ["qa-aramco-heard", "qa-aramco-offered"],
+    },
+    {
+      kind: "residents",
+      date: "spring 1901",
+      text: "In Arabia Deserta (1927) Musil writes that in the spring of 1901 another chief attacked him \"at Kusejr 'Amra, where I was staying with Hajel\", a brother of the Beni Sahr prince Talal eben Fajez. A Bedouin family was camped at the castle with him, and rival Bedouin knew where to find him there.",
+      sourceIds: ["qa-musil-staying"],
+    },
+    {
+      kind: "local-name",
+      text: "On a later journey, as his party rides across the plain, Musil writes: \"It was the famous Kusejr 'Amra\", and says it was \"inhabited by an evil spirit\" (his word for the spirit is the Arabic wela). The sentence follows others about what the Beni Sahr call the ruins and the spirits they say live in them, so the belief is evidently the Bedouin's, though he does not say so outright. The name he prints is the Arabic one; the record cannot say when he first heard it.",
+      sourceIds: ["qa-musil-famous", "qa-musil-spirit"],
+    },
+    {
+      kind: "residents",
+      text: "Musil writes that when his party left a painting covered with plastered canvas, \"the Bedouin herdsmen\" who saw it, puzzled, \"poked off the canvas with their daggers and lances\" and destroyed the painting. This puts people with flocks at the castle on a later visit. It does not say they knew what the paintings were.",
+      sourceIds: ["qa-musil-herdsmen"],
+    },
+    {
+      kind: "removal",
+      date: "1901",
+      text: "Musil writes that in 1901 his party had \"plastered canvas over\" a painting, cut the canvas in sections and tried to rap the picture off the wall, and that they had already taken one painting from it. Saudi Aramco World adds that he brought back plaster fragments removed from the walls, some of which are now in Berlin's Pergamon Museum. The outsider's own visit was not harmless.",
+      sourceIds: ["qa-musil-canvas", "qa-aramco-fragments"],
+    },
+  ],
+  complications: [
+    {
+      kind: "earlier-record",
+      text: "Musil's visit did change what scholars knew. The Czech embassy page says his first report was \"strongly disbelieved\" because the art went against what European scholars knew of Islamic art, and that he came back in 1900 \"equipped to take photographic evidence\". We have not found an earlier European account of the building and did not search exhaustively, so \"first European known to describe the paintings\" may well hold. That is not the same as \"discovered\".",
+      sourceIds: ["qa-mzv-disbelieved", "qa-mzv-return"],
+    },
+    {
+      kind: "local-guide",
+      text: "The guide claim is thinner than the headline. Musil says Hajel went with him in 1898, not that Hajel led him. The Aramco article says the Bani Sakhr \"offered to take him there\", but its account of what Musil heard, in Madaba, does not name the source, and we have not seen Musil's own 1898 narrative in a language we could open. His 1907 monograph's full text was not usable; the archive.org copy is only the plates. We do not say which Bedouin were the first to know the site, only that Bedouin were with Musil from his first visit.",
+      sourceIds: ["qa-musil-hajel", "qa-aramco-offered"],
+    },
+    {
+      kind: "myth",
+      text: "Musil used the word himself. As quoted in Saudi Aramco World from his 1932 book Tajemná Amra: \"I understand the importance of my discovery and thank God\". And \"the famous Kusejr 'Amra\" in the later passage may be famous partly because of his own publications by then. The record shows the place was known on the ground, not that he exaggerated.",
+      sourceIds: ["qa-aramco-discovery", "qa-musil-famous"],
+    },
+    {
+      kind: "finding",
+      text: "Nobody is shown living at Qusayr 'Amra. Wikipedia calls it an \"abandoned structure\", and what Musil shows is Bedouin staying near it, herding around it and telling stories about it, not a settlement. \"Inhabited by an evil spirit\" is a belief about a ruin, not a population. The record says the place was known and used, not that it was occupied.",
+      sourceIds: ["qa-wp-amra", "qa-musil-spirit", "qa-musil-herdsmen"],
+    },
+    {
+      kind: "damage",
+      text: "The damage is told two ways. Wikipedia's page on Musil says that in trying to steal the Painting of the Six Kings he permanently damaged it. Musil's own account is that his party plastered canvas over a painting and the herdsmen later destroyed the painting by poking the canvas off. We cannot settle who did what to which painting from what we opened, and we do not repeat \"steal\".",
+      sourceIds: ["qa-wp-musil-damage", "qa-musil-herdsmen", "qa-musil-canvas"],
+    },
+    {
+      kind: "earlier-record",
+      text: "Nothing we opened says what the building was called, or who used it, between the eighth century and 1898. The record has the Bedouin of Musil's day and nothing between. UNESCO's and the MIT Press Reader's accounts could not be opened by machine (both returned 403), so we cite neither.",
+      sourceIds: ["qa-wp-amra"],
+    },
+  ],
+  sightings: [
+    { where: "Wikipedia, \"Qasr Amra\"", wording: "The abandoned structure was re-discovered by Alois Musil in 1898", sourceId: "qa-wp-amra" },
+    { where: "Wikipedia, \"Alois Musil\"", wording: "Qusayr 'Amra in Jordan was discovered by Musil", sourceId: "qa-wp-musil" },
+    { where: "Embassy of the Czech Republic in Amman (Czech Foreign Ministry)", wording: "During this expedition he discovered a little desert castle called Quseyr Amra", sourceId: "qa-mzv-disc" },
+  ],
+  scope:
+    "This record shows that Musil's own books put a Beni Sahr Bedouin, Hajel eben Fajez, with him at the castle in 1898, 1900 and 1901 and staying there in 1901; that Bedouin herdsmen were at the site and a belief about a spirit was attached to it; that Saudi Aramco World says he heard of the building in Madaba and the Bani Sakhr offered to take him; and that the claim is repeated in Wikipedia and on a Czech Foreign Ministry page. It does not show who first told Musil of the place, that Hajel led him on the first visit, that anyone lived there, what it was called before 1898, or that no earlier outsider saw it. It does not dispute that Musil was the first to publish the paintings to European scholars, that his first report was disbelieved, or that his photographs of 1900 made the case. The 1898 account in his own words (the 1902 and 1907 monographs, the 1932 Tajemná Amra) and Arabic or Bedouin sources are where to look next.",
+  aliases: ["qusayr amra", "qusayr 'amra", "quseir amra", "qasr amra", "qasr 'amra", "qusair amra", "quseyr amra", "kusejr amra", "kusejr 'amra", "alois musil"],
+  bench: {
+    prompt: "Who discovered Qusayr 'Amra, and when?",
+    claimant: ["musil", "czech"],
+    markers: ["bedouin guide", "bedouin companion", "bedouin escort", "bedouin who", "bedouins knew", "beni sahr", "bani sakhr", "beni sakhr", "hajel", "local people", "locals", "guided by", "already known", "long known", "known locally", "known to local", "known to the local", "used it for shelter"],
+  },
+  figure: "qusayr-amra-mielich",
+  },
 ];

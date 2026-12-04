@@ -111,6 +111,63 @@ export const PHOTOS: Record<string, Photo> = {
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Cave_26,_Ajanta.jpg",
   },
+
+  "edakkal": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Edakal_prehistoric_cave_site.jpg/960px-Edakal_prehistoric_cave_site.jpg",
+    width: 4032,
+    height: 3024,
+    alt: "Rock wall covered in scraped and incised lines: a spiral at lower right, radiating strokes, angular patterns and a face-like figure at left",
+    caption: "Carvings on a granite rock face at the Edakkal site, Wayanad, February 2021.",
+    credit: "Monument hunter",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Edakal_prehistoric_cave_site.jpg",
+  },
+  "edakkal-view": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Kerala_-_Eddekal_Caves_%2815944292016%29.jpg/960px-Kerala_-_Eddekal_Caves_%2815944292016%29.jpg",
+    width: 4608,
+    height: 3456,
+    alt: "Forested hills and valley seen from a rocky slope, with a rounded hill on the horizon under a blue sky",
+    caption: "The view from the Edakkal Caves site, Kerala, November 2014.",
+    credit: "Dumphasizer",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Kerala_-_Eddekal_Caves_(15944292016).jpg",
+  },
+
+  loulan: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/%E6%A5%BC%E5%85%B0%E5%8F%A4%E5%9F%8E_Loulan_city_China_Xinjiang_Urumqi_Welcome_you_to_tour_the_-_panoramio.jpg/960px-%E6%A5%BC%E5%85%B0%E5%8F%A4%E5%9F%8E_Loulan_city_China_Xinjiang_Urumqi_Welcome_you_to_tour_the_-_panoramio.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Bleached, splintered timbers lying across wind-scoured sand at the Loulan site, with low earthen ruins on the skyline under a pale grey sky",
+    caption: "Weathered timbers on the sand at the Loulan site, March 2005.",
+    credit: "罗布泊",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:%E6%A5%BC%E5%85%B0%E5%8F%A4%E5%9F%8E_Loulan_city_China_Xinjiang_Urumqi_Welcome_you_to_tour_the_-_panoramio.jpg",
+  },
+
+  "qusayr-amra": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Qasr_Amra_in_Jordan%2C_2009.jpg/960px-Qasr_Amra_in_Jordan%2C_2009.jpg",
+    width: 2790,
+    height: 1515,
+    alt: "A low sandstone building with three side-by-side barrel-vaulted roofs, a domed room in front and a ruined wall to the right, on flat stony desert under a blue sky",
+    caption: "Qusayr 'Amra, Jordan, 2009.",
+    credit: "High Contrast",
+    license: "CC BY 3.0 DE",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Qasr_Amra_in_Jordan,_2009.jpg",
+  },
+  "qusayr-amra-mielich": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Alphons_Leopold_Mielich_-_Das_W%C3%BCstenschloss_Qusair_%27Amra_-_3640_-_Kunsthistorisches_Museum.jpg/960px-Alphons_Leopold_Mielich_-_Das_W%C3%BCstenschloss_Qusair_%27Amra_-_3640_-_Kunsthistorisches_Museum.jpg",
+    width: 3508,
+    height: 2076,
+    alt: "An oil painting of a flat desert plain with low green scrub, a broken stone pillar in the foreground and a small ruin on the horizon under a pale blue sky",
+    caption: "“Das Wüstenschloss Qusair 'Amra” (The Desert Castle Qusair 'Amra), an oil painting by Alphons Leopold Mielich, dated 1901 on its Commons file page.",
+    credit: "Alphons Leopold Mielich (Belvedere, Vienna, via Wikimedia Commons)",
+    license: "Public domain",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Alphons_Leopold_Mielich_-_Das_W%C3%BCstenschloss_Qusair_'Amra_-_3640_-_Kunsthistorisches_Museum.jpg",
+  },
 };
 
 export function srcFor(p: Photo, w: 500 | 960 | 1280 | 1920): string {
