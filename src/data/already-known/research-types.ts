@@ -32,12 +32,24 @@ export interface ResearchEntry {
   image?: string;
   imageCredit?: string;
   imageCreditUrl?: string;
+  /**
+   * Set ONLY when the picture is not the work's own (a photo of the site a
+   * study is about, an organisation's logo). Printed over the image, so it
+   * can never be mistaken for the work's cover. The ToneGen rule.
+   */
+  imageCaption?: string;
   tags: string[];
   verified: boolean;
   verifiedHow?: string;
   /** Register sources only: the line from the page that we cite. */
   quote?: string;
+  /** Derived in lib/already-known/research.ts, for the filters. */
+  year?: number;
+  regions?: Region[];
 }
+
+export const REGIONS = ["Africa", "Americas", "Asia", "Middle East", "Oceania", "Europe", "Global"] as const;
+export type Region = (typeof REGIONS)[number];
 
 export const KIND_ORDER: ResearchKind[] = ["study", "book", "article", "media", "project", "organisation", "dataset", "source"];
 

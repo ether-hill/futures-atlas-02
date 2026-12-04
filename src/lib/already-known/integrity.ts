@@ -5,6 +5,7 @@ import { PHOTOS } from "@/data/already-known/photos";
 import { CHANNELS } from "@/data/already-known/channels";
 import { OBSERVED } from "@/data/already-known/observed";
 import { RESEARCH } from "@/data/already-known/research";
+import { evidenceProblems } from "./evidence";
 
 /**
  * The build check, run from the project layout so a record with a hole in it
@@ -101,7 +102,7 @@ export function integrityProblems(): string[] {
 }
 
 export function assertIntegrity(): void {
-  const problems = integrityProblems();
+  const problems = [...integrityProblems(), ...evidenceProblems()];
   if (problems.length) {
     throw new Error(`Unlost City integrity check failed:\n  - ${problems.join("\n  - ")}`);
   }

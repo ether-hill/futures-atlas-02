@@ -481,8 +481,8 @@ place first. Draft. Title is `AK_TITLE` in `src/data/already-known/meta.ts`;
 renamed from "Already Known" on 2026-12-03, and the slug, the `ak-` prefix and
 the file paths deliberately kept the old name (renaming must not move URLs).
 
-- **Four pages, one sticky tab row** (since 2026-12-04): Overview, How models
-  answer, About, Research. Register and Check a text were removed and Method
+- **Five pages, one sticky tab row** (since 2026-12-04): Overview, How models
+  answer, Evidence, About, Research. Register and Check a text were removed and Method
   became About; `/register`, `/check`, `/method` and `/sources` redirect
   (temporary) in `next.config.ts` and stay in `RESERVED_SLUGS`. The tab row
   pins to `--fa-nav-now` (the site bar's live on-screen height), not
@@ -500,6 +500,24 @@ the file paths deliberately kept the old name (renaming must not move URLs).
   An entry whose description was not read off a page is `verified: false`
   and shows "Not fully checked". The integrity check fails on a slug that
   collides with a source id.
+- **Evidence** (`/evidence`) is twenty cards, each one false sentence quoted
+  exactly, with site, place and the model's mark. Hand-curated in
+  `src/data/already-known/evidence.ts`; each entry names the stored answer by
+  case, model, question and sample, and `evidenceProblems()` (run by
+  `assertIntegrity`) fails the build if the sentence is no longer one of that
+  answer's framing sentences or the answer is no longer scored `repeats`, so a
+  rule change cannot leave a quote on the page that the scorer has withdrawn.
+  The lead card is the claude.ai capture from `observed.ts`. Leave out any
+  sentence that mentions local people or guides even if it scored `repeats`.
+  The underline on the verb is the only mark we add.
+- **Research images**: every directory card has one, hot-linked. The work's own
+  image first (cover, arXiv figure, og:image); a Commons photo of the subject
+  or an org logo only where there is none, and those carry `imageCaption`,
+  printed ON the image so it is never mistaken for the work's own. Logos sit on
+  the light `--paper` plate. Register sources show the first citing site's
+  photo, captioned as such. Default order is newest first within each kind
+  (`year` derived from `era`); the top-right toolbar sorts, filters by a coarse
+  derived `regions`, and narrows to checked entries.
 - **The overview (`/already-known`) is the visual introduction**; the list of
   every case was the register page and is gone. Banner slideshow (`HeroSlideshow`:
   pausable, no autoplay under reduced motion, every slide credited), the why,

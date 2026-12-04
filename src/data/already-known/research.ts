@@ -46,7 +46,10 @@ export const RESEARCH: ResearchEntry[] = [
       "unesco"
     ],
     "verified": true,
-    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; description follows the catalogue/publisher blurb. No usable cover was found, so no image is given."
+    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; description follows the catalogue/publisher blurb. No usable cover was found, so no image is given.",
+    "image": "https://books.google.com/books/content?id=iIJZDwAAQBAJ&printsec=frontcover&img=1&zoom=2",
+    "imageCredit": "Oxford University Press (cover via Google Books)",
+    "imageCreditUrl": "https://openlibrary.org/works/OL19750198W"
   },
   {
     "slug": "conversation-aerial-lidar-indigenous",
@@ -87,7 +90,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened afrocrowd.org; page is sparse. Description limited to tagline and recruitment-project framing."
+    "verifiedHow": "Opened afrocrowd.org; page is sparse. Description limited to tagline and recruitment-project framing.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/AfroCROWD_logo.jpg",
+    "imageCredit": "Logo: AfroCROWD (Alice Backer), CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AfroCROWD_logo.jpg",
+    "imageCaption": "Logo: AfroCrowd"
   },
   {
     "slug": "algorithmic-colonization-of-africa",
@@ -105,7 +112,11 @@ export const RESEARCH: ResearchEntry[] = [
       "decolonisation"
     ],
     "verified": true,
-    "verifiedHow": "Opened the SCRIPTed journal page: vol. 17 no. 2, published 6 Aug 2020, DOI 10.2966/scrip.170220.389."
+    "verifiedHow": "Opened the SCRIPTed journal page: vol. 17 no. 2, published 6 Aug 2020, DOI 10.2966/scrip.170220.389.",
+    "image": "https://journals.ed.ac.uk/public/journals/35/cover_issue_751_en.jpg",
+    "imageCredit": "SCRIPTed, University of Edinburgh",
+    "imageCreditUrl": "https://journals.ed.ac.uk/script-ed/article/view/11592",
+    "imageCaption": "Cover: SCRIPTed, Issue 17:2 (August 2020)"
   },
   {
     "slug": "falser-angkor-wat-transcultural-history",
@@ -125,7 +136,10 @@ export const RESEARCH: ResearchEntry[] = [
       "museums"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://www.degruyterbrill.com/document/cover/isbn/9783110335842/original",
+    "imageCredit": "De Gruyter Brill (book cover, vol. 1)",
+    "imageCreditUrl": "https://doi.org/10.1515/9783110335842"
   },
   {
     "slug": "sapiens-archaeological-tropes",
@@ -188,7 +202,11 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/MK-06997_Ubirr_rock_art.jpg/960px-MK-06997_Ubirr_rock_art.jpg",
+    "imageCredit": "Photo: Martin Kraft, CC BY-SA 3.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:MK-06997_Ubirr_rock_art.jpg",
+    "imageCaption": "Aboriginal rock art at Ubirr, Kakadu National Park, Australia"
   },
   {
     "slug": "laluk-archaeology-social-justice-native-america",
@@ -207,7 +225,10 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://static.cambridge.org/covers/AAQ_0_0_0/american_antiquity.jpg?send-full-size-image=true",
+    "imageCredit": "American Antiquity cover, Society for American Archaeology / Cambridge University Press",
+    "imageCreditUrl": "https://doi.org/10.1017/aaq.2022.59"
   },
   {
     "slug": "archaeology-and-the-postcolonial-critique",
@@ -226,7 +247,10 @@ export const RESEARCH: ResearchEntry[] = [
       "theory"
     ],
     "verified": false,
-    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; the catalogue carries no blurb, so the description states only the book's well-known scope, not text read from a publisher page. No cover returned. Marked unchecked on merge: the description was not read off a page."
+    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; the catalogue carries no blurb, so the description states only the book's well-known scope, not text read from a publisher page. No cover returned. Marked unchecked on merge: the description was not read off a page.",
+    "image": "https://covers.openlibrary.org/b/id/7638323-L.jpg",
+    "imageCredit": "AltaMira Press (cover via Open Library)",
+    "imageCreditUrl": "https://openlibrary.org/works/OL26461850W"
   },
   {
     "slug": "atalm",
@@ -244,7 +268,11 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": true,
-    "verifiedHow": "Opened atalm.org; confirmed programmes."
+    "verifiedHow": "Opened atalm.org; confirmed programmes.",
+    "image": "https://www.atalm.org/wp-content/uploads/2023/09/Logo-new.png",
+    "imageCredit": "ATALM",
+    "imageCreditUrl": "https://www.atalm.org",
+    "imageCaption": "Logo: ATALM"
   },
   {
     "slug": "association-on-american-indian-affairs",
@@ -261,7 +289,11 @@ export const RESEARCH: ResearchEntry[] = [
       "sacred sites"
     ],
     "verified": true,
-    "verifiedHow": "Opened indian-affairs.org; confirmed programmes. Exact founding year not stated."
+    "verifiedHow": "Opened indian-affairs.org; confirmed programmes. Exact founding year not stated.",
+    "image": "https://www.indian-affairs.org/uploads/8/7/3/8/87380358/published/100-year-anniversary-website-header-logo.png",
+    "imageCredit": "Association on American Indian Affairs",
+    "imageCreditUrl": "https://www.indian-affairs.org",
+    "imageCaption": "Logo: Association on American Indian Affairs"
   },
   {
     "slug": "aya-dataset",
@@ -279,7 +311,10 @@ export const RESEARCH: ResearchEntry[] = [
       "multilingual"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv v1 only; no peer-reviewed venue listed."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv v1 only; no peer-reviewed venue listed.",
+    "image": "https://arxiv.org/html/2402.06619v1/aya_fig1.png",
+    "imageCredit": "Figure 1 from Singh et al. (2024), arXiv 2402.06619",
+    "imageCreditUrl": "https://arxiv.org/abs/2402.06619"
   },
   {
     "slug": "blend-benchmark",
@@ -297,7 +332,10 @@ export const RESEARCH: ResearchEntry[] = [
       "low-resource languages"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. NeurIPS 2024 Datasets & Benchmarks Track."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. NeurIPS 2024 Datasets & Benchmarks Track.",
+    "image": "https://arxiv.org/html/2406.09948v1/x1.png",
+    "imageCredit": "Figure from the paper, arXiv (authors' own)",
+    "imageCreditUrl": "https://arxiv.org/abs/2406.09948"
   },
   {
     "slug": "tanudirjo-borobudur-heritage-communities",
@@ -316,7 +354,11 @@ export const RESEARCH: ResearchEntry[] = [
       "local guides"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (302) and Crossref confirms title, author, year and volume; only the World Heritage inscription opening of the abstract was read."
+    "verifiedHow": "DOI resolves (302) and Crossref confirms title, author, year and volume; only the World Heritage inscription opening of the abstract was read.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Borobudur%2C_Java%2C_Indonesia%2C_20220817_1013_8739.jpg/960px-Borobudur%2C_Java%2C_Indonesia%2C_20220817_1013_8739.jpg",
+    "imageCredit": "Photo: Jakub Hałun, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1013_8739.jpg",
+    "imageCaption": "Borobudur temple, Java"
   },
   {
     "slug": "characterizing-google-books",
@@ -334,7 +376,10 @@ export const RESEARCH: ResearchEntry[] = [
       "google books"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv listing says later published in PLoS ONE 10, e0137041."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv listing says later published in PLoS ONE 10, e0137041.",
+    "image": "https://arxiv.org/html/1501.00960v4/fig04_JSDheatmaps1_google_figs.png",
+    "imageCredit": "Pechenick, Danforth & Dodds, arXiv:1501.00960",
+    "imageCreditUrl": "https://arxiv.org/abs/1501.00960"
   },
   {
     "slug": "spennemann-chatgpt-heritage-values",
@@ -351,7 +396,10 @@ export const RESEARCH: ResearchEntry[] = [
       "heritage"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests). Only the first part of the abstract was read, so only the setup and the length finding are described."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests). Only the first part of the abstract was read, so only the setup and the length finding are described.",
+    "image": "https://mdpi-res.com/knowledge/knowledge-03-00032/article_deploy/html/images/knowledge-03-00032-g001.png",
+    "imageCredit": "Figure 1, Spennemann (2023), Knowledge (MDPI), CC BY",
+    "imageCreditUrl": "https://doi.org/10.3390/knowledge3030032"
   },
   {
     "slug": "ai-society-cognitive-imperialism",
@@ -370,7 +418,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous knowledge"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title, published 19 Sep 2024 (vol. 40, 2025) and abstract confirmed; author confirmed via Crossref DOI 10.1007/s00146-024-02065-0."
+    "verifiedHow": "Opened page; title, published 19 Sep 2024 (vol. 40, 2025) and abstract confirmed; author confirmed via Crossref DOI 10.1007/s00146-024-02065-0.",
+    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs00146-024-02065-0/MediaObjects/146_2024_2065_Fig1_HTML.png",
+    "imageCredit": "Yaw Ofosu-Asare, AI & Society (Springer Nature)",
+    "imageCreditUrl": "https://link.springer.com/article/10.1007/s00146-024-02065-0"
   },
   {
     "slug": "collaboratory-indigenous-data-governance",
@@ -388,7 +439,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous knowledge"
     ],
     "verified": true,
-    "verifiedHow": "Opened indigenousdatalab.org; confirmed director, programmes and partners."
+    "verifiedHow": "Opened indigenousdatalab.org; confirmed director, programmes and partners.",
+    "image": "https://indigenousdatalab.org/wp-content/uploads/2025/08/Screenshot-2025-08-13-at-6.46.44-PM.png",
+    "imageCredit": "Collaboratory for Indigenous Data Governance",
+    "imageCreditUrl": "https://indigenousdatalab.org/",
+    "imageCaption": "Logo: Collaboratory for Indigenous Data Governance"
   },
   {
     "slug": "mucher-collecting-native-america",
@@ -407,7 +462,11 @@ export const RESEARCH: ResearchEntry[] = [
       "museums"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Altar_and_Stela_D._Cop%C3%A1n.jpg/960px-Altar_and_Stela_D._Cop%C3%A1n.jpg",
+    "imageCredit": "Frederick Catherwood, lithograph for Stephens's Incidents of Travel in Central America (1841), public domain; file uploaded by Uriel1022",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Altar_and_Stela_D._Cop%C3%A1n.jpg",
+    "imageCaption": "Catherwood's lithograph of Altar and Stela D, Copan (portrait image, will be cropped)"
   },
   {
     "slug": "davignon-colonial-geology-gold-discoveries",
@@ -426,7 +485,10 @@ export const RESEARCH: ResearchEntry[] = [
       "local guides"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (302) and Crossref confirms chapter in 'A Ritual Geology' (2022); opening of the chapter read via OpenAlex. Description limited to the opening passage and title."
+    "verifiedHow": "DOI resolves (302) and Crossref confirms chapter in 'A Ritual Geology' (2022); opening of the chapter read via OpenAlex. Description limited to the opening passage and title.",
+    "image": "https://assets-us-01.kc-usercontent.com/f7ca9afb-82c2-002a-a423-84e111d5b498/ff252ff0-b754-41bc-8e80-32da719de6a5/978-1-4780-1847-6_pr.jpg",
+    "imageCredit": "Duke University Press (cover of A Ritual Geology)",
+    "imageCreditUrl": "https://www.dukeupress.edu/a-ritual-geology"
   },
   {
     "slug": "common-corpus",
@@ -444,7 +506,10 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. "
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. ",
+    "image": "https://arxiv.org/html/2506.01732v4/world_map.png",
+    "imageCredit": "Figure from the paper, arXiv (authors' own)",
+    "imageCreditUrl": "https://arxiv.org/abs/2506.01732"
   },
   {
     "slug": "community-based-archaeology",
@@ -485,7 +550,11 @@ export const RESEARCH: ResearchEntry[] = [
       "place names"
     ],
     "verified": true,
-    "verifiedHow": "Opened contestedhistories.org; confirmed case count and programmes. Operator not named on page."
+    "verifiedHow": "Opened contestedhistories.org; confirmed case count and programmes. Operator not named on page.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cecil_Rhodes_statue_1.jpg/960px-Cecil_Rhodes_statue_1.jpg",
+    "imageCredit": "Photo: Set in Stone Project, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Cecil_Rhodes_statue_1.jpg",
+    "imageCaption": "Statue of Cecil Rhodes, Oriel College, Oxford"
   },
   {
     "slug": "cradle-of-gold",
@@ -526,7 +595,10 @@ export const RESEARCH: ResearchEntry[] = [
       "pueblo"
     ],
     "verified": true,
-    "verifiedHow": "Opened crowcanyon.org; confirmed programmes. Page does not describe the terms of the collaborations."
+    "verifiedHow": "Opened crowcanyon.org; confirmed programmes. Page does not describe the terms of the collaborations.",
+    "image": "https://crowcanyon.org/wp-content/uploads/2020/06/Crow-Canyon-Campus-view.jpg",
+    "imageCredit": "Crow Canyon Archaeological Center",
+    "imageCreditUrl": "https://www.crowcanyon.org"
   },
   {
     "slug": "tao-cultural-bias-llm",
@@ -545,7 +617,10 @@ export const RESEARCH: ResearchEntry[] = [
       "asia"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://arxiv.org/html/2311.14096v2/RQ1_GPT_include_gpt3_on_map.png",
+    "imageCredit": "Figure from Tao et al., arXiv 2311.14096 (the preprint of the PNAS Nexus paper)",
+    "imageCreditUrl": "https://arxiv.org/abs/2311.14096"
   },
   {
     "slug": "cultural-bias-alignment-llms",
@@ -563,7 +638,10 @@ export const RESEARCH: ResearchEntry[] = [
       "western bias"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv notes later publication in PNAS Nexus vol. 3 issue 9 (2024)."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv notes later publication in PNAS Nexus vol. 3 issue 9 (2024).",
+    "image": "https://arxiv.org/html/2311.14096v2/RQ1_GPT_include_gpt3_on_map.png",
+    "imageCredit": "Figure from the paper, arXiv (authors' own)",
+    "imageCreditUrl": "https://arxiv.org/abs/2311.14096"
   },
   {
     "slug": "cultural-heritage-as-civilizing-mission",
@@ -603,7 +681,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous rights"
     ],
     "verified": true,
-    "verifiedHow": "Opened culturalsurvival.org; confirmed programmes and 1972."
+    "verifiedHow": "Opened culturalsurvival.org; confirmed programmes and 1972.",
+    "image": "https://www.culturalsurvival.org/sites/default/files/cslogo-x2.png",
+    "imageCredit": "Cultural Survival",
+    "imageCreditUrl": "https://www.culturalsurvival.org",
+    "imageCaption": "Logo: Cultural Survival"
   },
   {
     "slug": "culturalbench",
@@ -620,7 +702,10 @@ export const RESEARCH: ResearchEntry[] = [
       "cultural knowledge"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Listed as ACL 2025 Main."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Listed as ACL 2025 Main.",
+    "image": "https://arxiv.org/html/2410.02677v2/pipeline_intro.png",
+    "imageCredit": "Chiu et al., arXiv:2410.02677",
+    "imageCreditUrl": "https://arxiv.org/abs/2410.02677"
   },
   {
     "slug": "dark-emu",
@@ -660,7 +745,11 @@ export const RESEARCH: ResearchEntry[] = [
       "transparency"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv comments state publication in CACM, December 2021."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv comments state publication in CACM, December 2021.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Timnit_Gebru_crop.jpg/960px-Timnit_Gebru_crop.jpg",
+    "imageCredit": "Photo: TechCrunch, CC BY 2.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Timnit_Gebru_crop.jpg",
+    "imageCaption": "Portrait: Timnit Gebru, lead author, 2018"
   },
   {
     "slug": "mohamed-decolonial-ai",
@@ -678,31 +767,11 @@ export const RESEARCH: ResearchEntry[] = [
       "global south"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
-  },
-  {
-    "slug": "decolonial-ai",
-    "name": "Decolonial AI: Decolonial Theory as Sociotechnical Foresight in Artificial Intelligence",
-    "kind": "study",
-    "tagline": "Mohamed, Png & Isaac (2020), decolonial theory applied to AI research",
-    "description": "Argues that postcolonial and decolonial theory can help AI researchers anticipate the societal effects of their work, especially on vulnerable groups. It identifies AI applications that reflect colonial patterns of power and proposes three tactics: a critical technical practice, reverse tutelage and pedagogies, and renewed affective and political communities. It supplies the theoretical frame for treating AI repetition of colonial claims as a structural problem rather than a glitch.",
-    "url": "https://arxiv.org/abs/2007.04068",
-    "links": [
-      {
-        "label": "doi.org",
-        "href": "https://doi.org/10.1007/s13347-020-00405-8"
-      }
-    ],
-    "era": "2020",
-    "authors": "Shakir Mohamed, Marie-Therese Png, William Isaac",
-    "tags": [
-      "ai bias",
-      "decolonisation",
-      "ethics",
-      "theory"
-    ],
-    "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Published in Philosophy and Technology (DOI 10.1007/s13347-020-00405-8 per arXiv listing)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/1857_Vuillemin_Case_Map_of_the_World_on_Mercator%27s_Projection_-_Geographicus_-_Planisphere-vuillemin-1857.jpg/960px-1857_Vuillemin_Case_Map_of_the_World_on_Mercator%27s_Projection_-_Geographicus_-_Planisphere-vuillemin-1857.jpg",
+    "imageCredit": "Vuillemin, 1857 (Geographicus), public domain, via Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:1857_Vuillemin_Case_Map_of_the_World_on_Mercator%27s_Projection_-_Geographicus_-_Planisphere-vuillemin-1857.jpg",
+    "imageCaption": "Map: world on Mercator's projection, 1857"
   },
   {
     "slug": "decolonising-speech-language-technology",
@@ -720,7 +789,10 @@ export const RESEARCH: ResearchEntry[] = [
       "nlp"
     ],
     "verified": true,
-    "verifiedHow": "Opened the ACL Anthology page: COLING 2020, pp. 3504-3519."
+    "verifiedHow": "Opened the ACL Anthology page: COLING 2020, pp. 3504-3519.",
+    "image": "https://aclanthology.org/thumb/2020.coling-main.313.jpg",
+    "imageCredit": "Steven Bird / ACL Anthology (CC BY 4.0)",
+    "imageCreditUrl": "https://aclanthology.org/2020.coling-main.313/"
   },
   {
     "slug": "jamir-nagaland-community-archaeology",
@@ -739,7 +811,11 @@ export const RESEARCH: ResearchEntry[] = [
       "local guides"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Kachari_Ruins_(a_piece_of_history_waiting_to_be_explored).jpg/960px-Kachari_Ruins_(a_piece_of_history_waiting_to_be_explored).jpg",
+    "imageCredit": "Photo: Mithun Katula, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Kachari_Ruins_(a_piece_of_history_waiting_to_be_explored).jpg",
+    "imageCaption": "Kachari ruins, Dimapur, Nagaland"
   },
   {
     "slug": "decolonizing-methodologies",
@@ -781,7 +857,11 @@ export const RESEARCH: ResearchEntry[] = [
       "lost city"
     ],
     "verified": true,
-    "verifiedHow": "Smithsonian blocks direct fetches (403); opened the Internet Archive snapshot of 19 Nov 2025 and read title, byline and text. Exact day of publication not read (2015 per archive capture history)."
+    "verifiedHow": "Smithsonian blocks direct fetches (403); opened the Internet Archive snapshot of 19 Nov 2025 and read title, byline and text. Exact day of publication not read (2015 per archive capture history).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/R%C3%ADo_Pl%C3%A1tano_Biosphere_Reserve-109062.jpg/960px-R%C3%ADo_Pl%C3%A1tano_Biosphere_Reserve-109062.jpg",
+    "imageCredit": "Photo: Marc Patry, CC BY-SA 3.0 IGO",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Pl%C3%A1tano_Biosphere_Reserve-109062.jpg",
+    "imageCaption": "Landscape in the Rio Platano Biosphere Reserve, La Mosquitia, Honduras"
   },
   {
     "slug": "digital-benin",
@@ -806,7 +886,11 @@ export const RESEARCH: ResearchEntry[] = [
       "restitution"
     ],
     "verified": true,
-    "verifiedHow": "Opened MARKK's project page (markk-hamburg.de/en/digital-benin-2/), which gives the digital-benin.org address. The platform URL returned 503 when fetched, so the platform itself was not read."
+    "verifiedHow": "Opened MARKK's project page (markk-hamburg.de/en/digital-benin-2/), which gives the digital-benin.org address. The platform URL returned 503 when fetched, so the platform itself was not read.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Benin_Bronzes_-_British_Museum_-_Joy_of_Museums_%28cropped%29.jpg/960px-Benin_Bronzes_-_British_Museum_-_Joy_of_Museums_%28cropped%29.jpg",
+    "imageCredit": "Photo: Joyofmuseums, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Benin_Bronzes_-_British_Museum_-_Joy_of_Museums_(cropped).jpg",
+    "imageCaption": "Benin Bronze plaques, British Museum"
   },
   {
     "slug": "foley-discovering-cambodia",
@@ -825,7 +909,11 @@ export const RESEARCH: ResearchEntry[] = [
       "historiography"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Cornell eCommons record and read the abstract; title, author and 2006 date confirmed."
+    "verifiedHow": "Opened the Cornell eCommons record and read the abstract; title, author and 2006 date confirmed.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Angkor_Wat_in_Cambodia.jpg/960px-Angkor_Wat_in_Cambodia.jpg",
+    "imageCredit": "Photo: Martaapue, CC0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_in_Cambodia.jpg",
+    "imageCaption": "Angkor Wat at sunrise, Cambodia"
   },
   {
     "slug": "documenting-webtext-c4",
@@ -843,7 +931,10 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted to EMNLP 2021."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted to EMNLP 2021.",
+    "image": "https://arxiv.org/html/2104.08758v2/graphics/dates_freq.png",
+    "imageCredit": "Figure from Dodge et al. (2021), arXiv 2104.08758",
+    "imageCreditUrl": "https://arxiv.org/abs/2104.08758"
   },
   {
     "slug": "dolma",
@@ -861,7 +952,10 @@ export const RESEARCH: ResearchEntry[] = [
       "transparency"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted at ACL 2024."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted at ACL 2024.",
+    "image": "https://arxiv.org/html/2402.00159v2/figures/log_counts.png",
+    "imageCredit": "Figure from the paper, arXiv (authors' own)",
+    "imageCreditUrl": "https://arxiv.org/abs/2402.00159"
   },
   {
     "slug": "dosa-indian-subcultures",
@@ -879,7 +973,10 @@ export const RESEARCH: ResearchEntry[] = [
       "participatory"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint; no peer-reviewed venue shown."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint; no peer-reviewed venue shown.",
+    "image": "https://arxiv.org/html/2403.14651v1/Diagram_2_logo.png",
+    "imageCredit": "Figure from the paper (authors' own), via arXiv",
+    "imageCreditUrl": "https://arxiv.org/abs/2403.14651"
   },
   {
     "slug": "editing-llms-survey",
@@ -897,7 +994,10 @@ export const RESEARCH: ResearchEntry[] = [
       "survey"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. EMNLP 2023."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. EMNLP 2023.",
+    "image": "https://arxiv.org/html/2305.13172v3/first.png",
+    "imageCredit": "Yao et al., arXiv:2305.13172",
+    "imageCreditUrl": "https://arxiv.org/abs/2305.13172"
   },
   {
     "slug": "debiasing-indigenous-analysis",
@@ -915,7 +1015,11 @@ export const RESEARCH: ResearchEntry[] = [
       "maori"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. "
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. ",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Waitangi_-_Waitangi8942.jpg/960px-Waitangi_-_Waitangi8942.jpg",
+    "imageCredit": "Photo: lumoplank, CC0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Waitangi_-_Waitangi8942.jpg",
+    "imageCaption": "Interior of a Maori meeting house (wharenui), Waitangi, New Zealand"
   },
   {
     "slug": "mackenthun-embattled-excavations",
@@ -935,7 +1039,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Waxmann publisher page (HTTP 200) and read the description; DOI resolves and Crossref confirms title, author and year."
+    "verifiedHow": "Opened the Waxmann publisher page (HTTP 200) and read the description; DOI resolves and Crossref confirms title, author and year.",
+    "image": "https://www.waxmann.com/fileadmin/media/cover/4386gross.jpg",
+    "imageCredit": "Waxmann Verlag",
+    "imageCreditUrl": "https://www.waxmann.com/en/books/Embattled-Excavations"
   },
   {
     "slug": "cohen-klassen-evans-lidar-ethics",
@@ -955,7 +1062,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (302) and Crossref confirms title, authors, year and journal; opening of abstract read via OpenAlex, so the description is limited to the opening."
+    "verifiedHow": "DOI resolves (302) and Crossref confirms title, authors, year and journal; opening of abstract read via OpenAlex, so the description is limited to the opening.",
+    "image": "https://storage.googleapis.com/jnl-up-j-jcaa-files/journals/1/articles/48/submission/proof/48-10-935-1-17-20200417.png",
+    "imageCredit": "Figure from the article (Cohen, Klassen & Evans), Journal of Computer Applications in Archaeology, CC BY",
+    "imageCreditUrl": "https://journal.caa-international.org/articles/10.5334/jcaa.48"
   },
   {
     "slug": "chatgpt-perceptions-indigeneity",
@@ -973,7 +1083,10 @@ export const RESEARCH: ResearchEntry[] = [
       "llm evaluation"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. "
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. ",
+    "image": "https://arxiv.org/html/2310.09237v1/field_orange_color.png",
+    "imageCredit": "Solorzano & Hernandez, arXiv:2310.09237",
+    "imageCreditUrl": "https://arxiv.org/abs/2310.09237"
   },
   {
     "slug": "driver-exploration-hidden-histories",
@@ -991,7 +1104,10 @@ export const RESEARCH: ResearchEntry[] = [
       "local guides"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://media.springernature.com/w316/springer-static/cover-hires/book/978-3-319-44654-7",
+    "imageCredit": "Springer Open (cover of Mobilities of Knowledge, ed. Jons, Meusburger, Heffernan)",
+    "imageCreditUrl": "https://link.springer.com/chapter/10.1007/978-3-319-44654-7_5"
   },
   {
     "slug": "mcintosh-exploring-machu-picchu",
@@ -1010,7 +1126,11 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": false,
-    "verifiedHow": "Title, author, year and journal taken from the OpenAlex record, with the opening of the abstract read there; the PDF link returned HTTP 403 to automated fetch, so the full text was not opened."
+    "verifiedHow": "Title, author, year and journal taken from the OpenAlex record, with the opening of the abstract read there; the PDF link returned HTTP 403 to automated fetch, so the full text was not opened.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG",
+    "imageCredit": "Photo: Diego Delso, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG",
+    "imageCaption": "Machu Picchu with Huayna Picchu behind"
   },
   {
     "slug": "candle-cultural-commonsense",
@@ -1028,7 +1148,10 @@ export const RESEARCH: ResearchEntry[] = [
       "web text"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Listed as published in ACM Web Conference 2023."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Listed as published in ACM Web Conference 2023.",
+    "image": "https://arxiv.org/html/2210.07763v3/ccsk-chatbot.png",
+    "imageCredit": "Figure from the paper (authors' own), via arXiv",
+    "imageCreditUrl": "https://arxiv.org/abs/2210.07763"
   },
   {
     "slug": "carruthers-flooded-pasts",
@@ -1048,7 +1171,10 @@ export const RESEARCH: ResearchEntry[] = [
       "middle east"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://books.google.com/books/content?vid=ISBN9781501766442&printsec=frontcover&img=1&zoom=1",
+    "imageCredit": "Cornell University Press (cover via Google Books)",
+    "imageCreditUrl": "https://doi.org/10.1353/book.98794"
   },
   {
     "slug": "faisal-geographic-geopolitical-biases",
@@ -1065,7 +1191,10 @@ export const RESEARCH: ResearchEntry[] = [
       "global south"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://arxiv.org/html/2212.10408v1/plot/USA-eng-bloom-csim-main.png",
+    "imageCredit": "Figure from Faisal & Anastasopoulos, arXiv 2212.10408",
+    "imageCreditUrl": "https://arxiv.org/abs/2212.10408"
   },
   {
     "slug": "geomlama",
@@ -1083,7 +1212,10 @@ export const RESEARCH: ResearchEntry[] = [
       "multilingual"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Published at EMNLP 2022."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Published at EMNLP 2022.",
+    "image": "https://arxiv.org/html/2205.12247v2/gdprompt_intro.png",
+    "imageCredit": "Figure from the paper, arXiv (authors' own)",
+    "imageCreditUrl": "https://arxiv.org/abs/2205.12247"
   },
   {
     "slug": "gida",
@@ -1101,7 +1233,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous knowledge"
     ],
     "verified": true,
-    "verifiedHow": "Opened gida-global.org; confirmed self-description and CARE Principles section. Page does not say who runs it or when founded."
+    "verifiedHow": "Opened gida-global.org; confirmed self-description and CARE Principles section. Page does not say who runs it or when founded.",
+    "image": "https://images.squarespace-cdn.com/content/v1/5d3799de845604000199cd24/1575189353932-DASJ9CF7B8I4HCAPFO5U/GIDA_Logo_BLUE-BG_RGB.png",
+    "imageCredit": "Global Indigenous Data Alliance",
+    "imageCreditUrl": "https://www.gida-global.org",
+    "imageCaption": "Logo: GIDA"
   },
   {
     "slug": "great-zimbabwe-chirikure",
@@ -1120,7 +1256,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous knowledge"
     ],
     "verified": true,
-    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; title and subtitle per search listings (Duke Research Africa review PDF was fetched but not text-read); Routledge URL not opened."
+    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; title and subtitle per search listings (Duke Research Africa review PDF was fetched but not text-read); Routledge URL not opened.",
+    "image": "https://images.routledge.com/common/jackets/crclarge/978036763/9780367638979.jpg",
+    "imageCredit": "Routledge (Taylor & Francis)",
+    "imageCreditUrl": "https://www.routledge.com/Great-Zimbabwe-Reclaiming-a-Confiscated-Past/Chirikure/p/book/9780367409999"
   },
   {
     "slug": "gunditj-mirring-traditional-owners",
@@ -1139,7 +1278,11 @@ export const RESEARCH: ResearchEntry[] = [
       "world heritage"
     ],
     "verified": true,
-    "verifiedHow": "Opened site; confirmed 2005 establishment and services."
+    "verifiedHow": "Opened site; confirmed 2005 establishment and services.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Budj_Bim_%E2%80%90_Mt_Eccles_National_Park,_Victoria,_Australia_28.jpg/960px-Budj_Bim_%E2%80%90_Mt_Eccles_National_Park,_Victoria,_Australia_28.jpg",
+    "imageCredit": "Photo: Dhx1, CC0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Budj_Bim_‐_Mt_Eccles_National_Park,_Victoria,_Australia_28.jpg",
+    "imageCaption": "Budj Bim (Mt Eccles) National Park, Victoria"
   },
   {
     "slug": "lydon-rizvi-handbook-postcolonial-archaeology",
@@ -1157,7 +1300,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (302) and Crossref confirms the Routledge ebook record (listed as 2016); abstract read via OpenAlex. The 2010 original publication year is from memory and a 2011 Choice review in OpenAlex is consistent with it, but it was not confirmed on a publisher page."
+    "verifiedHow": "DOI resolves (302) and Crossref confirms the Routledge ebook record (listed as 2016); abstract read via OpenAlex. The 2010 original publication year is from memory and a 2011 Choice review in OpenAlex is consistent with it, but it was not confirmed on a publisher page.",
+    "image": "https://images.tandf.co.uk/common/jackets/crclarge/978159874/9781598741834.jpg",
+    "imageCredit": "Left Coast Press / Routledge (Taylor & Francis)",
+    "imageCreditUrl": "https://www.taylorfrancis.com/books/edit/10.4324/9781315427690"
   },
   {
     "slug": "naous-having-beer-after-prayer",
@@ -1174,7 +1320,10 @@ export const RESEARCH: ResearchEntry[] = [
       "middle east"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://aclanthology.org/thumb/2024.acl-long.862.jpg",
+    "imageCredit": "ACL Anthology (first page of the paper)",
+    "imageCreditUrl": "https://aclanthology.org/2024.acl-long.862/"
   },
   {
     "slug": "camel-cultural-bias",
@@ -1192,7 +1341,10 @@ export const RESEARCH: ResearchEntry[] = [
       "western bias"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint; no peer-reviewed venue named on the page."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint; no peer-reviewed venue named on the page.",
+    "image": "https://arxiv.org/html/2305.14456v4/figure1-new-design.png",
+    "imageCredit": "Naous et al., arXiv:2305.14456",
+    "imageCreditUrl": "https://arxiv.org/abs/2305.14456"
   },
   {
     "slug": "hidden-histories-of-exploration",
@@ -1234,7 +1386,10 @@ export const RESEARCH: ResearchEntry[] = [
       "ute"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; read the passage naming Acowitz and noting the 'discovery' credit. The page carries no byline or date. Park Service pages are an official, not scholarly, source."
+    "verifiedHow": "Opened page; read the passage naming Acowitz and noting the 'discovery' credit. The page carries no byline or date. Park Service pages are an official, not scholarly, source.",
+    "image": "https://www.nps.gov/meve/learn/historyculture/images/meve_history_banner_narrow_960px_4.jpg",
+    "imageCredit": "US National Park Service (public domain)",
+    "imageCreditUrl": "https://www.nps.gov/meve/learn/historyculture/stories.htm"
   },
   {
     "slug": "acabado-ifugao-archaeology",
@@ -1253,7 +1408,11 @@ export const RESEARCH: ResearchEntry[] = [
       "local guides"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Banaue_Rice_Terraces%2C_Ifugao%2C_Mountain_Province.jpg/960px-Banaue_Rice_Terraces%2C_Ifugao%2C_Mountain_Province.jpg",
+    "imageCredit": "Photo: Primho, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Banaue_Rice_Terraces,_Ifugao,_Mountain_Province.jpg",
+    "imageCaption": "Rice terraces at Banaue, Ifugao"
   },
   {
     "slug": "in-whose-ruins",
@@ -1317,7 +1476,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://static.cambridge.org/covers/ARD_0_0_0/archaeological_dialogues.jpg?send-full-size-image=true",
+    "imageCredit": "Cambridge University Press (journal cover, Archaeological Dialogues 29(2), Dec 2022)",
+    "imageCreditUrl": "https://www.cambridge.org/core/journals/archaeological-dialogues/article/indigenous-archaeology-in-latin-america-towards-an-engaged-activist-and-intercultural-archaeology/AE034DB11CD7804F6AD4C2013459F937"
   },
   {
     "slug": "watkins-indigenous-archaeology",
@@ -1336,7 +1498,10 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://covers.openlibrary.org/b/id/470436-L.jpg",
+    "imageCredit": "AltaMira Press (cover via Open Library)",
+    "imageCreditUrl": "https://openlibrary.org/search?q=indigenous+archaeology+watkins"
   },
   {
     "slug": "indigenous-archives-collective",
@@ -1355,7 +1520,11 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened about page; confirmed 2011 founding and 2018 relaunch."
+    "verifiedHow": "Opened about page; confirmed 2011 founding and 2018 relaunch.",
+    "image": "https://indigenousarchives.net/wp-content/uploads/2018/05/cropped-indigenousarchives-logo-1.jpg",
+    "imageCredit": "Indigenous Archives Collective",
+    "imageCreditUrl": "https://indigenousarchives.net/",
+    "imageCaption": "Logo: Indigenous Archives Collective"
   },
   {
     "slug": "sapiens-archaeology-oral-tradition",
@@ -1417,7 +1586,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous rights"
     ],
     "verified": true,
-    "verifiedHow": "Opened indigenousnavigator.org; confirmed tools and EU support."
+    "verifiedHow": "Opened indigenousnavigator.org; confirmed tools and EU support.",
+    "image": "https://indigenousnavigator.org/files/IN%20for%20Website%20Centered.jpg",
+    "imageCredit": "Indigenous Navigator",
+    "imageCreditUrl": "https://indigenousnavigator.org",
+    "imageCaption": "Logo: Indigenous Navigator"
   },
   {
     "slug": "indigenous-protocol-and-ai",
@@ -1434,7 +1607,10 @@ export const RESEARCH: ResearchEntry[] = [
       "position paper"
     ],
     "verified": false,
-    "verifiedHow": "Opened the page; contents confirmed, but editors, publisher and publication year are not stated on it (only a 2019 artwork credit), so the 2020 year and attribution are unconfirmed."
+    "verifiedHow": "Opened the page; contents confirmed, but editors, publisher and publication year are not stated on it (only a 2019 artwork credit), so the 2020 year and attribution are unconfirmed.",
+    "image": "https://www.indigenous-ai.net/wp-content/uploads/2019/04/waiwai2.jpg",
+    "imageCredit": "Indigenous Protocol and AI Working Group (illustration of the Waiwai workshop)",
+    "imageCreditUrl": "https://www.indigenous-ai.net/position-paper/"
   },
   {
     "slug": "indigenous-protocol-ai",
@@ -1453,7 +1629,10 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened indigenous-ai.net; confirmed 2019 workshops and outputs. Page does not name overall leadership."
+    "verifiedHow": "Opened indigenous-ai.net; confirmed 2019 workshops and outputs. Page does not name overall leadership.",
+    "image": "https://www.indigenous-ai.net/wp-content/uploads/2019/04/waiwai2.jpg",
+    "imageCredit": "Indigenous Protocol and AI Working Group",
+    "imageCreditUrl": "https://www.indigenous-ai.net"
   },
   {
     "slug": "chirikure-pikirayi-great-zimbabwe-walls",
@@ -1472,7 +1651,11 @@ export const RESEARCH: ResearchEntry[] = [
       "historiography"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Cambridge Core article page (HTTP 200): title, authors, journal and December 2008 date confirmed from its metadata; abstract read via OpenAlex."
+    "verifiedHow": "Opened the Cambridge Core article page (HTTP 200): title, authors, journal and December 2008 date confirmed from its metadata; abstract read via OpenAlex.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Great_Zimbabwe_(Great_Enclosure).jpg/960px-Great_Zimbabwe_(Great_Enclosure).jpg",
+    "imageCredit": "Photo: Todinirunganga, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Great_Zimbabwe_(Great_Enclosure).jpg",
+    "imageCaption": "Great Zimbabwe, the Great Enclosure seen from the hill"
   },
   {
     "slug": "institute-of-prairie-and-indigenous-archaeology",
@@ -1490,7 +1673,11 @@ export const RESEARCH: ResearchEntry[] = [
       "metis"
     ],
     "verified": true,
-    "verifiedHow": "Opened IPIA page; confirmed description and projects."
+    "verifiedHow": "Opened IPIA page; confirmed description and projects.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Prairie_of_Alberta.jpg/960px-Prairie_of_Alberta.jpg",
+    "imageCredit": "Jakub Fryš, CC BY-SA 4.0, via Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Prairie_of_Alberta.jpg",
+    "imageCaption": "Prairie landscape, Alberta"
   },
   {
     "slug": "institutional-books-1",
@@ -1509,7 +1696,11 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. The point about period weighting is this entry's inference, not a claim of the paper."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. The point about period weighting is this entry's inference, not a claim of the paper.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Widener_Library%2C_Harvard_University.jpg/960px-Widener_Library%2C_Harvard_University.jpg",
+    "imageCredit": "Photo: Kenneth C. Zirkel, CC BY 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Widener_Library,_Harvard_University.jpg",
+    "imageCaption": "Widener Library, Harvard University"
   },
   {
     "slug": "inuit-heritage-trust",
@@ -1527,7 +1718,10 @@ export const RESEARCH: ResearchEntry[] = [
       "place names"
     ],
     "verified": true,
-    "verifiedHow": "Opened ihti.ca; confirmed mission and the 1993 Nunavut Agreement. Programme details not described on page."
+    "verifiedHow": "Opened ihti.ca; confirmed mission and the 1993 Nunavut Agreement. Programme details not described on page.",
+    "image": "https://static.wixstatic.com/media/7e1ee7_3e8d2b0a9fd2407ca3849a149c61b67e~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85/x.jpg",
+    "imageCredit": "Inuit Heritage Trust",
+    "imageCreditUrl": "https://www.ihti.ca"
   },
   {
     "slug": "labelling-matters",
@@ -1545,7 +1739,10 @@ export const RESEARCH: ResearchEntry[] = [
       "museums"
     ],
     "verified": true,
-    "verifiedHow": "Opened project page; confirmed leads and activities. Start and end dates not stated."
+    "verifiedHow": "Opened project page; confirmed leads and activities. Start and end dates not stated.",
+    "image": "https://www.prm.ox.ac.uk/sites/default/files/prm/images/media/screenshot_2020-05-18_at_16.05.20.png",
+    "imageCredit": "Pitt Rivers Museum, University of Oxford",
+    "imageCreditUrl": "https://www.prm.ox.ac.uk/labelling-matters"
   },
   {
     "slug": "language-technology-is-power",
@@ -1563,7 +1760,10 @@ export const RESEARCH: ResearchEntry[] = [
       "survey"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page. It lists no venue on the page."
+    "verifiedHow": "Opened the arXiv abstract page. It lists no venue on the page.",
+    "image": "https://aclanthology.org/thumb/2020.acl-main.485.jpg",
+    "imageCredit": "ACL Anthology",
+    "imageCreditUrl": "https://aclanthology.org/2020.acl-main.485/"
   },
   {
     "slug": "manvi-llm-geographically-biased",
@@ -1581,7 +1781,10 @@ export const RESEARCH: ResearchEntry[] = [
       "global south"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page (2402.02680) and read title, authors, dates and abstract; ICML venue taken from the OpenAlex record."
+    "verifiedHow": "Opened the arXiv abstract page (2402.02680) and read title, authors, dates and abstract; ICML venue taken from the OpenAlex record.",
+    "image": "https://arxiv.org/html/2402.02680v2/mean_bias.png",
+    "imageCredit": "Figure from the paper (authors' own), via arXiv",
+    "imageCreditUrl": "https://arxiv.org/abs/2402.02680"
   },
   {
     "slug": "hauser-hist-llm",
@@ -1599,7 +1802,11 @@ export const RESEARCH: ResearchEntry[] = [
       "historiography"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests). Only the first part of the abstract was read; results are not described."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests). Only the first part of the abstract was read; results are not described.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Seshat_Global_History_Databank_Logo.png",
+    "imageCredit": "Danorooney, CC BY-SA 3.0, via Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Seshat_Global_History_Databank_Logo.png",
+    "imageCaption": "Logo: Seshat Global History Databank"
   },
   {
     "slug": "hist-llm",
@@ -1617,7 +1824,11 @@ export const RESEARCH: ResearchEntry[] = [
       "llm evaluation"
     ],
     "verified": true,
-    "verifiedHow": "Opened the NeurIPS 2024 poster page: authors, track and results."
+    "verifiedHow": "Opened the NeurIPS 2024 poster page: authors, track and results.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Seshat_Global_History_Databank_Logo.png",
+    "imageCredit": "Logo: Seshat Global History Databank, via Wikimedia Commons (Danorooney), CC BY-SA 3.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Seshat_Global_History_Databank_Logo.png",
+    "imageCaption": "Logo: Seshat Global History Databank"
   },
   {
     "slug": "natgeo-honduras-2015",
@@ -1637,7 +1848,10 @@ export const RESEARCH: ResearchEntry[] = [
       "lost city"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title, description and date (03-02-2015) confirmed. Not a critique; included as the example the critiques respond to."
+    "verifiedHow": "Opened page; title, description and date (03-02-2015) confirmed. Not a critique; included as the example the critiques respond to.",
+    "image": "https://i.natgeofe.com/n/5b99d2fe-1e8a-4d27-910b-c0c15dbcce1d/01lostcity_16x9.jpg?w=1200",
+    "imageCredit": "National Geographic",
+    "imageCreditUrl": "https://www.nationalgeographic.com/adventure/article/150302-honduras-lost-city-monkey-god-maya-ancient-archaeology"
   },
   {
     "slug": "libra-local-bias",
@@ -1655,7 +1869,10 @@ export const RESEARCH: ResearchEntry[] = [
       "maori"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. "
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. ",
+    "image": "https://arxiv.org/html/2502.01679v1/Interest.png",
+    "imageCredit": "Figure from the paper (authors' own), via arXiv",
+    "imageCreditUrl": "https://arxiv.org/abs/2502.01679"
   },
   {
     "slug": "jpost-lidar-lost-cities",
@@ -1675,7 +1892,10 @@ export const RESEARCH: ResearchEntry[] = [
       "media critique"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title and description confirmed. Detailed claims such as the 1978 date come from search-result text of this article, so treat them as secondary to the Cambridge paper."
+    "verifiedHow": "Opened page; title and description confirmed. Detailed claims such as the 1978 date come from search-result text of this article, so treat them as secondary to the Cambridge paper.",
+    "image": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/679312",
+    "imageCredit": "The Jerusalem Post",
+    "imageCreditUrl": "https://www.jpost.com/archaeology/article-866167"
   },
   {
     "slug": "reese-taylor-lidar-lost-cities",
@@ -1701,7 +1921,10 @@ export const RESEARCH: ResearchEntry[] = [
       "media critique"
     ],
     "verified": true,
-    "verifiedHow": "Opened Cambridge Core page; read title, author, issue and overview; confirmed via Crossref DOI 10.1017/aap.2025.2 (issued Feb 2025; online 13 Aug 2025 per the page)."
+    "verifiedHow": "Opened Cambridge Core page; read title, author, issue and overview; confirmed via Crossref DOI 10.1017/aap.2025.2 (issued Feb 2025; online 13 Aug 2025 per the page).",
+    "image": "https://static.cambridge.org/covers/AAP_0_0_0/advances_in%20archaeological%20practice.jpg?send-full-size-image=true",
+    "imageCredit": "Advances in Archaeological Practice cover, Society for American Archaeology / Cambridge University Press",
+    "imageCreditUrl": "https://www.cambridge.org/core/journals/advances-in-archaeological-practice/article/lidar-and-lost-cities-examining-the-public-presentation-of-recent-lidar-findings-through-news-media/8B17CBB1259B0220FC12E516C02C5663"
   },
   {
     "slug": "bonnie-living-communities-middle-east",
@@ -1720,7 +1943,10 @@ export const RESEARCH: ResearchEntry[] = [
       "middle east"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://books.google.com/books/content?vid=ISBN9789523690868&printsec=frontcover&img=1&zoom=1&fife=w600",
+    "imageCredit": "Helsinki University Press (cover via Google Books)",
+    "imageCreditUrl": "https://doi.org/10.33134/hup-19"
   },
   {
     "slug": "local-contexts",
@@ -1739,7 +1965,11 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened localcontexts.org; read description of Labels, Notices and Hub. Founding year not stated on page, so omitted."
+    "verifiedHow": "Opened localcontexts.org; read description of Labels, Notices and Hub. Founding year not stated on page, so omitted.",
+    "image": "https://localcontexts.org/wp-content/uploads/2023/02/Local-Contexts-Logo-Icon-Only-CMYK.jpg",
+    "imageCredit": "Local Contexts",
+    "imageCreditUrl": "https://localcontexts.org",
+    "imageCaption": "Logo: Local Contexts"
   },
   {
     "slug": "rome-editing-gpt",
@@ -1757,7 +1987,10 @@ export const RESEARCH: ResearchEntry[] = [
       "model editing"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted to NeurIPS 2022 per the paper's comments field."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted to NeurIPS 2022 per the paper's comments field.",
+    "image": "https://arxiv.org/html/2202.05262v5/info-flow-maps-crop.png",
+    "imageCredit": "Meng et al., arXiv:2202.05262",
+    "imageCreditUrl": "https://arxiv.org/abs/2202.05262"
   },
   {
     "slug": "lost-city-of-the-incas",
@@ -1845,7 +2078,11 @@ export const RESEARCH: ResearchEntry[] = [
       "plaques"
     ],
     "verified": false,
-    "verifiedHow": "Atlas Obscura blocks direct fetches (403); opened an Internet Archive snapshot: title, description, 'Published January 22, 2018' and contributor credit confirmed. The plaque text and names come from search-result text, not read on the page."
+    "verifiedHow": "Atlas Obscura blocks direct fetches (403); opened an Internet Archive snapshot: title, description, 'Published January 22, 2018' and contributor credit confirmed. The plaque text and names come from search-result text, not read on the page.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_60.JPG/960px-Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_60.JPG",
+    "imageCredit": "Photo: Diego Delso, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Perú,_2015-07-30,_DD_60.JPG",
+    "imageCaption": "Machu Picchu, Peru"
   },
   {
     "slug": "collector-machu-picchu-bingham",
@@ -1866,7 +2103,10 @@ export const RESEARCH: ResearchEntry[] = [
       "richarte"
     ],
     "verified": true,
-    "verifiedHow": "Opened via fetch; title, author and publication date (9 July 2026) read from page. Popular outlet; names and the claim that Bingham had Lizarraga's inscription erased should be checked against Heaney before reuse."
+    "verifiedHow": "Opened via fetch; title, author and publication date (9 July 2026) read from page. Popular outlet; names and the claim that Bingham had Lizarraga's inscription erased should be checked against Heaney before reuse.",
+    "image": "https://cdn.thecollector.com/wp-content/uploads/2024/08/machu-picchu-unveiled-hiram-bingham-discover.jpg",
+    "imageCredit": "TheCollector",
+    "imageCreditUrl": "https://www.thecollector.com/machu-picchu-bingham-discovery/"
   },
   {
     "slug": "maiam-nayri-wingara",
@@ -1884,7 +2124,11 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened site; confirmed 2018 summit and principles."
+    "verifiedHow": "Opened site; confirmed 2018 summit and principles.",
+    "image": "https://static1.squarespace.com/static/5b3043afb40b9d20411f3512/t/69e1c14b544def6045acd7dd/1776402763094/MnW+logo+-+extra+darkside.png?format=1500w",
+    "imageCredit": "Maiam nayri Wingara",
+    "imageCreditUrl": "https://www.maiamnayriwingara.org",
+    "imageCaption": "Logo: Maiam nayri Wingara"
   },
   {
     "slug": "rice-making-machu-picchu",
@@ -1903,7 +2147,10 @@ export const RESEARCH: ResearchEntry[] = [
       "museums"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://covers.openlibrary.org/b/id/13196228-L.jpg",
+    "imageCredit": "University of North Carolina Press (cover via Open Library)",
+    "imageCreditUrl": "https://openlibrary.org/search?q=making+machu+picchu+rice"
   },
   {
     "slug": "carruthers-mapungubwe",
@@ -1922,7 +2169,11 @@ export const RESEARCH: ResearchEntry[] = [
       "historiography"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Koedoe article page (HTTP 200): title, author, journal and 2006 date confirmed from page metadata; only the first lines of the abstract were read, so the description is kept general."
+    "verifiedHow": "Opened the Koedoe article page (HTTP 200): title, author, journal and 2006 date confirmed from page metadata; only the first lines of the abstract were read, so the description is kept general.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/MapungubweHill.jpg",
+    "imageCredit": "Photo: JJ van Zyl, CC BY-SA 3.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:MapungubweHill.jpg",
+    "imageCaption": "Mapungubwe Hill, South Africa"
   },
   {
     "slug": "masakhane",
@@ -1940,7 +2191,11 @@ export const RESEARCH: ResearchEntry[] = [
       "language"
     ],
     "verified": true,
-    "verifiedHow": "Opened masakhane.io; confirmed description, participant count and values."
+    "verifiedHow": "Opened masakhane.io; confirmed description, participant count and values.",
+    "image": "https://avatars.githubusercontent.com/u/56970434?v=4",
+    "imageCredit": "Masakhane (GitHub organisation avatar)",
+    "imageCreditUrl": "https://github.com/masakhane-io",
+    "imageCaption": "Logo: Masakhane"
   },
   {
     "slug": "mongabay-pedro-porras",
@@ -1982,7 +2237,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": false,
-    "verifiedHow": "DOI resolves and Crossref/Semantic Scholar confirm title, author, year and journal. Publisher abstract is withheld and the Springer and open PDF copies were blocked to automated fetch, so the description is limited to what the title states."
+    "verifiedHow": "DOI resolves and Crossref/Semantic Scholar confirm title, author, year and journal. Publisher abstract is withheld and the Springer and open PDF copies were blocked to automated fetch, so the description is limited to what the title states.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Serpent_Mound%2C_Peebles%2C_Ohio_04.jpg",
+    "imageCredit": "Photo: Stephanie A. Terry, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Serpent_Mound,_Peebles,_Ohio_04.jpg",
+    "imageCaption": "Serpent Mound, Peebles, Ohio"
   },
   {
     "slug": "mukurtu",
@@ -2001,7 +2260,10 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened mukurtu.org; confirmed WSU Center for Digital Scholarship and Curation as manager and funders listed."
+    "verifiedHow": "Opened mukurtu.org; confirmed WSU Center for Digital Scholarship and Curation as manager and funders listed.",
+    "image": "https://mukurtu.org/wp-content/uploads/2020/03/iMac_3up_demo_2020-e1583184047764-980x551.png",
+    "imageCredit": "Mukurtu CMS",
+    "imageCreditUrl": "https://mukurtu.org"
   },
   {
     "slug": "museum-detox",
@@ -2018,7 +2280,11 @@ export const RESEARCH: ResearchEntry[] = [
       "workforce"
     ],
     "verified": true,
-    "verifiedHow": "Opened museumdetox.org; confirmed description and CIC status."
+    "verifiedHow": "Opened museumdetox.org; confirmed description and CIC status.",
+    "image": "https://static.wixstatic.com/media/fbf7ab_6a198722742245ed8b866d95e10700a7~mv2_d_2000_2000_s_2.png",
+    "imageCredit": "Museum Detox",
+    "imageCreditUrl": "https://www.museumdetox.org",
+    "imageCaption": "Logo: Museum Detox"
   },
   {
     "slug": "nathpo",
@@ -2036,7 +2302,11 @@ export const RESEARCH: ResearchEntry[] = [
       "tribal preservation"
     ],
     "verified": true,
-    "verifiedHow": "Opened nathpo.org; confirmed mission and programmes. Founding year not stated."
+    "verifiedHow": "Opened nathpo.org; confirmed mission and programmes. Founding year not stated.",
+    "image": "https://edge.growthzonecms.com/sites/2385/2025/06/Logo-NATHPO-III-Icon-2020-300x300-1.png",
+    "imageCredit": "NATHPO",
+    "imageCreditUrl": "https://www.nathpo.org",
+    "imageCaption": "Logo: NATHPO"
   },
   {
     "slug": "national-nagpra-program",
@@ -2054,7 +2324,10 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": true,
-    "verifiedHow": "Opened NPS NAGPRA page; confirmed 1990 law, Review Committee and grants. Page says nothing on 2024 regulations; not claimed."
+    "verifiedHow": "Opened NPS NAGPRA page; confirmed 1990 law, Review Committee and grants. Page says nothing on 2024 regulations; not claimed.",
+    "image": "https://www.nps.gov/common/uploads/banner_image/nri/homepage/88E5B325-98B0-2DA3-1BDD163257613445.jpg",
+    "imageCredit": "National Park Service (NAGPRA programme banner)",
+    "imageCreditUrl": "https://www.nps.gov/subjects/nagpra/index.htm"
   },
   {
     "slug": "native-american-rights-fund",
@@ -2071,7 +2344,11 @@ export const RESEARCH: ResearchEntry[] = [
       "legal"
     ],
     "verified": true,
-    "verifiedHow": "Opened narf.org; confirmed mission. Repatriation work not confirmed on the page."
+    "verifiedHow": "Opened narf.org; confirmed mission. Repatriation work not confirmed on the page.",
+    "image": "https://narf.org/wordpress/wp-content/uploads/2022/10/SunburstLogo.png",
+    "imageCredit": "Native American Rights Fund",
+    "imageCreditUrl": "https://www.narf.org",
+    "imageCaption": "Logo: Native American Rights Fund"
   },
   {
     "slug": "native-land-digital",
@@ -2090,7 +2367,10 @@ export const RESEARCH: ResearchEntry[] = [
       "place names"
     ],
     "verified": true,
-    "verifiedHow": "Opened native-land.ca; confirmed non-profit status, maps and resources. Founding year not stated."
+    "verifiedHow": "Opened native-land.ca; confirmed non-profit status, maps and resources. Founding year not stated.",
+    "image": "https://d75cfcm8x0ifj.cloudfront.net/main-globe-cut.png",
+    "imageCredit": "Native Land Digital",
+    "imageCreditUrl": "https://native-land.ca"
   },
   {
     "slug": "jstor-native-origin-stories",
@@ -2132,7 +2412,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Great_Zimbabwe_%28Great_Enclosure%29.jpg/960px-Great_Zimbabwe_%28Great_Enclosure%29.jpg",
+    "imageCredit": "Photo: Todinirunganga, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Great_Zimbabwe_(Great_Enclosure).jpg",
+    "imageCaption": "Great Zimbabwe, the Great Enclosure seen from the hill"
   },
   {
     "slug": "stochastic-parrots",
@@ -2156,7 +2440,11 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Could not open the ACM page (403). Opened the archive.org record of the paper, which gave title, the four listed authors, FAccT '21 and the 2021-03-03 date; DOI and pages 610-623 from a web search result."
+    "verifiedHow": "Could not open the ACM page (403). Opened the archive.org record of the paper, which gave title, the four listed authors, FAccT '21 and the 2021-03-03 date; DOI and pages 610-623 from a web search result.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Scarlet_macaw_%28Ara_macao_macao%29_Yasuni.jpg/960px-Scarlet_macaw_%28Ara_macao_macao%29_Yasuni.jpg",
+    "imageCredit": "Photo: Charles J. Sharp, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_macao)_Yasuni.jpg",
+    "imageCaption": "A scarlet macaw (the 'parrot' of the title)"
   },
   {
     "slug": "open-restitution-africa",
@@ -2197,7 +2485,10 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened the ANU Press publication page and read the description; title, editors and 2011 date confirmed."
+    "verifiedHow": "Opened the ANU Press publication page and read the description; title, editors and 2011 date confirmed.",
+    "image": "https://press.anu.edu.au/sites/default/files/2dec/2dec/dec_147701.png",
+    "imageCredit": "ANU Press",
+    "imageCreditUrl": "https://press.anu.edu.au/publications/series/terra-australis/pacific-island-heritage-terra-australis-35"
   },
   {
     "slug": "panafrican-archaeological-association",
@@ -2214,7 +2505,11 @@ export const RESEARCH: ResearchEntry[] = [
       "prehistory"
     ],
     "verified": true,
-    "verifiedHow": "Opened panafprehistory.org about page. Founding year not stated on that page."
+    "verifiedHow": "Opened panafprehistory.org about page. Founding year not stated on that page.",
+    "image": "https://panafprehistory.org/default/theme/images/logo_en.png",
+    "imageCredit": "PanAfrican Archaeological Association",
+    "imageCreditUrl": "https://panafprehistory.org/",
+    "imageCaption": "Logo: PanAfrican Archaeological Association"
   },
   {
     "slug": "plundered-skulls-and-stolen-spirits",
@@ -2277,7 +2572,10 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Published in TACL 2022, vol. 10, pp. 50-72."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Published in TACL 2022, vol. 10, pp. 50-72.",
+    "image": "https://aclanthology.org/thumb/2022.tacl-1.4.jpg",
+    "imageCredit": "ACL Anthology (TACL 2022)",
+    "imageCreditUrl": "https://aclanthology.org/2022.tacl-1.4/"
   },
   {
     "slug": "reimagining-fairness-india",
@@ -2295,7 +2593,10 @@ export const RESEARCH: ResearchEntry[] = [
       "fairness"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. FAccT 2021 per arXiv journal reference."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. FAccT 2021 per arXiv journal reference.",
+    "image": "https://arxiv.org/html/2101.09995v2/fairnessdistance.png",
+    "imageCredit": "Figure from the paper (authors' own), via arXiv",
+    "imageCreditUrl": "https://arxiv.org/abs/2101.09995"
   },
   {
     "slug": "swanson-yale-peru-machu-picchu",
@@ -2314,7 +2615,11 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": false,
-    "verifiedHow": "Title, author, year and journal taken from the OpenAlex record, with abstract read there; the PDF link returned HTTP 403 to automated fetch, so the article text was not opened."
+    "verifiedHow": "Title, author, year and journal taken from the OpenAlex record, with abstract read there; the PDF link returned HTTP 403 to automated fetch, so the article text was not opened.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Machupicchu_hb10.jpg/960px-Machupicchu_hb10.jpg",
+    "imageCredit": "Photo: Hiram Bingham III, Yale Peruvian Expedition 1912, public domain",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Machupicchu_hb10.jpg",
+    "imageCaption": "Machu Picchu as photographed by the Yale expedition, 1912"
   },
   {
     "slug": "lashway-bdul-resettlement-petra",
@@ -2333,7 +2638,11 @@ export const RESEARCH: ResearchEntry[] = [
       "middle east"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Cornell eCommons record and read the abstract; title, author, year and thesis type confirmed."
+    "verifiedHow": "Opened the Cornell eCommons record and read the abstract; title, author, year and thesis type confirmed.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg/960px-Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+    "imageCredit": "Photo: Argenberg, CC BY 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+    "imageCaption": "Al-Khazneh (the Treasury), Petra, Jordan"
   },
   {
     "slug": "rag-knowledge-intensive",
@@ -2351,7 +2660,10 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. NeurIPS 2020."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. NeurIPS 2020.",
+    "image": "https://arxiv.org/html/2005.11401v4/images/annotation_interface.png",
+    "imageCredit": "Lewis et al., arXiv:2005.11401",
+    "imageCreditUrl": "https://arxiv.org/abs/2005.11401"
   },
   {
     "slug": "saami-council",
@@ -2370,7 +2682,11 @@ export const RESEARCH: ResearchEntry[] = [
       "sami"
     ],
     "verified": true,
-    "verifiedHow": "Opened saamicouncil.net; confirmed 1956 and units."
+    "verifiedHow": "Opened saamicouncil.net; confirmed 1956 and units.",
+    "image": "https://static1.squarespace.com/static/5dfb35a66f00d54ab0729b75/t/68dbd71bb6973820a01fdd03/1759237915233/SR_logotyp_raster_2015_RGB_1200px.png?format=1500w",
+    "imageCredit": "Saami Council",
+    "imageCreditUrl": "https://www.saamicouncil.net",
+    "imageCaption": "Logo: Saami Council"
   },
   {
     "slug": "sacred-land-film-project",
@@ -2387,7 +2703,10 @@ export const RESEARCH: ResearchEntry[] = [
       "sacred sites"
     ],
     "verified": true,
-    "verifiedHow": "Opened sacredland.org; confirmed offerings."
+    "verifiedHow": "Opened sacredland.org; confirmed offerings.",
+    "image": "https://sacredland.org/wp-content/uploads/2024/12/IMG_0400-1024x683.jpeg",
+    "imageCredit": "Sacred Land Film Project",
+    "imageCreditUrl": "https://www.sacredland.org"
   },
   {
     "slug": "pbs-colonial-myths-great-zimbabwe",
@@ -2426,7 +2745,10 @@ export const RESEARCH: ResearchEntry[] = [
       "sami"
     ],
     "verified": true,
-    "verifiedHow": "Opened siida.fi/en; confirmed description."
+    "verifiedHow": "Opened siida.fi/en; confirmed description.",
+    "image": "https://siida.fi/wp-content/uploads/2022/10/o8a5195-1024x683.jpg",
+    "imageCredit": "Siida, Sami Museum",
+    "imageCreditUrl": "https://www.siida.fi/en"
   },
   {
     "slug": "society-of-africanist-archaeologists",
@@ -2442,7 +2764,11 @@ export const RESEARCH: ResearchEntry[] = [
       "archaeology"
     ],
     "verified": true,
-    "verifiedHow": "Opened safarchaeology.org/About-the-Society. Founding year not stated."
+    "verifiedHow": "Opened safarchaeology.org/About-the-Society. Founding year not stated.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Great-zim-aerial-looking-West.JPG/960px-Great-zim-aerial-looking-West.JPG",
+    "imageCredit": "Photo: Janice Bell, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Great-zim-aerial-looking-West.JPG",
+    "imageCaption": "Great Zimbabwe, aerial view looking west"
   },
   {
     "slug": "society-of-black-archaeologists",
@@ -2461,7 +2787,10 @@ export const RESEARCH: ResearchEntry[] = [
       "decolonisation"
     ],
     "verified": true,
-    "verifiedHow": "Opened site; confirmed 'Since 2011' and aims listed."
+    "verifiedHow": "Opened site; confirmed 'Since 2011' and aims listed.",
+    "image": "https://www.societyofblackarchaeologists.com/wp-content/uploads/2022/03/society-of-black-archaeologist-social.jpg",
+    "imageCredit": "Society of Black Archaeologists (site social image; artwork after Aaron Douglas)",
+    "imageCreditUrl": "https://www.societyofblackarchaeologists.com"
   },
   {
     "slug": "merip-petras-bdoul",
@@ -2481,7 +2810,11 @@ export const RESEARCH: ResearchEntry[] = [
       "petra"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title, author, date 1995-09 and passages on guiding and labour confirmed. It does not itself discuss Burckhardt's 1812 visit."
+    "verifiedHow": "Opened page; title, author, date 1995-09 and passages on guiding and labour confirmed. It does not itself discuss Burckhardt's 1812 visit.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Al-Khazneh_%28The_Treasury%29_2%2C_Petra%2C_Jordan.jpg/960px-Al-Khazneh_%28The_Treasury%29_2%2C_Petra%2C_Jordan.jpg",
+    "imageCredit": "Photo: Vyacheslav Argenberg, CC BY 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+    "imageCaption": "Al-Khazneh (the Treasury), Petra, Jordan"
   },
   {
     "slug": "lrb-strewn-with-loot",
@@ -2501,7 +2834,10 @@ export const RESEARCH: ResearchEntry[] = [
       "review"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title, author and date 2021-08-12 confirmed. Only the opening was visible; the review's verdict is not stated here."
+    "verifiedHow": "Opened page; title, author and date 2021-08-12 confirmed. Only the opening was visible; the review's verdict is not stated here.",
+    "image": "https://www.lrb.co.uk/storage/social_image_on_bg/images/9/0/7/2/26642709-1-eng-GB/16372f53bffdc436eacce99e0b637bfc.jpg",
+    "imageCredit": "London Review of Books (issue cover, 12 August 2021, vol. 43 no. 16)",
+    "imageCreditUrl": "https://www.lrb.co.uk/the-paper/v43/n16/adewale-maja-pearce/strewn-with-loot"
   },
   {
     "slug": "tairona-heritage-trust",
@@ -2519,7 +2855,11 @@ export const RESEARCH: ResearchEntry[] = [
       "teyuna"
     ],
     "verified": true,
-    "verifiedHow": "Opened taironatrust.org/aboutus. Teyuna link is from search results, not stated on the page; page itself says nothing on Ciudad Perdida."
+    "verifiedHow": "Opened taironatrust.org/aboutus. Teyuna link is from search results, not stated on the page; page itself says nothing on Ciudad Perdida.",
+    "image": "https://static1.squarespace.com/static/661d435c11d79f60042ba821/t/66547cd4200e7936b9943702/1716813012950/THT+logo.jpg?format=1500w",
+    "imageCredit": "Tairona Heritage Trust",
+    "imageCreditUrl": "https://www.taironatrust.org",
+    "imageCaption": "Logo: Tairona Heritage Trust"
   },
   {
     "slug": "te-hiku-media",
@@ -2537,7 +2877,11 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "Opened tehiku.nz; confirmed only media outlets, Te Hiku Tech section and licence name."
+    "verifiedHow": "Opened tehiku.nz; confirmed only media outlets, Te Hiku Tech section and licence name.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Main_Street_New_Zealand_-_Kaitaia%2C_Northland%2C_October_2007.jpg/960px-Main_Street_New_Zealand_-_Kaitaia%2C_Northland%2C_October_2007.jpg",
+    "imageCredit": "Photo: Phillip Capper, CC BY 2.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Main_Street_New_Zealand_-_Kaitaia,_Northland,_October_2007.jpg",
+    "imageCaption": "Main Street, Kaitaia, Northland"
   },
   {
     "slug": "te-hiku-kaitiakitanga-license",
@@ -2562,7 +2906,11 @@ export const RESEARCH: ResearchEntry[] = [
       "maori"
     ],
     "verified": true,
-    "verifiedHow": "Opened the licence page and the Te Hiku home page. The licence terms are not described on the page, so none are stated."
+    "verifiedHow": "Opened the licence page and the Te Hiku home page. The licence terms are not described on the page, so none are stated.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/View_of_south_Kaitaia_from_Okahu_Road.jpg/960px-View_of_south_Kaitaia_from_Okahu_Road.jpg",
+    "imageCredit": "Photo: asherkwilliams07, CC BY 2.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:View_of_south_Kaitaia_from_Okahu_Road.jpg",
+    "imageCaption": "Kaitaia, Northland, New Zealand, where Te Hiku Media is based"
   },
   {
     "slug": "te-mana-raraunga",
@@ -2580,7 +2928,11 @@ export const RESEARCH: ResearchEntry[] = [
       "maori"
     ],
     "verified": true,
-    "verifiedHow": "Opened the home page and read the description."
+    "verifiedHow": "Opened the home page and read the description.",
+    "image": "https://images.squarespace-cdn.com/content/58e9b10f9de4bb8d1fb5ebbc/b45ea886-f151-4f0b-94e1-bf7856f4a603/TMRlogo.png?content-type=image%2Fpng",
+    "imageCredit": "Te Mana Raraunga",
+    "imageCreditUrl": "https://www.temanararaunga.maori.nz/",
+    "imageCaption": "Logo: Te Mana Raraunga"
   },
   {
     "slug": "amado-gonzales-bauer-huayna-picchu",
@@ -2600,7 +2952,11 @@ export const RESEARCH: ResearchEntry[] = [
       "place names"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_49.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_49.JPG",
+    "imageCredit": "Photo: Diego Delso, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_49.JPG",
+    "imageCaption": "Machu Picchu, the Intihuatana stone"
   },
   {
     "slug": "brutish-museums",
@@ -2651,7 +3007,10 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Data Science Journal article page; confirmed title, authors, vol. 19 art. 43, 2020 and abstract."
+    "verifiedHow": "Opened the Data Science Journal article page; confirmed title, authors, vol. 19 art. 43, 2020 and abstract.",
+    "image": "https://storage.googleapis.com/jnl-up-j-dsj-files/journals/1/articles/1158/submission/proof/1158-10-8531-1-17-20201104.png",
+    "imageCredit": "Figure from the article (Carroll et al.), Data Science Journal, CC BY 4.0",
+    "imageCreditUrl": "https://datascience.codata.org/articles/10.5334/dsj-2020-043"
   },
   {
     "slug": "common-pile",
@@ -2669,7 +3028,10 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. "
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. ",
+    "image": "https://arxiv.org/html/2506.05209v1/ablation_bar_plot.png",
+    "imageCredit": "Kandpal et al., arXiv:2506.05209",
+    "imageCreditUrl": "https://arxiv.org/abs/2506.05209"
   },
   {
     "slug": "lost-city-of-the-monkey-god",
@@ -2689,7 +3051,10 @@ export const RESEARCH: ResearchEntry[] = [
       "lost city"
     ],
     "verified": true,
-    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; description follows the catalogue/publisher blurb. No usable cover returned, so no image. The criticism is documented in the Smithsonian and SAPIENS entries."
+    "verifiedHow": "Open Library catalogue record (API) confirmed title, author, publisher and year; description follows the catalogue/publisher blurb. No usable cover returned, so no image. The criticism is documented in the Smithsonian and SAPIENS entries.",
+    "image": "https://covers.openlibrary.org/b/isbn/9781455540013-L.jpg",
+    "imageCredit": "Grand Central Publishing (cover), via Open Library",
+    "imageCreditUrl": "https://openlibrary.org/works/OL17876084W"
   },
   {
     "slug": "begley-lost-city-not-lost",
@@ -2741,7 +3106,10 @@ export const RESEARCH: ResearchEntry[] = [
       "training data"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint. The abstract page does not mention Wikipedia, so no claim about it is made here."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint. The abstract page does not mention Wikipedia, so no claim about it is made here.",
+    "image": "https://arxiv.org/html/2101.00027v1/pile_chart2.png",
+    "imageCredit": "Figure from the paper, arXiv (authors' own)",
+    "imageCreditUrl": "https://arxiv.org/abs/2101.00027"
   },
   {
     "slug": "state-and-fate-linguistic-diversity",
@@ -2759,7 +3127,10 @@ export const RESEARCH: ResearchEntry[] = [
       "nlp"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted at ACL 2020."
+    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. Accepted at ACL 2020.",
+    "image": "https://arxiv.org/html/2004.09095v3/images/ds_acl.png",
+    "imageCredit": "Figure from the paper (authors' own), via arXiv",
+    "imageCreditUrl": "https://arxiv.org/abs/2004.09095"
   },
   {
     "slug": "zimbabwe-culture",
@@ -2801,7 +3172,11 @@ export const RESEARCH: ResearchEntry[] = [
       "oceania"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Lake_Mungo_the_Wall_of_China-.jpg/960px-Lake_Mungo_the_Wall_of_China-.jpg",
+    "imageCredit": "Photo: Domenico Stallo, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Lake_Mungo_the_Wall_of_China-.jpg",
+    "imageCaption": "The Walls of China lunette, Mungo National Park, Australia"
   },
   {
     "slug": "al-jazeera-hicks-qa",
@@ -2843,7 +3218,10 @@ export const RESEARCH: ResearchEntry[] = [
       "tjukurpa"
     ],
     "verified": true,
-    "verifiedHow": "Opened uluru.gov.au joint management page; confirmed 1985 handback and board structure."
+    "verifiedHow": "Opened uluru.gov.au joint management page; confirmed 1985 handback and board structure.",
+    "image": "https://uluru.gov.au/static/496c73d32b8c1493f4148ae78175110f/uktnp-tile-image-joint-management-credit-tourism-australia-t.jpg",
+    "imageCredit": "Tourism Australia, via Parks Australia (uluru.gov.au)",
+    "imageCreditUrl": "https://uluru.gov.au/about/joint-management/"
   },
   {
     "slug": "economist-unearthing-truth-great-zimbabwe",
@@ -2883,7 +3261,10 @@ export const RESEARCH: ResearchEntry[] = [
       "unesco"
     ],
     "verified": true,
-    "verifiedHow": "Opened UNESCO LINKS page; confirmed 2002 and activities."
+    "verifiedHow": "Opened UNESCO LINKS page; confirmed 2002 and activities.",
+    "image": "https://www.unesco.org/sites/default/files/styles/best_image/public/2021-09/indigenous-knowledge.jpg.webp",
+    "imageCredit": "UNESCO",
+    "imageCreditUrl": "https://www.unesco.org/en/links"
   },
   {
     "slug": "graham-uneven-geographies-wikipedia",
@@ -2901,7 +3282,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/960px-Wikipedia-logo-v2.svg.png",
+    "imageCredit": "Wikimedia Foundation (Wikipedia logo; CC BY-SA 3.0 / trademark)",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg",
+    "imageCaption": "Logo: Wikipedia"
   },
   {
     "slug": "collector-angkor-myth-french-discovery",
@@ -2943,7 +3328,10 @@ export const RESEARCH: ResearchEntry[] = [
       "global"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title, authors, year 2025 and method summary confirmed. Page states 'disturbing' results; specifics not read in full."
+    "verifiedHow": "Opened page; title, authors, year 2025 and method summary confirmed. Page states 'disturbing' results; specifics not read in full.",
+    "image": "https://syntheticsociety.oii.ox.ac.uk/og/research/colonial-gaze-ai.png",
+    "imageCredit": "Oxford Internet Institute, Synthetic Society Lab",
+    "imageCreditUrl": "https://syntheticsociety.oii.ox.ac.uk/research/colonial-gaze-ai/"
   },
   {
     "slug": "kato-whose-archaeology-hokkaido",
@@ -2961,7 +3349,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "Opened the Hokkaido University repository PDF (10 pages, file named KATO); the text could not be decoded by the fetch tool, so title, author, year and abstract rely on the OpenAlex record."
+    "verifiedHow": "Opened the Hokkaido University repository PDF (10 pages, file named KATO); the text could not be decoded by the fetch tool, so title, author, year and abstract rely on the OpenAlex record.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Ainu_Kotan_Akan_Kushiro_Hokkaido_Japan15n.jpg/960px-Ainu_Kotan_Akan_Kushiro_Hokkaido_Japan15n.jpg",
+    "imageCredit": "Photo: 663highland, CC BY 2.5",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Ainu_Kotan_Akan_Kushiro_Hokkaido_Japan15n.jpg",
+    "imageCaption": "Ainu carved posts at the Akan Ainu Kotan, Hokkaido"
   },
   {
     "slug": "whose-knowledge",
@@ -2979,7 +3371,10 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened whoseknowledge.org; read programmes list. No founding date stated on page."
+    "verifiedHow": "Opened whoseknowledge.org; read programmes list. No founding date stated on page.",
+    "image": "https://whoseknowledge.org/wp-content/uploads/2026/09/wk-home-hero.jpg",
+    "imageCredit": "Whose Knowledge?",
+    "imageCreditUrl": "https://whoseknowledge.org"
   },
   {
     "slug": "whose-pharaohs",
@@ -3042,7 +3437,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened wikilovesafrica.net; confirmed supporters and format."
+    "verifiedHow": "Opened wikilovesafrica.net; confirmed supporters and format.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Egyptian_Grains.jpg/960px-Egyptian_Grains.jpg",
+    "imageCredit": "Photo: Dina Said, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_Grains.jpg",
+    "imageCaption": "A Wiki Loves Africa entry: Egyptian grains"
   },
   {
     "slug": "wikipedia-systemic-bias",
@@ -3059,7 +3458,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened the page and read its account of editor demographics and coverage bias (first 100,000 characters)."
+    "verifiedHow": "Opened the page and read its account of editor demographics and coverage bias (first 100,000 characters).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/960px-Wikipedia-logo-v2.svg.png",
+    "imageCredit": "Wikipedia puzzle globe, Version 1 by Nohat, CC BY-SA 3.0 (trademark of the Wikimedia Foundation)",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg",
+    "imageCaption": "Logo: Wikipedia"
   },
   {
     "slug": "wikiproject-countering-systemic-bias",
@@ -3075,7 +3478,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened project page; confirmed goals and semi-active status."
+    "verifiedHow": "Opened project page; confirmed goals and semi-active status.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Imageworld-artphp3.png/960px-Imageworld-artphp3.png",
+    "imageCredit": "Image: Kolossos, CC BY-SA 3.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Imageworld-artphp3.png",
+    "imageCaption": "Distribution of Wikipedia articles by geotag"
   },
   {
     "slug": "wikiproject-indigenous-peoples-of-the-americas",
@@ -3092,7 +3499,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened project page; confirmed goals and status."
+    "verifiedHow": "Opened project page; confirmed goals and status.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Cliff_Palace-Colorado-Mesa_Verde_NP.jpg/960px-Cliff_Palace-Colorado-Mesa_Verde_NP.jpg",
+    "imageCredit": "Tobi 87, CC BY-SA 4.0, via Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Cliff_Palace-Colorado-Mesa_Verde_NP.jpg",
+    "imageCaption": "Cliff Palace, Mesa Verde, Colorado"
   },
   {
     "slug": "wikitongues",
@@ -3109,7 +3520,11 @@ export const RESEARCH: ResearchEntry[] = [
       "wikipedia"
     ],
     "verified": true,
-    "verifiedHow": "Opened wikitongues.org; confirmed programmes and partners."
+    "verifiedHow": "Opened wikitongues.org; confirmed programmes and partners.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Wikitongues_wordmark.png/960px-Wikitongues_wordmark.png",
+    "imageCredit": "Wikitongues (public domain wordmark)",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wikitongues_wordmark.png",
+    "imageCaption": "Logo: Wikitongues"
   },
   {
     "slug": "de-meyer-quftis-elkab",
@@ -3128,7 +3543,11 @@ export const RESEARCH: ResearchEntry[] = [
       "middle east"
     ],
     "verified": false,
-    "verifiedHow": "DOI resolves (302) and Crossref confirms authors, year and volume; the volume's introductory abstract was read via OpenAlex, which describes the book rather than this chapter, so the chapter description is inferred from its title and that framing. Marked unchecked on merge: the description was not read off a page."
+    "verifiedHow": "DOI resolves (302) and Crossref confirms authors, year and volume; the volume's introductory abstract was read via OpenAlex, which describes the book rather than this chapter, so the chapter description is inferred from its title and that framing. Marked unchecked on merge: the description was not read off a page.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/El-Kab_Necheb_Brick-wall_P1120566.jpg/960px-El-Kab_Necheb_Brick-wall_P1120566.jpg",
+    "imageCredit": "Photo: Harald Gaertner, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:El-Kab_Necheb_Brick-wall_P1120566.jpg",
+    "imageCaption": "El-Kab (Nekheb), Egypt: the town's mud-brick enclosure wall seen across the Nile"
   },
   {
     "slug": "world-archaeological-congress",
@@ -3146,7 +3565,11 @@ export const RESEARCH: ResearchEntry[] = [
       "indigenous archaeology"
     ],
     "verified": true,
-    "verifiedHow": "Opened WAC site (after redirect from .org); confirmed self-description. Founding year not stated on page."
+    "verifiedHow": "Opened WAC site (after redirect from .org); confirmed self-description. Founding year not stated on page.",
+    "image": "https://worldarchaeologicalcongress.com/wp-content/uploads/2020/01/cropped-wac-logo-v1.png",
+    "imageCredit": "World Archaeological Congress",
+    "imageCreditUrl": "https://worldarchaeologicalcongress.com/",
+    "imageCaption": "Logo: World Archaeological Congress"
   },
   {
     "slug": "moayeri-worldbench",
@@ -3164,7 +3587,11 @@ export const RESEARCH: ResearchEntry[] = [
       "global south"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests)."
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/1862_Johnson_Map_of_the_World_on_Mercator_Projection_-_Geographicus_-_WorldMerc-johnson-1862.jpg/960px-1862_Johnson_Map_of_the_World_on_Mercator_Projection_-_Geographicus_-_WorldMerc-johnson-1862.jpg",
+    "imageCredit": "Alvin Jewett Johnson, 1862, public domain, via Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:1862_Johnson_Map_of_the_World_on_Mercator_Projection_-_Geographicus_-_WorldMerc-johnson-1862.jpg",
+    "imageCaption": "Map: Johnson's world on Mercator projection, 1862"
   },
   {
     "slug": "salvatore-yale-machu-picchu",
@@ -3184,7 +3611,11 @@ export const RESEARCH: ResearchEntry[] = [
       "repatriation"
     ],
     "verified": true,
-    "verifiedHow": "DOI resolves (302) and Crossref confirms chapter in 'Disciplinary Conquest' (2016); author name and the opening of the chapter read via OpenAlex. Only the opening passage of the abstract was available, so the description is limited to it."
+    "verifiedHow": "DOI resolves (302) and Crossref confirms chapter in 'Disciplinary Conquest' (2016); author name and the opening of the chapter read via OpenAlex. Only the opening passage of the abstract was available, so the description is limited to it.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG",
+    "imageCredit": "Photo: Diego Delso, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG",
+    "imageCaption": "Machu Picchu, Peru"
   },
   {
     "slug": "down-to-earth-black-africans-built",
@@ -3203,6 +3634,9 @@ export const RESEARCH: ResearchEntry[] = [
       "racism"
     ],
     "verified": true,
-    "verifiedHow": "Opened page; title, author and subtitle confirmed. Year inferred from the image path (2020-06-11), not a visible dateline."
+    "verifiedHow": "Opened page; title, author and subtitle confirmed. Year inferred from the image path (2020-06-11), not a visible dateline.",
+    "image": "https://cf-images.assettype.com/down-to-earth%2Fimport%2Flibrary%2Flarge%2F2020-06-11%2F0.43721600_1591874154_new.jpg?w=1200&auto=format%2Ccompress",
+    "imageCredit": "Down To Earth",
+    "imageCreditUrl": "https://www.downtoearth.org.in/governance/yes-black-africans-did-construct-architectural-marvels-71704"
   }
 ];

@@ -17,16 +17,25 @@ export function ResearchCard({ entry: e, activeTag, onTag }: { entry: ResearchEn
   const isSource = e.kind === "source";
   return (
     <article id={e.slug} className="rs-card" data-kind={e.kind}>
-      {!isSource && (
+      {(!isSource || e.image) && (
         <a className="rs-shot" href={e.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
           {e.image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={e.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+            <img
+              src={e.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              data-fit={/^logo/i.test(e.imageCaption ?? "") ? "contain" : undefined}
+            />
           ) : (
             <span className="rs-mono" data-kind={e.kind}>
               {initials(e.name)}
             </span>
           )}
+          {/* Only where the picture is not the work's own: see imageCaption. */}
+          {e.image && e.imageCaption && <span className="rs-shot-note">{e.imageCaption}</span>}
         </a>
       )}
 

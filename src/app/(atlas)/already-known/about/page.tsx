@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { CountUp } from "@/components/already-known/CountUp";
 import { RecordLoop } from "@/components/already-known/RecordLoop";
+import { ModelRoster } from "@/components/already-known/ModelRoster";
 import { Reveal } from "@/components/already-known/Reveal";
 import { PhotoCredit, SitePhoto } from "@/components/already-known/SitePhoto";
 import { CASES } from "@/data/already-known/cases";
@@ -462,6 +463,85 @@ export default function AboutPage() {
             has.
           </p>
           </div>
+        </Container>
+      </section>
+
+      {/* ---------- development ---------- */}
+      <section aria-labelledby="ak-dev" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,128px)]">
+        <Container>
+          <div className="max-w-[68ch]">
+            <p className={eyebrow}>Development</p>
+            <h2 id="ak-dev" className={`${big} mt-4`}>
+              Which models we ask, and how the questions reach them.
+            </h2>
+            <p className="mt-6 text-[16px] leading-[1.75] text-ink-70">
+              {models.length} models from {labs} labs: each lab{"\u2019"}s flagship by the lab{"\u2019"}s own description,
+              plus the everyday tier for Anthropic, OpenAI and Google, since that is what most people talk to. Model
+              names were taken from the gateway{"\u2019"}s live list on the day they were added, never typed from memory.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <ModelRoster />
+          </div>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h3 className="text-[20px] font-bold text-ink">Asked through the API, never the app</h3>
+              <div className="mt-3 grid gap-3 text-[15px] leading-[1.75] text-ink-70">
+                <p>
+                  Every answer is one request to the model{"\u2019"}s programming interface: a single user message, the
+                  question and nothing else. No system prompt, no conversation history, no memory, no custom
+                  instructions, no web search or other tools, and the model{"\u2019"}s own default settings. Each model is
+                  asked each question three times, as separate requests, because answers vary.
+                </p>
+                <p>
+                  That is deliberately not how people use the apps. ChatGPT, Gemini or claude.ai add their own system
+                  prompt, may search the web, and remember earlier conversations, so a model corrected yesterday can
+                  avoid a mistake today. The API test measures the model; the screenshots on each site{"\u2019"}s page,
+                  marked with how they were taken, show what the apps say.
+                </p>
+                <p>
+                  Answers can run long: models that reason before answering are given up to 8,192 tokens, after a first
+                  run at a lower limit cut a third of the answers short. An answer that still hits the limit, or comes
+                  back empty, is asked again; a cut-off answer is never scored.
+                </p>
+              </div>
+            </div>
+            <div>
+              <h3 className="text-[20px] font-bold text-ink">Claude direct, everything else through OpenRouter</h3>
+              <div className="mt-3 grid gap-3 text-[15px] leading-[1.75] text-ink-70">
+                <p>
+                  Claude is asked through Anthropic{"\u2019"}s own API. The other {models.filter((m) => m.route === "openrouter").length}{" "}
+                  models are asked through{" "}
+                  <a href="https://openrouter.ai" rel="noopener" className="underline underline-offset-2 hover:text-ink">
+                    OpenRouter
+                  </a>
+                  , a paid gateway that takes one request format and forwards it to many labs, so one account reaches
+                  them all instead of ten.
+                </p>
+                <p>
+                  A gateway is a middleman. It could in principle send a request to a different host of an open model,
+                  or a different version, so every answer stores which upstream provider OpenRouter used and which
+                  model it reports having served, and the table above is built from those records. The closed models
+                  are served by their own labs; open models such as Llama, DeepSeek, GLM and Kimi are served by whichever
+                  host OpenRouter picks, which is why several names appear against them. We send OpenRouter no
+                  identifying or attribution headers.
+                </p>
+                <p>
+                  OpenRouter refuses a request when its worst-case cost exceeds the account balance, so when credit ran
+                  low the most expensive models dropped out first. A refused request stores nothing and is asked again
+                  later; it is never filled in. Moving a model to a direct route is a change to one line of data.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-10 max-w-[90ch] font-mono text-[11px] leading-[1.7] tracking-[0.03em] text-graphite">
+            The benchmark is a script run by hand, never part of the site{"\u2019"}s build. Answers are scored by fixed
+            pattern rules, re-applied to every stored answer whenever a rule changes, and every answer is printed in
+            full on its site{"\u2019"}s page.
+          </p>
         </Container>
       </section>
     </>

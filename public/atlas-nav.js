@@ -205,6 +205,7 @@
     { name: "Unlost City", path: "/already-known", draft: true, pages: [
       { name: "Overview", path: "/already-known" },
       { name: "How models answer", path: "/already-known/models" },
+      { name: "Evidence", path: "/already-known/evidence" },
       { name: "About", path: "/already-known/about" },
       { name: "Research", path: "/already-known/research" },
     ] },
