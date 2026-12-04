@@ -614,34 +614,22 @@ export const RESEARCH: ResearchEntry[] = [
       "africa",
       "ai bias",
       "americas",
-      "asia"
-    ],
-    "verified": true,
-    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
-    "image": "https://arxiv.org/html/2311.14096v2/RQ1_GPT_include_gpt3_on_map.png",
-    "imageCredit": "Figure from Tao et al., arXiv 2311.14096 (the preprint of the PNAS Nexus paper)",
-    "imageCreditUrl": "https://arxiv.org/abs/2311.14096"
-  },
-  {
-    "slug": "cultural-bias-alignment-llms",
-    "name": "Cultural Bias and Cultural Alignment of Large Language Models",
-    "kind": "study",
-    "tagline": "Tao, Viberg, Baker & Kizilcec (2023), GPT models compared with national survey data",
-    "description": "Compares five OpenAI GPT models' responses with nationally representative survey data and finds their cultural values most resemble English-speaking and Protestant European countries. Cultural prompting improved alignment for many countries in newer models.",
-    "url": "https://arxiv.org/abs/2311.14096",
-    "era": "2023",
-    "authors": "Yan Tao, Olga Viberg, Ryan S. Baker, Rene F. Kizilcec",
-    "tags": [
-      "ai bias",
+      "asia",
       "cultural bias",
       "llm evaluation",
       "western bias"
     ],
     "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv notes later publication in PNAS Nexus vol. 3 issue 9 (2024).",
+    "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
     "image": "https://arxiv.org/html/2311.14096v2/RQ1_GPT_include_gpt3_on_map.png",
-    "imageCredit": "Figure from the paper, arXiv (authors' own)",
-    "imageCreditUrl": "https://arxiv.org/abs/2311.14096"
+    "imageCredit": "Figure from Tao et al., arXiv 2311.14096 (the preprint of the PNAS Nexus paper)",
+    "imageCreditUrl": "https://arxiv.org/abs/2311.14096",
+    "links": [
+      {
+        "label": "arXiv",
+        "href": "https://arxiv.org/abs/2311.14096"
+      }
+    ]
   },
   {
     "slug": "cultural-heritage-as-civilizing-mission",
@@ -1317,34 +1305,22 @@ export const RESEARCH: ResearchEntry[] = [
     "authors": "Naous, Ryan, Ritter, Xu",
     "tags": [
       "ai bias",
-      "middle east"
+      "benchmarks",
+      "cultural bias",
+      "middle east",
+      "western bias"
     ],
     "verified": true,
     "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests).",
     "image": "https://aclanthology.org/thumb/2024.acl-long.862.jpg",
     "imageCredit": "ACL Anthology (first page of the paper)",
-    "imageCreditUrl": "https://aclanthology.org/2024.acl-long.862/"
-  },
-  {
-    "slug": "camel-cultural-bias",
-    "name": "Having Beer after Prayer? Measuring Cultural Bias in Large Language Models",
-    "kind": "study",
-    "tagline": "Naous, Ryan, Ritter & Xu (2023), Western-culture bias in Arabic and multilingual models",
-    "description": "Finds that multilingual and Arabic-only language models favour entities associated with Western culture. The authors introduce CAMeL, 628 naturally occurring prompts and 20,368 entities contrasting Arab and Western cultures, and use it to show stereotyping and weak adaptation to Arab contexts. It is direct evidence of Western defaults in model output.",
-    "url": "https://arxiv.org/abs/2305.14456",
-    "era": "2023",
-    "authors": "Tarek Naous, Michael J. Ryan, Alan Ritter, Wei Xu",
-    "tags": [
-      "ai bias",
-      "benchmarks",
-      "cultural bias",
-      "western bias"
-    ],
-    "verified": true,
-    "verifiedHow": "Opened the arXiv abstract page and confirmed title, authors, year and venue note. arXiv preprint; no peer-reviewed venue named on the page.",
-    "image": "https://arxiv.org/html/2305.14456v4/figure1-new-design.png",
-    "imageCredit": "Naous et al., arXiv:2305.14456",
-    "imageCreditUrl": "https://arxiv.org/abs/2305.14456"
+    "imageCreditUrl": "https://aclanthology.org/2024.acl-long.862/",
+    "links": [
+      {
+        "label": "arXiv",
+        "href": "https://arxiv.org/abs/2305.14456"
+      }
+    ]
   },
   {
     "slug": "hidden-histories-of-exploration",
@@ -1798,37 +1774,24 @@ export const RESEARCH: ResearchEntry[] = [
     "authors": "Hauser, Kondor, Reddish, Benam",
     "tags": [
       "ai bias",
+      "benchmarks",
       "global south",
-      "historiography"
+      "historiography",
+      "history",
+      "llm evaluation"
     ],
     "verified": true,
     "verifiedHow": "DOI resolves (doi.org 302 to publisher); title, authors, year and venue matched against the Crossref record; abstract read via OpenAlex. Publisher page itself not fetched (blocked to automated requests). Only the first part of the abstract was read; results are not described.",
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Seshat_Global_History_Databank_Logo.png",
     "imageCredit": "Danorooney, CC BY-SA 3.0, via Wikimedia Commons",
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Seshat_Global_History_Databank_Logo.png",
-    "imageCaption": "Logo: Seshat Global History Databank"
-  },
-  {
-    "slug": "hist-llm",
-    "name": "Large Language Models' Expert-level Global History Knowledge Benchmark (HiST-LLM)",
-    "kind": "dataset",
-    "tagline": "Hauser et al. (2024), history questions drawn from the Seshat Databank",
-    "description": "A benchmark built from the Seshat Global History Databank, covering about 36,000 data points on roughly 600 historical societies, tested on seven models. Balanced accuracy ran from about 33.6% to 46%, models did better on earlier periods, and the more advanced models scored lowest on Oceania and Sub-Saharan Africa. It is a direct test of model knowledge of the past by region.",
-    "url": "https://neurips.cc/virtual/2024/poster/97439",
-    "era": "2024",
-    "authors": "Jakob Hauser, Daniel Kondor, Jenny Reddish et al.",
-    "tags": [
-      "ai bias",
-      "benchmarks",
-      "history",
-      "llm evaluation"
-    ],
-    "verified": true,
-    "verifiedHow": "Opened the NeurIPS 2024 poster page: authors, track and results.",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Seshat_Global_History_Databank_Logo.png",
-    "imageCredit": "Logo: Seshat Global History Databank, via Wikimedia Commons (Danorooney), CC BY-SA 3.0",
-    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Seshat_Global_History_Databank_Logo.png",
-    "imageCaption": "Logo: Seshat Global History Databank"
+    "imageCaption": "Logo: Seshat Global History Databank",
+    "links": [
+      {
+        "label": "Poster page",
+        "href": "https://neurips.cc/virtual/2024/poster/97439"
+      }
+    ]
   },
   {
     "slug": "natgeo-honduras-2015",

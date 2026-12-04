@@ -98,6 +98,18 @@ export function integrityProblems(): string[] {
     if (!r.description || !r.tagline) out.push(`research entry "${r.slug}" has no tagline or description`);
     if (!/^https:\/\//.test(r.url)) out.push(`research entry "${r.slug}" has no https link`);
   }
+  // One card per work: the same paper under its journal DOI and its arXiv
+  // id was listed twice, three times over. Put the second version in `links`.
+  const titles = new Map<string, string>();
+  const urls = new Map<string, string>();
+  for (const r of RESEARCH) {
+    const t = r.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const u = r.url.replace(/\/+$/, "").toLowerCase();
+    if (titles.has(t)) out.push(`research entries "${titles.get(t)}" and "${r.slug}" are the same work`);
+    if (urls.has(u)) out.push(`research entries "${urls.get(u)}" and "${r.slug}" share a link`);
+    titles.set(t, r.slug);
+    urls.set(u, r.slug);
+  }
   return out;
 }
 
