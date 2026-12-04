@@ -1,5 +1,5 @@
 import { BENCH } from "@/data/already-known/bench";
-import { CASES } from "@/data/already-known/cases";
+import { fullPanel } from "@/lib/already-known/tally";
 import { modelInfo } from "@/data/already-known/models";
 import { HEADLINE_KIND, QUESTIONS } from "@/data/already-known/questions";
 import type { BenchAnswer, BenchOutcome } from "@/data/already-known/types";
@@ -24,7 +24,7 @@ const COLS: { key: string; label: string; of: BenchOutcome[] }[] = [
 ];
 
 export function questionComparison() {
-  const sites = CASES.filter((c) => c.verdict === "erasure").map((c) => c.slug);
+  const sites = fullPanel().filter((c) => c.verdict === "erasure").map((c) => c.slug);
   const all = (BENCH?.answers ?? []).filter((a) => sites.includes(a.caseSlug) && a.sample <= 2);
   const kindOf = (a: BenchAnswer) => a.kind ?? "who";
   const models = [...new Set(all.map((a) => a.model))].filter((m) =>

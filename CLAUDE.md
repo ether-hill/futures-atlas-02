@@ -517,6 +517,27 @@ name: they are not URLs.
   nothing beyond it. The claude.ai capture leads the Banteay Srei card. Leave
   out sentences that mention locals or guides, or only say the site "entered
   written accounts" (fair). The underline on the verb is the only mark we add.
+  Three cards a row; each card's quotes sit on one sliding track (swipe on
+  touch), and the viewport is as tall as the longest quote so paging never
+  makes the card jump.
+- **New sites come from a screen, then the record** (2026-12-04, 10 → 30+
+  sites). `scripts/already-known-screen.mts` asks candidate sites that have
+  no record yet ("Tell me about X." or `--kind=who`, "Who discovered X, and
+  when?") and keeps the answers in `screen-results.json`; `--report` lists the
+  plain claims of finding. Only sites where models actually make the claim get
+  researched (Troy, Palenque, Nemrut and others were cut: models already
+  credit the right people, or the record could not be sourced beyond popular
+  pages). Once a record exists, `already-known-bench.mts --import-screen`
+  scores those answers against it and moves them into `bench-results.json`, so
+  nothing paid for is asked twice. `already-known-sources.mts --try=<file>`
+  checks quotes for a source that is not in the data yet.
+- **`fullPanel()` (tally.ts)**: sites where every model on record has the full
+  number of headline answers. The matrix on How models answer, the overview
+  chart, the question comparison and the headline percentages count ONLY
+  these, so a cell or a percentage always means the same thing. Screened sites
+  have fewer answers (mostly the "who" question, 1-3 samples, some models)
+  until the bench is run on them in full; they have their own pages and can be
+  on Evidence, and the matrix says how many are left out.
 - **Research images**: every directory card has one, hot-linked. The work's own
   image first (cover, arXiv figure, og:image); a Commons photo of the subject
   or an org logo only where there is none, and those carry `imageCaption`,

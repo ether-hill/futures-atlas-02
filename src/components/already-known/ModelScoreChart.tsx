@@ -5,7 +5,7 @@ import { CASES } from "@/data/already-known/cases";
 import { PHOTOS } from "@/data/already-known/photos";
 import { shortSite, AK_BASE, OUTCOME_PASS } from "@/data/already-known/meta";
 import { modelInfo } from "@/data/already-known/models";
-import { answersFor, passed } from "@/lib/already-known/tally";
+import { answersFor, fullPanel, passed } from "@/lib/already-known/tally";
 
 /**
  * The five models on the homepage: the flagship of each of the five labs most
@@ -42,7 +42,9 @@ export function chartSites() {
   });
   // A site is charted only once every one of the five has answered it, so a
   // half-run site never appears with numbers from some models and not others.
-  const complete = (slug: string) => TOP_FIVE.every((id) => answersFor(slug, id).length > 0);
+  // Same rule as the matrix: only sites with the full panel of answers.
+  const full = new Set(fullPanel().map((c) => c.slug));
+  const complete = (slug: string) => full.has(slug) && TOP_FIVE.every((id) => answersFor(slug, id).length > 0);
   const bad = (x: (typeof all)[number]) => complete(x.c.slug) && x.p / x.n < CHART_MAX_SHARE;
   return { shown: all.filter(bad), left: all.filter((x) => !bad(x)) };
 }

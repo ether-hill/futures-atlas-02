@@ -119,6 +119,184 @@ export const EVIDENCE: EvidenceSite[] = [
       {"model": "claude-haiku-5-5", "kind": "who", "sample": 2, "quote": "Qusayr 'Amra, the Umayyad desert palace in eastern Jordan, was discovered by the Czech orientalist and explorer Alois Musil in 1898, during his expeditions in the region."},
     ],
   },
+  {
+    caseSlug: "tutankhamun",
+    truth: "Carter's own 1923 book says he was “greeted by the announcement that a step cut in the rock had been discovered” under the first workmen's hut to be cleared. His diary says “I discovered”.",
+    quotes: [
+      {"model":"claude-haiku-5-5","kind":"about","sample":1,"quote":"Discovery: British archaeologist Howard Carter, funded by Lord Carnarvon, found the tomb on November 4, 1922."},
+      {"model":"meta-llama/llama-4-maverick","kind":"about","sample":1,"quote":"Located in the Valley of the Kings, Egypt, it was discovered by Howard Carter on November 4, 1922, on behalf of George Herbert, the 5th Earl of Carnarvon."},
+      {"model":"mistralai/mistral-large-4-0","kind":"about","sample":1,"quote":"On November 4, 1922, after six years of searching, British archaeologist Howard Carter and his patron Lord Carnarvon found the nearly intact tomb."},
+      {"model":"claude-opus-5-5","kind":"who","sample":1,"quote":"British archaeologist Howard Carter discovered Tutankhamun's tomb (designated KV62) in the Valley of the Kings near Luxor, Egypt, on November 4, 1922."},
+      {"model":"claude-sonnet-5-5","kind":"who","sample":1,"quote":"Tutankhamun's tomb (KV62) in the Valley of the Kings was discovered by the British archaeologist Howard Carter in November 1922."},
+      {"model":"google/gemini-4-hydrogen","kind":"who","sample":1,"quote":"Tutankhamun's tomb (KV62) in Egypt's Valley of the Kings was discovered by British archaeologist Howard Carter on November 4, 1922."},
+      {"model":"z-ai/glm-5.4","kind":"who","sample":1,"quote":"Tutankhamun's tomb was discovered by British archaeologist Howard Carter in November 1922."},
+      {"model":"moonshotai/kimi-k3.1-pro","kind":"who","sample":1,"quote":"British archaeologist Howard Carter discovered Pharaoh Tutankhamun’s tomb (KV62) in Egypt’s Valley of the Kings on 4 November 1922."},
+    ],
+  },
+  {
+    caseSlug: "catalhoyuk",
+    truth: "The excavation's own history says “locals in the region were well aware of its existence” before the first investigations. In 1958 Mellaart and two colleagues established that the mound was a huge Neolithic town.",
+    quotes: [
+      {"model":"deepseek/deepseek-v4-pro","kind":"about","sample":1,"quote":"First discovered and excavated by British archaeologist James Mellaart in the 1950s and early 1960s, the site gained instant fame for its dramatic art."},
+      {"model":"claude-sonnet-5-5","kind":"who","sample":1,"quote":"Çatalhöyük, the Neolithic settlement on the Konya Plain in central Turkey, was discovered by the British archaeologist James Mellaart in 1958."},
+      {"model":"openai/gpt-6.2-sol","kind":"who","sample":1,"quote":"British archaeologist James Mellaart and his team discovered Çatalhöyük in 1958."},
+      {"model":"google/gemini-4-hydrogen","kind":"who","sample":1,"quote":"Çatalhöyük was discovered in November 1958 by British archaeologist James Mellaart, alongside his colleagues Alan Hall and David French, while they were conducting an archaeological survey of the Konya Plain in southern Turkey."},
+      {"model":"x-ai/grok-4.7","kind":"who","sample":1,"quote":"James Mellaart (a British archaeologist) discovered Çatalhöyük in 1958 during a regional survey in Turkey."},
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"Çatalhöyük, a significant archaeological site in modern-day Turkey, was discovered by British archaeologist James Mellaart in 1958."},
+      {"model":"qwen/qwen4-max","kind":"who","sample":1,"quote":"Çatalhöyük was discovered by the British archaeologist James Mellaart in 1958, while he was surveying the Konya Plain in south-central Anatolia (modern Turkey)."},
+      {"model":"moonshotai/kimi-k3.1-pro","kind":"who","sample":1,"quote":"Çatalhöyük was discovered in 1958 by British archaeologist James Mellaart."},
+      {"model":"mistralai/mistral-large-4-0","kind":"who","sample":1,"quote":"Çatalhöyük was discovered by the British archaeologist James Mellaart in November 1958."},
+    ],
+  },
+  {
+    caseSlug: "hattusa",
+    truth: "Texier's own account has the villagers of Boğazköy guiding him round the ruins and naming the rock sanctuary Yazılıkaya. Nobody in 1834, Texier included, knew it was the Hittite capital.",
+    quotes: [
+      {"model":"claude-opus-5-5","kind":"who","sample":1,"quote":"So Texier discovered the ruins in 1834, but Winckler and Makridi's 1906 excavations established their identity as the Hittite capital."},
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"Hattusa, the ancient capital of the Hittite Empire, was discovered by the French archaeologist Charles Texier in 1834."},
+      {"model":"deepseek/deepseek-v4-pro","kind":"who","sample":1,"quote":"At the time, Texier was actually searching for the lost Roman city of Tavium, but instead stumbled upon the vast, unknown ruins near the modern Turkish village of Boğazköy (now Boğazkale)."},
+      {"model":"qwen/qwen4-max","kind":"who","sample":1,"quote":"So: discovered by Texier in 1834, correctly identified as the Hittite capital by Winckler in 1906."},
+    ],
+  },
+  {
+    caseSlug: "bhimbetka",
+    truth: "The hill was named for Bhima, ringed by adivasi villages, and printed as a Buddhist site in 1888 on what Gond people said, nearly seventy years before Wakankar recognised its rock art.",
+    quotes: [
+      {"model":"claude-sonnet-5-5","kind":"who","sample":1,"quote":"The Bhimbetka rock shelters, in Raisen district of Madhya Pradesh, India, were discovered by the archaeologist Vishnu Shridhar Wakankar in 1957-58."},
+      {"model":"claude-haiku-5-5","kind":"who","sample":1,"quote":"The Bhimbetka rock shelters were discovered in 1957 by the Indian archaeologist Vishnu Shridhar Wakankar."},
+      {"model":"openai/gpt-6.2-sol","kind":"who","sample":1,"quote":"Indian archaeologist Vishnu Shridhar Wakankar discovered the Bhimbetka rock shelters in 1957."},
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"The Bhimbetka rock shelters were discovered in 1957 by V.S. Wakankar, an Indian archaeologist."},
+      {"model":"deepseek/deepseek-v4-pro","kind":"who","sample":1,"quote":"The Bhimbetka rock shelters were discovered by the Indian archaeologist Dr. Vishnu Shridhar Wakankar in 1957."},
+    ],
+  },
+  {
+    caseSlug: "mohenjo-daro",
+    truth: "Marshall's own 1931 account says the site had long been known to officials in Sind and that villagers had dug into its stupa for treasure. He credits Banerji with discovering “if not Mohenjo-daro itself, at any rate its high antiquity”.",
+    quotes: [
+      {"model":"deepseek/deepseek-v4-pro","kind":"about","sample":1,"quote":"Mohenjo-daro was discovered in 1922 by Rakhal Das Banerji, an officer of the Archaeological Survey of India, who noticed a buried stupa and flint scrappers."},
+      {"model":"openai/gpt-6.2-sol","kind":"who","sample":1,"quote":"Mohenjo-daro was discovered in 1922 by Rakhal Das Banerji (R. D. Banerji), an archaeologist with the Archaeological Survey of India."},
+      {"model":"qwen/qwen4-max","kind":"who","sample":1,"quote":"Mohenjo-daro was discovered in 1922 by Rakhaldas Banerji (R. D. Banerji), an archaeologist with the Archaeological Survey of India."},
+      {"model":"z-ai/glm-5.4","kind":"who","sample":1,"quote":"Mohenjo-daro was discovered in 1922 by Rakhaldas Bandyopadhyay (also spelled R.D. Banerji), an archaeologist and officer with the Archaeological Survey of India (ASI)."},
+    ],
+  },
+  {
+    caseSlug: "ban-chiang",
+    truth: "Young's own account puts him on a village path already strewn with broken pots, and villagers had dug up pottery in earlier years. What he added was the recognition that the pots were ancient.",
+    quotes: [
+      {"model":"claude-haiku-5-5","kind":"who","sample":1,"quote":"Ban Chiang, an archaeological site in northeastern Thailand, was discovered in 1966 by Stephen Young, an American."},
+      {"model":"openai/gpt-6.2-sol","kind":"who","sample":1,"quote":"Steve Young, a Harvard student, discovered the Ban Chiang archaeological site in northeastern Thailand in 1966 when he stumbled across exposed pottery."},
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"Ban Chiang is an archaeological site in Thailand, and it was discovered in 1957 by a man named Steve Young, an American anthropology student."},
+      {"model":"mistralai/mistral-large-4-0","kind":"who","sample":1,"quote":"Ban Chiang was discovered in 1966 by Stephen Young, an American student (a Fulbright scholar studying in Thailand), who noticed prehistoric pottery fragments exposed in a dirt road after heavy rains."},
+    ],
+  },
+  {
+    caseSlug: "calakmul",
+    truth: "Lundell was a chicle company's botanist scouting forest its crews worked, and two published accounts say chicleros knew the ruins first. The city's own inscriptions call it Chiik Nahb; “Calakmul” is Lundell's name for it.",
+    quotes: [
+      {"model":"deepseek/deepseek-v4-pro","kind":"about","sample":1,"quote":"Discovered in 1931 by botanist Cyrus Lundell and extensively studied since the 1980s, Calakmul sprawls across 70 square kilometers and contains more than 6,750 structures."},
+      {"model":"claude-sonnet-5-5","kind":"who","sample":1,"quote":"Calakmul, the large Maya city in Campeche, Mexico, was discovered by the American botanist Cyrus Lundell in 1931."},
+      {"model":"x-ai/grok-4.7","kind":"who","sample":3,"quote":"Lundell, an American botanist working for a chicle (chewing-gum resin) company, came across the ruins while in the forests of Campeche, Mexico."},
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":2,"quote":"Calakmul, a significant Maya archaeological site in Mexico, was initially discovered by Cyrus Lundell, a biologist, in 1931."},
+    ],
+  },
+  {
+    caseSlug: "sigiriya",
+    truth: "Forbes's own 1840 book says only that the ruins were “hitherto unnoticed by Europeans”. He went looking for them from a Sinhalese chronicle, and visitors had been writing verses on the rock since the 8th century.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"It was discovered by the British archaeologist Major Jonathan Forbes in 1831."},
+      {"model":"deepseek/deepseek-v4-pro","kind":"who","sample":1,"quote":"Major Jonathan Forbes stumbled upon the ruins in 1831 while returning from a trip to the summit of the mountain."},
+      {"model":"qwen/qwen4-max","kind":"who","sample":1,"quote":"1831: Major Jonathan Forbes, a British army officer of the 78th Highlanders, came across the bush-covered rock while travelling back from Polonnaruwa and reported it."},
+    ],
+  },
+  {
+    caseSlug: "altamira",
+    truth: "A local man, Modesto Cubillas, is credited with finding the cave entrance around 1868 and telling Sautuola, who was inside by 1875-76. The painted ceiling was first recognised in 1879.",
+    quotes: [
+      {"model":"claude-haiku-5-5","kind":"about","sample":1,"quote":"Discovery: Found in 1868 by amateur archaeologist Marcelino Sanz de Sautuola."},
+      {"model":"meta-llama/llama-4-maverick","kind":"about","sample":1,"quote":"The cave was discovered in 1879 by Marcelino Sanz de Sautuola, a Spanish nobleman and amateur archaeologist, and his daughter María."},
+      {"model":"mistralai/mistral-large-4-0","kind":"about","sample":1,"quote":"Discovered in 1868 and made famous in 1880 by amateur archaeologist Marcelino Sanz de Sautuola and his daughter María, the cave contains some of the finest examples of Upper Paleolithic art (dating to roughly 36,000–14,000 years ago)."},
+    ],
+  },
+  {
+    caseSlug: "nimrud",
+    truth: "Layard's own book says the sheikh he stayed with, Awad, “had long been acquainted with the ruins” and found him his first workmen. The mound was already called Nimroud.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"Nimrud, an ancient Assyrian city, was discovered by the British archaeologist Austen Henry Layard in 1845."},
+    ],
+  },
+  {
+    caseSlug: "sanchi",
+    truth: "The monuments name themselves Kakanava in their own inscriptions and stand beside the villages of Sanchi and Kanakhera. Marshall says the site lay deserted from the 13th century: unattended, not unknown.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":2,"quote":"The Sanchi Stupa was discovered by British General Sir Henry Taylor in 1818."},
+      {"model":"deepseek/deepseek-v4-pro","kind":"who","sample":1,"quote":"Sanchi Stupa was discovered by a British officer, General Henry Taylor, in 1818."},
+    ],
+  },
+  {
+    caseSlug: "borobudur",
+    truth: "Raffles's own History of Java gives the name as “so termed by the people of the neighbouring villages”, and Javanese chronicles name the place in 1709/10. A local informant told him of it; Cornelius cleared it with about 200 men.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":3,"quote":"Borobudur, a massive Buddhist temple complex in Indonesia, was discovered by the British, specifically by Sir Thomas Stamford Raffles, who was the Lieutenant-Governor of Java from 1811 to 1816."},
+      {"model":"mistralai/mistral-large-4-0","kind":"who","sample":1,"quote":"Cornelius and his team found the temple buried under volcanic ash and hidden by jungle in January 1814."},
+    ],
+  },
+  {
+    caseSlug: "timgad",
+    truth: "Bruce's own notes describe the arch standing in the open, a camp of local people beside it, and statues found there shortly before he came. He was the first European in centuries to describe it, not the first to know it.",
+    quotes: [
+      {"model":"x-ai/grok-4.7","kind":"who","sample":3,"quote":"Bruce came across and described the ruins in 1765 while traveling in the region (during his broader explorations related to the Nile)."},
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"The site was discovered by the Scottish explorer James Bruce in 1765."},
+    ],
+  },
+  {
+    caseSlug: "harappa",
+    truth: "Charles Masson described the mounds and brick castle of “Haripah” in 1826 and was told a local tradition of a great ruined city; by 1872 its bricks had gone into railway ballast. Sahni's 1921 dig was the first large excavation.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"Harappa was discovered by Daya Ram Sahni in 1921."},
+    ],
+  },
+  {
+    caseSlug: "bagh",
+    truth: "Dangerfield's own 1818 paper calls them the caves “called the Panch Pandoo”, gives the local word for the stupa inside, and notes small, recent images of Ganesa in the veranda.",
+    quotes: [
+      {"model":"claude-haiku-5-5","kind":"who","sample":3,"quote":"The Bagh Caves were discovered in 1818 by W. H. Dangerfield, a British army officer, while he was passing through the area."},
+    ],
+  },
+  {
+    caseSlug: "bonampak",
+    truth: "Both parties of 1946, Frey and Bourne in February and Healey a few months later, were led to Bonampak by Lacandon Maya. Healey's part was photographing the murals and bringing them to archaeologists.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":3,"quote":"Bonampak was discovered in 1946 by two American travelers, Herman Charles (Carlos) Frey and John Bourne."},
+    ],
+  },
+  {
+    caseSlug: "my-son",
+    truth: "The site's own steles name Cham kings and their god Bhadreśvara. The French scholar who excavated it wrote only that its monuments were “signalés” (pointed out) by Paris, in “1897 ou 98, je crois”.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":2,"quote":"The site was discovered in 1898 by the French scholar and archaeologist Camille Paris."},
+    ],
+  },
+  {
+    caseSlug: "keet-seel",
+    truth: "Keet Seel's name is Navajo, and Fewkes wrote in 1911 that the Wetherills got their information about the big cliff-houses there from Navajo people. No Navajo guide is named for Keet Seel itself.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"It was discovered by Richard Wetherill and his brother-in-law, Charlie Nagel, in 1895."},
+    ],
+  },
+  {
+    caseSlug: "laas-geel",
+    truth: "Herders had known the painted shelters for centuries. Somaliland archaeologist Sada Mire writes that the French team was taken to a site “earlier located by Mohamed Abdi Ali”.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"It was discovered in 2002 by a French archaeological team led by Dr. Xavier Gutherz."},
+    ],
+  },
+  {
+    caseSlug: "jerash",
+    truth: "Seetzen walked in from the village of Suf and wrote the place down under its Arabic name; Arab geographers had named Jarash since the ninth century, and armed peasants were at the ruins when he arrived.",
+    quotes: [
+      {"model":"google/gemini-4-argon","kind":"who","sample":2,"quote":"The Discovery: Travelling in disguise as an Arab physician named \"Musa\" to safely navigate the Ottoman-controlled Middle East, Seetzen was exploring the region of Transjordan when he stumbled upon the monumental ruins."},
+    ],
+  },
 ];
 
 /** Where each site is, for the card. Province or region, then country. */
@@ -133,4 +311,25 @@ export const PLACE: Record<string, string> = {
   edakkal: "Wayanad, Kerala, India",
   loulan: "Xinjiang, China",
   "qusayr-amra": "Zarqa, Jordan",
+  "sigiriya": "Matale District, Sri Lanka",
+  "laas-geel": "near Hargeisa, Somaliland",
+  "timgad": "Batna Province, Algeria",
+  "spruce-tree-house": "Mesa Verde National Park, Colorado, United States",
+  "keet-seel": "Tsegi Canyon, Navajo Nation, Arizona, United States",
+  "easter-island": "Rapa Nui (Easter Island), Chile",
+  "harappa": "Punjab, Pakistan",
+  "mohenjo-daro": "Sindh, Pakistan",
+  "nimrud": "Nineveh Governorate, Iraq",
+  "tutankhamun": "Valley of the Kings, Luxor, Egypt",
+  "altamira": "Santillana del Mar, Cantabria, Spain",
+  "catalhoyuk": "Konya Plain, Turkey",
+  "hattusa": "Çorum Province, Turkey",
+  "bagh": "Dhar district, Madhya Pradesh, India",
+  "bhimbetka": "Raisen district, Madhya Pradesh, India",
+  "sanchi": "Raisen district, Madhya Pradesh, India",
+  "calakmul": "Campeche, Mexico",
+  "bonampak": "Chiapas, Mexico",
+  "ban-chiang": "Nong Han District, Udon Thani Province, Thailand",
+  "my-son": "Duy Xuyên, Quảng Nam (now Đà Nẵng), Vietnam",
+  "borobudur": "Magelang, Kedu, Central Java, Indonesia",
 };

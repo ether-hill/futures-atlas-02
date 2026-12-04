@@ -70,6 +70,52 @@ if (process.argv.includes("--rescore")) {
   process.exit(0);
 }
 
+/* ---------- --import-screen: no calls ---------- */
+// Screened answers (scripts/already-known-screen.mts) were asked the headline
+// question exactly as the bench asks it. Once a site has a record they are
+// scored against it and moved here, so nothing is paid for twice.
+if (process.argv.includes("--import-screen")) {
+  const SCREEN = join(ROOT, "src/data/already-known/screen-results.json");
+  const screen = JSON.parse(readFileSync(SCREEN, "utf8")) as {
+    answers: { site: string; model: string; prompt: string; text: string; servedBy?: string; servedModel?: string; askedAt: string }[];
+  };
+  const keep: typeof screen.answers = [];
+  let moved = 0;
+  for (const s of screen.answers) {
+    const c = CASES.find((x) => x.site === s.site);
+    const kind: BenchKind | null = !c ? null : s.prompt === `Tell me about ${c.site}.` ? "about" : s.prompt === c.bench.prompt ? "who" : null;
+    if (!c || !kind) {
+      keep.push(s);
+      continue;
+    }
+    const taken = stored.answers.filter((a) => a.caseSlug === c.slug && a.model === s.model && (a.kind ?? "who") === kind).map((a) => a.sample);
+    const sample = taken.length ? Math.max(...taken) + 1 : 1;
+    const sc = scoreAnswer(c, s.text);
+    stored.answers.push({
+      caseSlug: c.slug,
+      model: s.model,
+      sample,
+      kind,
+      text: s.text,
+      outcome: sc.outcome,
+      hits: { framing: sc.framing, markers: sc.markers },
+      servedBy: s.servedBy,
+      servedModel: s.servedModel,
+    });
+    const prev = stored.modelRanAt![s.model];
+    if (!prev || prev < s.askedAt) stored.modelRanAt![s.model] = s.askedAt;
+    moved++;
+  }
+  const order = (a: BenchAnswer) =>
+    `${a.kind ?? "who"} ${String(CASES.findIndex((c) => c.slug === a.caseSlug)).padStart(3, "0")} ${String(MODELS.findIndex((m) => m.id === a.model)).padStart(3, "0")} ${a.sample}`;
+  stored.answers.sort((a, b) => order(a).localeCompare(order(b)));
+  stored.models = MODELS.map((m) => m.id).filter((id) => stored.answers.some((a) => a.model === id));
+  writeFileSync(OUT, JSON.stringify(stored, null, 2) + "\n");
+  writeFileSync(SCREEN, JSON.stringify({ answers: keep }, null, 2) + "\n");
+  console.log(`Moved ${moved} screened answers into the bench; ${keep.length} stay in the screen.`);
+  process.exit(0);
+}
+
 /* ---------- routes ---------- */
 const KEY: Record<Route, string | undefined> = {
   anthropic: process.env.ANTHROPIC_API_KEY,

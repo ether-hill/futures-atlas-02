@@ -168,6 +168,278 @@ export const PHOTOS: Record<string, Photo> = {
     license: "Public domain",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Alphons_Leopold_Mielich_-_Das_W%C3%BCstenschloss_Qusair_'Amra_-_3640_-_Kunsthistorisches_Museum.jpg",
   },
+
+  "sigiriya": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Sigiriya_rock_from_a_distance.jpg/960px-Sigiriya_rock_from_a_distance.jpg",
+    "width": 4000,
+    "height": 3000,
+    "alt": "A tall pale rock with a flat, tree-covered top rising above forest, seen across open grass under a blue sky",
+    "caption": "Sigiriya rock seen from a distance across open ground.",
+    "credit": "Yourusernamewillbepublic2",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_rock_from_a_distance.jpg"
+  },
+
+  "laas-geel": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Laas_Geel%2C_2024.jpg/960px-Laas_Geel%2C_2024.jpg",
+    "width": 7952,
+    "height": 5304,
+    "alt": "The curved underside of a granite overhang covered in faded painted figures in red, white and grey, including animals with long curved horns",
+    "caption": "Rock paintings at Laas Geel, Somaliland (Commons file dated 2024).",
+    "credit": "Mheidegger",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laas_Geel,_2024.jpg"
+  },
+
+  "timgad": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Timgad_%2815847441606%29.jpg/960px-Timgad_%2815847441606%29.jpg",
+    "width": 4725,
+    "height": 3140,
+    "alt": "A paved Roman street lined with broken stone columns leading to a standing triple-arched gateway under a blue sky with distant hills",
+    "caption": "A paved street and the triumphal arch at Timgad, Algeria.",
+    "credit": "Dan Sloan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Timgad_(15847441606).jpg"
+  },
+
+  "spruce-tree-house": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Spruce_Tree_House_from_Spruce_Tree_Point%2C_Mesa_Verde_National_Park%2C_Mancos%2C_CO_-_28221009938.jpg/960px-Spruce_Tree_House_from_Spruce_Tree_Point%2C_Mesa_Verde_National_Park%2C_Mancos%2C_CO_-_28221009938.jpg",
+    "width": 3264,
+    "height": 2448,
+    "alt": "A cliff dwelling of small stone rooms and towers tucked under a wide sandstone overhang, seen across a wooded canyon from the rim",
+    "caption": "Spruce Tree House seen from Spruce Tree Point, Mesa Verde National Park, Colorado.",
+    "credit": "w_lemay",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spruce_Tree_House_from_Spruce_Tree_Point,_Mesa_Verde_National_Park,_Mancos,_CO_-_28221009938.jpg"
+  },
+
+  "keet-seel": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Keet_Seel_Village.jpg/960px-Keet_Seel_Village.jpg",
+    "width": 4038,
+    "height": 2692,
+    "alt": "A huge red sandstone alcove with a long low row of stone rooms along its foot, blue sky above and shrubs on the slope below",
+    "caption": "The Keet Seel ruin within Navajo National Monument, Arizona.",
+    "credit": "PatrickRapps",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keet_Seel_Village.jpg"
+  },
+
+  "easter-island": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ahu_Tongariki.jpg/960px-Ahu_Tongariki.jpg",
+    "width": 3008,
+    "height": 2000,
+    "alt": "Six weathered stone moai standing in a row on a stone platform against a blue sky with clouds, one wearing a red stone topknot, with round beach stones in the foreground",
+    "caption": "Six of the fifteen moai of Ahu Tongariki, Easter Island.",
+    "credit": "Rivi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ahu_Tongariki.jpg"
+  },
+
+  "harappa": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Harappa_Ruins_-_VI_-_Mounds.jpg/960px-Harappa_Ruins_-_VI_-_Mounds.jpg",
+    "width": 3072,
+    "height": 1729,
+    "alt": "Excavated low brick walls and foundations in a pale sandy hollow, with a high bank of earth behind them and trees on the horizon",
+    "caption": "Excavated brick structures and mounds at Harappa, Punjab, Pakistan, photographed 11 September 2014.",
+    "credit": "Hassan Nasir",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappa_Ruins_-_VI_-_Mounds.jpg"
+  },
+
+  "mohenjo-daro": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Mohenjodaro_-_view_of_the_stupa_mound.JPG/960px-Mohenjodaro_-_view_of_the_stupa_mound.JPG",
+    "width": 3648,
+    "height": 2736,
+    "alt": "Brick walls and foundations of excavated streets in the foreground, rising to a mound at the back crowned by a round brick drum, under a hazy sky",
+    "caption": "The ruins of Mohenjo-daro with the Buddhist stupa on the citadel mound in the background, March 2014.",
+    "credit": "Saqib Qayyum",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_the_stupa_mound.JPG"
+  },
+
+  "nimrud": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Iraq%3B_Nimrud_-_Assyria%2C_Lamassu%27s_Guarding_Palace_Entrance.jpg",
+    "width": 792,
+    "height": 510,
+    "alt": "A winged human-headed bull in profile on the right, and two standing figures in relief flanking a doorway with a modern concrete arch, at an excavated palace entrance",
+    "caption": "Lamassu guardian figures at the North-West Palace of Ashurnasirpal II, Nimrud, photographed 8 August 2007, before the site's destruction in 2015.",
+    "credit": "M.chohan",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iraq;_Nimrud_-_Assyria,_Lamassu's_Guarding_Palace_Entrance.jpg"
+  },
+
+  "nimrud-bull": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Procession_of_the_bull_beneath_the_mound_of_Nimrud.jpeg",
+    "width": 909,
+    "height": 438,
+    "alt": "Lithograph: a crowd of workmen hauling a large sculpture on a wheeled cart across a plain, with a steep mound behind them and robed onlookers in the foreground",
+    "caption": "\"Procession of the bull beneath the mound of Nimrud\": frontispiece of Layard's Nineveh and its Remains, 1849, showing the transport of a lamassu.",
+    "credit": "Austen Henry Layard (frontispiece, 1849); uploaded to Commons by User:oncenawhile",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Procession_of_the_bull_beneath_the_mound_of_Nimrud.jpeg"
+  },
+
+  "tutankhamun": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tourists_outside_Tutankhamun%27s_tomb%2C_February_1923.jpg/960px-Tourists_outside_Tutankhamun%27s_tomb%2C_February_1923.jpg",
+    "width": 3072,
+    "height": 2306,
+    "alt": "Crowds of men and women in hats and fezzes stand along a dry-stone retaining wall around a pit, with a tent behind them and a few people seated on chairs in the pit",
+    "caption": "Visitors around the retaining wall of the pit holding the entrance to KV62 in late February 1923, when the tomb was first opened for public viewing. From a May 1923 National Geographic article.",
+    "credit": "Maynard Owen Williams, National Geographic, May 1923",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tourists_outside_Tutankhamun%27s_tomb,_February_1923.jpg"
+  },
+
+  "altamira": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Entrada_cueva_altamira.jpg/960px-Entrada_cueva_altamira.jpg",
+    "width": 1200,
+    "height": 900,
+    "alt": "A grassy slope with young trees in the foreground and a stand of taller trees and bushes behind, with a farmhouse roof at the right",
+    "caption": "The grounds at Altamira, Cantabria, August 2009. The file description says the cave entrance lies among the trees and bushes in the background.",
+    "credit": "jofial",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrada_cueva_altamira.jpg"
+  },
+
+  "catalhoyuk": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%C3%87atalh%C3%B6y%C3%BCk%2C_7400_BC%2C_Konya%2C_Turkey_-_UNESCO_World_Heritage_Site%2C_08.jpg/960px-%C3%87atalh%C3%B6y%C3%BCk%2C_7400_BC%2C_Konya%2C_Turkey_-_UNESCO_World_Heritage_Site%2C_08.jpg",
+    "width": 3648,
+    "height": 1680,
+    "alt": "Excavated mud-brick walls and rooms seen from above, under a pale steel-framed roof, with a group of visitors standing on a walkway at the back",
+    "caption": "Excavated mud-brick buildings at Çatalhöyük under the site's protective roof, November 2019.",
+    "credit": "Murat Özsoy 1958",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Çatalhöyük,_7400_BC,_Konya,_Turkey_-_UNESCO_World_Heritage_Site,_08.jpg"
+  },
+
+  "hattusa": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Reconstructed_City_Wall%2C_Hattusa%2C_Bo%C4%9Fazkale%2C_%C3%87orum%2C_Turkey_01.jpg/960px-Reconstructed_City_Wall%2C_Hattusa%2C_Bo%C4%9Fazkale%2C_%C3%87orum%2C_Turkey_01.jpg",
+    "width": 3648,
+    "height": 2736,
+    "alt": "A reconstructed mud-brick city wall with battlements and two towers on a grassy rise, a gravel road in front and a signpost pointing to Yazılıkaya and Boğazkale",
+    "caption": "The reconstructed section of the Hittite city wall at Hattusa, with a signpost to Yazılıkaya and Boğazkale in front, March 2013.",
+    "credit": "Murat Özsoy 1958",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reconstructed_City_Wall,_Hattusa,_Boğazkale,_Çorum,_Turkey_01.jpg"
+  },
+
+  "bagh": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Bagh_caves_from_outside.jpg/960px-Bagh_caves_from_outside.jpg",
+    "width": 6016,
+    "height": 4016,
+    "alt": "A long red sandstone cliff overhang above a row of rock-cut cave fronts, with square doorways, a window, carved pilasters and low rock-cut blocks on the ground in front",
+    "caption": "The rock-cut cave fronts at Bagh, Dhar district, Madhya Pradesh.",
+    "credit": "Abhinandan Shukla",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagh_caves_from_outside.jpg"
+  },
+
+  "bhimbetka": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bhimbetka_rock_caves.jpg/960px-Bhimbetka_rock_caves.jpg",
+    "width": 3968,
+    "height": 2976,
+    "alt": "Black and white view from inside a sandstone rock shelter, with smooth overhanging walls either side and a person silhouetted at the opening against trees",
+    "caption": "A sandstone rock shelter at the Bhimbetka site, Raisen district, Madhya Pradesh.",
+    "credit": "Nupur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhimbetka_rock_caves.jpg"
+  },
+
+  "sanchi": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Stupa_1%2C_Sanchi_02.jpg/960px-Stupa_1%2C_Sanchi_02.jpg",
+    "width": 4953,
+    "height": 3302,
+    "alt": "A large rounded brick-and-stone dome with a railed square platform and parasol finial on top, seen through the carved crossbars of a gateway, with a paved path in front and a tree to the left",
+    "caption": "Stupa 1 (the Great Stupa) at Sanchi, seen through its west gateway, as restored in the early 20th century.",
+    "credit": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stupa_1,_Sanchi_02.jpg"
+  },
+
+  "calakmul": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Calakmul%2C_Structure_II_%2814386305393%29.jpg/960px-Calakmul%2C_Structure_II_%2814386305393%29.jpg",
+    "width": 5184,
+    "height": 3456,
+    "alt": "A tall stepped stone pyramid under a pale sky, with a row of stone stelae at its foot and trees to either side",
+    "caption": "Structure II at Calakmul, Campeche, May 2013.",
+    "credit": "Arian Zwegers",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calakmul,_Structure_II_(14386305393).jpg"
+  },
+
+  "bonampak": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Bonampak_2009_02.jpg/960px-Bonampak_2009_02.jpg",
+    "width": 2048,
+    "height": 1536,
+    "alt": "Moss-covered stone steps in the foreground, a carved stela on a platform and a thatched shelter beyond, among tall forest",
+    "caption": "Steps, a stela and a thatched shelter at the Bonampak ruins, Chiapas, July 2009.",
+    "credit": "Joaquin Bravo Contreras",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bonampak_2009_02.jpg"
+  },
+
+  "ban-chiang": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ban_Chiang_excavations.jpg/960px-Ban_Chiang_excavations.jpg",
+    "width": 2362,
+    "height": 1257,
+    "alt": "Painted red-on-buff pots of several shapes standing and lying on raised blocks of earth in an excavation pit, some broken, with spiral designs visible on the nearest jars",
+    "caption": "Painted pottery in an excavation pit at the Ban Chiang archaeological site, Udon Thani, Thailand, April 2009.",
+    "credit": "Steve from Bangkok, Thailand",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ban_Chiang_excavations.jpg"
+  },
+
+  "my-son": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/My_Son_Sanctuary_-_MySon10260.jpg/960px-My_Son_Sanctuary_-_MySon10260.jpg",
+    "width": 4765,
+    "height": 3408,
+    "alt": "Ruined brick Cham temple towers with weathered upper tiers, green vegetation growing from the walls, set against a forested mountain under cloud",
+    "caption": "Ruined Cham temple towers of Group B at My Son Sanctuary beneath Hon Quap mountain.",
+    "credit": "lumoplank",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_-_MySon10260.jpg"
+  },
+
+  "my-son-stele": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Ancient_Writings_%28148483745%29.jpeg/960px-Ancient_Writings_%28148483745%29.jpeg",
+    "width": 2048,
+    "height": 1365,
+    "alt": "The rounded top of a dark stone stele covered in lines of carved Cham script, with trees and visitors blurred behind",
+    "caption": "A stele with a Cham inscription at Mỹ Sơn. The Commons file page places it at My Son and in the category of Cham inscriptions in Vietnam; it does not say which stele.",
+    "credit": "Alexandre Ultré",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Writings_(148483745).jpeg"
+  },
+
+  "borobudur": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Borobudur-Nothwest-view.jpg/960px-Borobudur-Nothwest-view.jpg",
+    "width": 2816,
+    "height": 1108,
+    "alt": "Wide view of the stepped stone monument of Borobudur from the northwest, with its terraces and bell-shaped stupas, a central dome on top, visitors on the lawn and trees at either side under a blue sky",
+    "caption": "Borobudur temple viewed from the northwest plateau, Central Java.",
+    "credit": "Gunawan Kartapranata",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg"
+  },
 };
 
 export function srcFor(p: Photo, w: 500 | 960 | 1280 | 1920): string {

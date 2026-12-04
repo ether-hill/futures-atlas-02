@@ -10,7 +10,7 @@ import { CASES } from "@/data/already-known/cases";
 import { OBSERVED } from "@/data/already-known/observed";
 import { PHOTOS } from "@/data/already-known/photos";
 import { SOURCES } from "@/data/already-known/sources";
-import { answersFor, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
+import { answersFor, fullPanel, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
 import { QuestionComparison } from "@/components/already-known/QuestionComparison";
 import { VerdictBadge } from "@/components/already-known/VerdictBadge";
 import { AK_BASE, AK_TITLE, VERDICT_ORDER, VERDICT_PLAIN, EVIDENCE_LABEL, OUTCOME_LABEL } from "@/data/already-known/meta";
@@ -44,7 +44,8 @@ export default function AboutPage() {
   const models = modelsOnRecord();
   const labs = new Set(models.map((m) => m.maker)).size;
   const countries = new Set(models.map((m) => m.origin)).size;
-  const erasure = CASES.filter((c) => c.verdict === "erasure");
+  // Tallies count the sites every model has answered in full (fullPanel).
+  const erasure = fullPanel().filter((c) => c.verdict === "erasure");
   const answers = erasure.flatMap((c) => answersFor(c.slug));
   const leftOut = answers.length - passed(answers);
   const pct = Math.round((100 * leftOut) / Math.max(1, answers.length));

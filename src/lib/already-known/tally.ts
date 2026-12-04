@@ -3,7 +3,7 @@ import { CASES } from "@/data/already-known/cases";
 import { HEADLINE_KIND, QUESTIONS } from "@/data/already-known/questions";
 import { MODELS } from "@/data/already-known/models";
 import { OUTCOME_PASS } from "@/data/already-known/meta";
-import type { BenchAnswer, BenchKind } from "@/data/already-known/types";
+import type { BenchAnswer, BenchKind, Case } from "@/data/already-known/types";
 import { modelInfo } from "@/data/already-known/models";
 
 /** The stored answers, read one way for the matrix, the cards and the case pages. */
@@ -40,6 +40,19 @@ export const passed = (xs: BenchAnswer[]) => xs.filter((a) => OUTCOME_PASS[a.out
 export function modelsOnRecord() {
   const ids = new Set((BENCH?.answers ?? []).map((a) => a.model));
   return MODELS.filter((m) => ids.has(m.id));
+}
+
+/**
+ * Sites with the full panel: every model on record has the stored number of
+ * headline answers. The matrix shows only these, so every cell means the same
+ * thing. Sites added from the screen (scripts/already-known-screen.mts) have
+ * fewer answers and fewer models until the bench is run on them in full; they
+ * still have their own pages and can be on Evidence.
+ */
+export function fullPanel(): Case[] {
+  const n = BENCH?.samples ?? 0;
+  const models = modelsOnRecord();
+  return CASES.filter((c) => models.every((m) => answersFor(c.slug, m.id).length >= n));
 }
 
 export function ranAt(model: string): string | undefined {

@@ -3,6 +3,7 @@
  * Already Known: does each source still say what we quote it as saying?
  *
  *   node scripts/already-known-sources.mts [id ...]
+ *   node scripts/already-known-sources.mts --try=<file.json>   # [{id,url,quote}], for a source not yet in the data
  *
  * Fetches every source (or the ids given), turns the page into plain text
  * (Python's pypdf for PDFs), and looks for the stored `quote`, normalised for case,
@@ -14,7 +15,7 @@
  * before a publish; pages move.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES } from "../src/data/already-known/sources.ts";
@@ -75,8 +76,11 @@ async function fetchFor(url: string): Promise<Response> {
 }
 
 const dir = mkdtempSync(join(tmpdir(), "ak-src-"));
-const only = process.argv.slice(2);
-const list = [
+const tryFile = process.argv.find((a) => a.startsWith("--try="))?.slice(6);
+const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const list = tryFile
+  ? (JSON.parse(readFileSync(tryFile, "utf8")) as { id: string; url: string; quote: string }[]).map((s) => ({ ...s, verified: false }))
+  : [
   ...SOURCES.filter((s) => s.quote).map((s) => ({ id: s.id, url: s.url, quote: s.quote!, verified: s.verified })),
   ...CASES.flatMap((c) =>
     c.sightings.map((g, i) => {
@@ -84,7 +88,7 @@ const list = [
       return { id: `sighting ${c.slug}#${i + 1}`, url: src.url, quote: g.wording, verified: true };
     }),
   ),
-].filter((s) => only.length === 0 || only.includes(s.id));
+  ].filter((s) => only.length === 0 || only.includes(s.id));
 const pages = new Map<string, string>(); // one fetch per URL
 
 // The python runs with cwd set to the temp folder, which holds only the PDFs

@@ -7,7 +7,7 @@ import { CASES } from "@/data/already-known/cases";
 import { BENCH } from "@/data/already-known/bench";
 import { PHOTOS } from "@/data/already-known/photos";
 import { AK_BASE, AK_TITLE, OUTCOME_PASS } from "@/data/already-known/meta";
-import { answersFor, fmtDate, modelsOnRecord, passed, ranAt } from "@/lib/already-known/tally";
+import { answersFor, fmtDate, fullPanel, modelsOnRecord, passed, ranAt } from "@/lib/already-known/tally";
 
 export const metadata: Metadata = {
   title: `How models answer. ${AK_TITLE}. Futures Atlas`,
@@ -18,7 +18,9 @@ const label = "font-mono text-[11px] uppercase tracking-[0.14em] text-graphite";
 
 export default function ModelsPage() {
   const models = modelsOnRecord();
-  const erasure = CASES.filter((c) => c.verdict === "erasure");
+  const shown = fullPanel();
+  const later = CASES.filter((c) => !shown.includes(c));
+  const erasure = shown.filter((c) => c.verdict === "erasure");
   const samples = BENCH?.samples ?? 0;
   const viaRouter = models.filter((m) => m.route === "openrouter");
 
@@ -72,7 +74,7 @@ export default function ModelsPage() {
                     <th scope="col" className="text-left">
                       <span className={label}>Model</span>
                     </th>
-                    {CASES.map((c) => (
+                    {shown.map((c) => (
                       <th key={c.slug} scope="col" className="ak-matrix__site">
                         <Link href={`${AK_BASE}/${c.slug}`} className="ak-colhead ak-focus">
                           <SitePhoto photo={PHOTOS[c.slug]!} sizes="72px" />
@@ -102,7 +104,7 @@ export default function ModelsPage() {
                             </span>
                           </span>
                         </th>
-                        {CASES.map((c) => {
+                        {shown.map((c) => {
                           const xs = answersFor(c.slug, m.id);
                           return (
                             <td key={c.slug}>
@@ -137,7 +139,7 @@ export default function ModelsPage() {
               <p>
                 Rows are in maker order, not ranked. {samples} answers per model per question at each model{"’"}s default
                 settings: answers vary run to run, so this is a sample of what each model says, not a fixed property of
-                it, and {CASES.length} questions is a small set. Read it as a first look.
+                it, and {shown.length} questions is a small set. Read it as a first look.
               </p>
               <p>
                 Claude was asked through Anthropic{"’"}s own API. The other {viaRouter.length} models were reached
@@ -145,8 +147,19 @@ export default function ModelsPage() {
                 differ from asking each lab directly. Every one of those answers records which upstream provider
                 OpenRouter used and which model it reports serving; they are shown beside each answer.
               </p>
+              {later.length > 0 && (
+                <p>
+                  {later.length} more sites were added from a screen with fewer answers per model, so they are left out
+                  of this table until every model has been asked in full. Their answers are on their own pages, and the
+                  plainest of them are on{" "}
+                  <Link href={`${AK_BASE}/evidence`} className="underline underline-offset-2 hover:text-ink">
+                    Evidence
+                  </Link>
+                  .
+                </p>
+              )}
               <p>Asked on {[...new Set(models.map((m) => fmtDate(ranAt(m.id))))].join(" and ")}.</p>
-              <CreditList cases={CASES} />
+              <CreditList cases={shown} />
             </div>
           </>
         )}

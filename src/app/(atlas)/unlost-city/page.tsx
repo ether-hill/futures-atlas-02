@@ -9,7 +9,7 @@ import { CASES } from "@/data/already-known/cases";
 import { OBSERVED } from "@/data/already-known/observed";
 import { PHOTOS } from "@/data/already-known/photos";
 import { AK_BASE, AK_TAGLINE, AK_TITLE, EVIDENCE_LABEL, shortSite } from "@/data/already-known/meta";
-import { answersFor, heardFor, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
+import { answersFor, fullPanel, heardFor, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
 import type { EvidenceKind } from "@/data/already-known/types";
 
 export const metadata: Metadata = {
@@ -41,7 +41,8 @@ const eyebrow = "font-mono text-[11px] uppercase tracking-[0.16em] text-accent";
 
 export default function UnlostCityHome() {
   const models = modelsOnRecord();
-  const erasure = CASES.filter((c) => c.verdict === "erasure");
+  // Tallies count the sites every model has answered in full (fullPanel).
+  const erasure = fullPanel().filter((c) => c.verdict === "erasure");
   const erasureAnswers = erasure.flatMap((c) => answersFor(c.slug));
   const repeated = erasureAnswers.length - passed(erasureAnswers);
   const { shown, left } = chartSites();
