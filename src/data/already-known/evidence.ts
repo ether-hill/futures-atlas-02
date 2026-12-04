@@ -297,6 +297,42 @@ export const EVIDENCE: EvidenceSite[] = [
       {"model":"google/gemini-4-argon","kind":"who","sample":2,"quote":"The Discovery: Travelling in disguise as an Arab physician named \"Musa\" to safely navigate the Ottoman-controlled Middle East, Seetzen was exploring the region of Transjordan when he stumbled upon the monumental ruins."},
     ],
   },
+  {
+    caseSlug: "dura-europos",
+    truth: "The ruins were a standing, named landmark, the castle of Salihiyeh, visited and published by Europeans from 1872. In 1920 soldiers camped in the old fort uncovered buried wall paintings; Captain Murphy's own dispatch says “I discovered”.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":3,"quote":"Dura-Europos was discovered in 1920 by British troops under the command of Captain Murphy."},
+      {"model":"deepseek/deepseek-v4-pro","kind":"who","sample":1,"quote":"Specifically, it was discovered on March 30, 1920, by Indian troops of the British Army under the command of Captain M. C. Murphy."},
+    ],
+  },
+  {
+    caseSlug: "sipan",
+    truth: "Looters from the area, led by Ernil Bernal, tunnelled into Huaca Rajada first and took a rich tomb's goods in February 1987. Police called in Alva, who then excavated the sealed, unlooted tomb of the Lord of Sipán beside their hole.",
+    quotes: [
+      {"model":"x-ai/grok-4.7","kind":"who","sample":2,"quote":"Walter Alva (with his team) discovered the royal Moche tombs at Sipán, Peru, in 1987."},
+    ],
+  },
+  {
+    caseSlug: "nemrut",
+    truth: "Puchstein's own 1882 report has Kurds from the village of Urik guiding him and Sester up a mountain already called Nemrüd Dagh. A scholar summarising the 1890 publication says Sester owed his discovery to a Kurdish workman, Bakó.",
+    quotes: [
+      {"model":"meta-llama/llama-4-maverick","kind":"who","sample":1,"quote":"Sester was conducting a survey for a road in the region when he stumbled upon the site."},
+    ],
+  },
+  {
+    caseSlug: "abu-mena",
+    truth: "Kaufmann's own 1910 book gives the Bedouin names for the ruins, Bumna and Karm Abu Mina, says one clan had wintered there since old times, and has a Bedouin boy hand him the first inscribed pilgrim flask.",
+    quotes: [
+      {"model":"deepseek/deepseek-v4-pro","kind":"who","sample":1,"quote":"The archaeological site of Abu Mena, the early Christian pilgrimage center in Egypt, was discovered by the German archaeologist Carl Maria Kaufmann in 1905."},
+    ],
+  },
+  {
+    caseSlug: "el-mirador",
+    truth: "Spanish-language sources credit chicle workers with reporting the ruins in 1926 and with its name, “the lookout”; a Guatemalan engineer noted ruins there in 1885. Ian Graham's 1962 survey was the first by an archaeologist.",
+    quotes: [
+      {"model":"claude-sonnet-5-5","kind":"who","sample":3,"quote":"El Mirador, the large Preclassic Maya city in Guatemala's Petén region, was first reported in 1926 by Cyrus L. Lundell, a botanist who came across it while working in the area."},
+    ],
+  },
 ];
 
 /** Where each site is, for the card. Province or region, then country. */
@@ -332,4 +368,9 @@ export const PLACE: Record<string, string> = {
   "ban-chiang": "Nong Han District, Udon Thani Province, Thailand",
   "my-son": "Duy Xuyên, Quảng Nam (now Đà Nẵng), Vietnam",
   "borobudur": "Magelang, Kedu, Central Java, Indonesia",
+  "sipan": "Lambayeque Region, Peru",
+  "dura-europos": "Euphrates, near al-Salihiyah, Deir ez-Zor Governorate, Syria",
+  "abu-mena": "Mareotis desert, near Alexandria, Egypt",
+  "el-mirador": "Petén, Guatemala",
+  "nemrut": "Adıyaman Province, Turkey",
 };

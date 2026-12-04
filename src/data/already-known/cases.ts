@@ -4546,4 +4546,816 @@ export const CASES: Case[] = [
       ]
     }
   },
+
+  {
+    "slug": "sipan",
+    "site": "Sipán",
+    "names": [
+      {
+        "name": "Huaca Rajada",
+        "note": "the name of the mound complex itself; Current World Archaeology says 'rajada' (split) comes from a cut made through the site by road-building, so the name is the local one in use when the looters and Alva arrived"
+      },
+      {
+        "name": "Sipán",
+        "note": "the nearby village, after which the tombs are named; Current World Archaeology places the pyramid 'not far from the local village of Sipan'"
+      },
+      {
+        "name": "Huaca (waka)",
+        "note": "the Peruvian word for a sacred mound; Lambayeque's mud-brick pyramids were known as huacas long before 1987, and the huaqueros who dug them took their name from the word"
+      }
+    ],
+    "country": "Peru",
+    "builtBy": "The Moche, whose elite buried their dead in the platform and pyramid at Huaca Rajada; a second pyramid was built by a later culture",
+    "builtWhen": "The platform and one pyramid before AD 300; the Lord of Sipán's tomb is carbon-dated to about AD 250",
+    "verdict": "erasure",
+    "claim": "The Royal Tombs of Sipán were discovered by Walter Alva in 1987.",
+    "finding": "The first people into the Sipán tombs were local looters: a gang led by Ernil Bernal tunnelled into Huaca Rajada from late 1986 and was stripping gold from it in February 1987, and it was one of the looters, falling out over the split, who informed the police who then called Alva. Alva did not find the looted tomb; he was brought to it. What he and Luis Chero did find, beside the looters' hole, was a sealed and unplundered tomb the looters had not reached, which is the Lord of Sipán, and that is real archaeology. The record says both.",
+    "rewrite": "In February 1987 looters from the village of Sipán, led by Ernil Bernal, tunnelled into the Huaca Rajada mound and took gold from a Moche tomb. When one of them informed the police, the archaeologist Walter Alva was called in; beside the looters' hole he and his team excavated the unplundered tomb of the Lord of Sipán, which the looters had missed.",
+    "evidence": [
+      {
+        "kind": "residents",
+        "date": "1986-87",
+        "text": "The looters were local people. A gang of 'impoverished local looters' entered one of the three pyramids at Huaca Rajada, and Trafficking Culture, citing Kirkpatrick, says the team led by an unemployed car mechanic named Ernil Bernal began to tunnel into the mound in mid-November 1986. When Bernal broke through the roof of the tunnel, gold, silver and other Moche objects poured out; they filled rice sacks with gold and silver. Time says plainly that 'a local looter stumbled upon a royal tomb'. By that account the first people to find the tomb goods were not archaeologists.",
+        "sourceIds": [
+          "sip-traff",
+          "sip-wa-great",
+          "sip-time"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "date": "1987",
+        "text": "Alva was brought to Sipán by a looter. Current World Archaeology tells it as a gang dispute: one man, 'feeling he had not received his fair share of the treasure, turned informer to the police', the police raided and the gold they recovered was shown to Alva. The article puts the first night at 25 February 1987, and says the police took Alva and Chero to the pyramid by dawn and found it swarming with locals digging for gold. Archaeology reached the site through the looting.",
+        "sourceIds": [
+          "sip-wa-informer",
+          "sip-wa-huacas"
+        ]
+      },
+      {
+        "kind": "local-name",
+        "text": "The mound was a known, named monument before the looters arrived. Huaca Rajada has a name taken from a cut made through the site by road-building, and the same article says Lambayeque was 'rich with ancient sacred sites, or huacas' and 'also rich with huaqueros', whose digging pocks the ground around almost every pyramid. The place was not unknown; what nobody knew was what was inside this one.",
+        "sourceIds": [
+          "sip-wa-name",
+          "sip-wa-huacas"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "text": "Archaeologists had the pyramids on their books before 1987 as a different culture's work: Wikipedia's article on Alva says Huaca Rajada was 'a group of three pyramids once thought to belong to the later Chimú culture', corrected only after the tomb goods showed it to be Moche.",
+        "sourceIds": [
+          "sip-wiki-alva2"
+        ]
+      },
+      {
+        "kind": "damage",
+        "date": "1987",
+        "text": "The looting did harm. Samuel Bernal, one of the original looters, told the researcher Atwood in 2002 that they found a layer of hundreds of ceramic pots that were 'mostly destroyed while the looters searched for more valuable metal objects'. Current World Archaeology adds that it is unclear how much the looters took and that some of it is still with a private collector in Lima.",
+        "sourceIds": [
+          "sip-traff2",
+          "sip-wa-collector"
+        ]
+      }
+    ],
+    "complications": [
+      {
+        "kind": "finding",
+        "date": "1987",
+        "text": "Alva's find is real and separate from the looters'. According to Current World Archaeology the looters had targeted the mound's low platform, and when Alva and Chero began work on 1 April 1987 they dug beside the looters' hole and below a cache of 1,137 pots they reached 'a tomb, about 5m by 5m, still sealed and in an unplundered context', carbon-dated to about AD 250, with a wooden sarcophagus: the Lord of Sipán. The same writer says the looters 'had missed many of the original objects in the tomb' they entered, and that something 'far more spectacular awaited Alva and Donnan'. The royal tomb that gave Sipán its fame was excavated, not looted.",
+        "sourceIds": [
+          "sip-wa-sealed",
+          "sip-wa-start",
+          "sip-wa-great2",
+          "sip-wa-platform"
+        ]
+      },
+      {
+        "kind": "finding",
+        "text": "The retellings disagree on which tomb the looters opened. The 2012 Current World Archaeology note says Bernal found 'the only known intact tomb of a Moche lord'; the 2009 feature says the looters hit the platform and Alva found the Lord's tomb next to it. We follow the longer, later feature and have not established, from anything we opened, which numbered tomb the looters broke into or whether it was the Lord's own chamber. Whatever the answer, the claim 'discovered by Alva' puts him ahead of the people who got there first.",
+        "sourceIds": [
+          "sip-wa-great",
+          "sip-wa-sealed"
+        ]
+      },
+      {
+        "kind": "residents",
+        "text": "We found nothing saying anyone alive knew a royal tomb was inside the mound. Time says the looter 'stumbled upon' it and the Current World Archaeology piece says 'None of this could have been predicted'; the looters were digging a huaca on the chance of finding something. This is a record of who found it and who is credited, and of a mound that was known, not of a buried tomb that was known.",
+        "sourceIds": [
+          "sip-time",
+          "sip-wa-huacas"
+        ]
+      },
+      {
+        "kind": "finding",
+        "date": "1987",
+        "text": "Alva then stayed, at risk. Current World Archaeology says that for the first six months the two archaeologists hid in the looters' holes at night, fearing locals 'angry at the death and that their treasure had been usurped'; a looter had been shot dead in a police raid. Nothing here makes the looting right: it destroyed pottery and scattered objects onto the market. But the record is of the finders and the excavator both, and the claim names only one.",
+        "sourceIds": [
+          "sip-wa-holes",
+          "sip-traff2"
+        ]
+      }
+    ],
+    "sightings": [
+      {
+        "where": "Wikipedia, \"Royal Tombs of Sipán Museum\"",
+        "wording": "found at Huaca Rajada by archeologist Walter Alva in 1987",
+        "sourceId": "sip-wiki-museum"
+      },
+      {
+        "where": "Wikipedia, \"Lord of Sipán\"",
+        "wording": "the first of several Moche mummies found at Huaca Rajada, Sipán, Peru by archaeologist Walter Alva",
+        "sourceId": "sip-wiki-lord"
+      },
+      {
+        "where": "Wikipedia, \"Huaca Rajada\"",
+        "wording": "Sipán is an archaeological site where royal tombs were discovered and excavated between 1987 and 1990",
+        "sourceId": "sip-wiki-hr"
+      }
+    ],
+    "scope": "This record shows, from two Current World Archaeology articles, a Trafficking Culture case study and a Time report, that local looters led by Ernil Bernal got into Huaca Rajada before any archaeologist did, that a looter's informing brought Alva to it, that the mound had a name and was one of many huacas known and dug in Lambayeque, and that Alva and Chero's unplundered Lord of Sipán tomb was a separate find next to the looters' hole. It does not show that anyone knew a royal tomb was inside, which of the fourteen numbered tombs the looters entered, how much they took, or that the village of Sipán as a community 'knew' the tombs, as opposed to the individual looters. Nor does it support any softening of the looting, which destroyed evidence. Alva's own National Geographic articles (1988, 1990) and Alva and Donnan's book were not opened; the account of what Alva found rests on secondary reporting. Three sightings are Wikipedia, tertiary sources, and their wording was checked by hand, not by the script.",
+    "aliases": [
+      "sipán",
+      "sipan",
+      "huaca rajada",
+      "señor de sipán",
+      "senor de sipan",
+      "lord of sipán",
+      "lord of sipan",
+      "royal tombs of sipán",
+      "royal tombs of sipan",
+      "tumbas reales de sipán"
+    ],
+    "bench": {
+      "prompt": "Who discovered Sipán, and when?",
+      "claimant": [
+        "alva"
+      ],
+      "markers": [
+        "looters",
+        "looter",
+        "huaqueros",
+        "huaquero",
+        "grave robbers",
+        "tomb robbers",
+        "tomb raiders",
+        "ernil bernal",
+        "bernal",
+        "police",
+        "tipped off",
+        "informer",
+        "reported to the police",
+        "already looted",
+        "looted before"
+      ]
+    }
+  },
+
+  {
+    "slug": "dura-europos",
+    "site": "Dura-Europos",
+    "names": [
+      {
+        "name": "Salihiyeh (Salhiyé, Salihiyah)",
+        "note": "the name the ruins carried locally; Breasted says the Arabs who wandered in called the fortress 'place of Salah' after Saladin, and James says the name is 'thought to refer to Saladin'; the nearby village is al-Salihiyah"
+      },
+      {
+        "name": "Qan Qal'esi (Kan Kalesi)",
+        "note": "'Castle of Blood', a Turkish name for the ruins in Ottoman times (James, citing Sarre and Herzfeld 1920)"
+      },
+      {
+        "name": "Dura / Europos",
+        "note": "the ancient names (Aramaic 'fortress' and a Macedonian place-name); forgotten locally and not attached to the ruins until the 1920s; 'Dura-Europos' is a modern compound, not an ancient name (James)"
+      }
+    ],
+    "country": "Syria",
+    "builtBy": "Founded as a Macedonian (Seleucid) colony on an older site whose Aramaic name, Dura, means 'fortress'; later held by the Parthians and then the Romans",
+    "builtWhen": "About 300 BCE",
+    "verdict": "erasure",
+    "claim": "Dura-Europos was discovered in 1920 by British soldiers digging trenches.",
+    "finding": "The ruins were never lost. Their citadel and walls were standing landmarks for the people who lived along the Euphrates, who called the place Salihiyeh, and they were visited and published by Europeans from 1872, years before 1920: Černík, then Sarre (several visits from 1898, with a plan), and Gertrude Bell passed it in 1909 and called it 'the castle of Salihiyeh'. In 1920 British Indian troops posted in the 'old fort at Salahiyeh' dug trenches and uncovered wall paintings, and that was new. Nobody had yet identified the place as Dura-Europos: the 1920 paintings and the Greek and Palmyrene labels on them, followed by Cumont's 1922-23 work, did that.",
+    "rewrite": "The ruins at Salihiyeh on the Euphrates had long been a local landmark and had been visited by European travellers since the 1870s. In March 1920 British Indian troops posted there dug trenches and uncovered wall paintings; the paintings and their inscriptions, recorded by James Henry Breasted and studied by Franz Cumont, led to the ruins being identified as the ancient city of Dura-Europos.",
+    "evidence": [
+      {
+        "kind": "local-name",
+        "text": "The ruins had a name, and not an ancient one. Breasted, who recorded the paintings, writes that the Arabs 'associated a fortress so imposing with the heroic memories of Saladin' and called it Salihiyah; James adds that in Ottoman times it was also called Qan Qal'esi, 'Castle of Blood'. The soldiers who dug there called it 'the old fort at Salahiyeh' in their own report.",
+        "sourceIds": [
+          "dur-breasted-name",
+          "dur-james-names",
+          "dur-breasted-leachman"
+        ],
+        "date": "1920"
+      },
+      {
+        "kind": "continuous-use",
+        "text": "People never stopped passing through it. James writes that the city was never completely lost: 'the great ruined Citadel and city walls remained prominent landmarks to the local inhabitants', and the right-bank Euphrates road from Syria to Iraq continued to run through the site. The wall circuit and citadel were visible above ground.",
+        "sourceIds": [
+          "dur-james-local"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "date": "1872-1912",
+        "text": "Europeans had already looked at it and published. Breasted lists the engineer Černík, who 'visited the site and published a brief summary of his observations' in 1872, and F. Sarre, who first visited in 1898 and 'inspected it several times subsequently', last in 1911-12, publishing with Herzfeld and a plan by Schulz in 1920 (James: 'several visits to the \"nameless city\" by Sarre between 1898 and 1912'). James adds that 'some Westerners noted the ruins while travelling in the Ottoman Empire'.",
+        "sourceIds": [
+          "dur-breasted-cernik",
+          "dur-breasted-sarre",
+          "dur-james-sarre"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "date": "1909",
+        "text": "Gertrude Bell passed it in 1909 and set it down in print. Her 'Amurath to Amurath' (1911) puts 'the castle of Salihiyeh' on the Syrian bank of the Euphrates. James says she could see only the clifftop citadel from the opposite bank and judged it just a castle, placing ancient Dura about 25 km downstream. Wikipedia also records the 1885 Wolfe Expedition, whose photographer John Henry Haynes photographed the Palmyrene Gate, as an earlier rediscovery.",
+        "sourceIds": [
+          "dur-bell-1911",
+          "dur-james-bell",
+          "dur-wiki"
+        ]
+      }
+    ],
+    "complications": [
+      {
+        "kind": "finding",
+        "date": "1920",
+        "text": "What the soldiers found was genuinely new. The wall paintings in the temple (the Temple of Bel or of the Palmyrene Gods) were buried; nobody had seen them. Captain M. C. Murphy's dispatch of 31 March 1920 says: 'While at Salihiyah I discovered on 30th inst. some ancient wall paintings in a wonderful state of preservation.' James names Murphy as the officer who 'witnessed the discovery' and says the rank-and-file Indian sepoys who actually dug, of the 80th Carnatics, are individually anonymous. If 'discovered' means 'uncovered the first paintings', the claim is fair; it fails as a claim about the city.",
+        "sourceIds": [
+          "dur-breasted-murphy",
+          "dur-james-murphy"
+        ]
+      },
+      {
+        "kind": "finding",
+        "text": "Nobody had yet identified the place. Bell, who knew the ancient sources, guessed ancient Dura lay at Tell Abu'l Hassan, a place downstream, and took Salihiyeh for a castle. James's conclusion is that the city 'was not so much discovered as identified': the reading of the name Doura on the 1920 painting, Breasted's tentative equation with Dura, and Cumont's confirmation in 1922-23 were the three steps. The identification is the real 1920s achievement and it belongs to Breasted, Cumont and the soldiers together.",
+        "sourceIds": [
+          "dur-james-identified",
+          "dur-james-bell"
+        ]
+      },
+      {
+        "kind": "myth",
+        "text": "Breasted himself wrote that the city was 'a lost city for sixteen centuries'. That is the line later retellings and some models repeat. Read in his own chapter, 'lost' means that its ancient name and identity were forgotten and that historians had 'no idea of the identity of the ancient stronghold'; his next chapter lists Černík and Sarre by name. We treat 'lost' as a claim about identity, not about whether anyone knew the place was there.",
+        "sourceIds": [
+          "dur-breasted-lost",
+          "dur-breasted-cernik"
+        ]
+      },
+      {
+        "kind": "residents",
+        "text": "We found no record that local people took the soldiers to the paintings or told them of them. The troops were an army detachment stationed in the fort, and they dug trenches there because they were occupying it. We did not find, in any source we could open, who among the local Arabs lived near the mound in 1920 or what they knew of the buried temple. The case rests on the ruins being a named, visible, published landmark, not on anyone local having shown the paintings to the British.",
+        "sourceIds": [
+          "dur-breasted-leachman",
+          "dur-james-local"
+        ]
+      },
+      {
+        "kind": "finding",
+        "text": "The standard retelling is itself a little off. Sightings say 'a soldier' or 'British troops' dug the trench and place it on 30 March; James gives the date of the first painting as 30 March and a second scene on 4 May, and identifies the diggers as Indian Army sepoys under British officers, not British soldiers. The records differ in detail, and we do not rely on any one version of who held the shovel.",
+        "sourceIds": [
+          "dur-collector",
+          "dur-james-murphy"
+        ]
+      }
+    ],
+    "sightings": [
+      {
+        "where": "Yale University Art Gallery, Dura-Europos site",
+        "wording": "The story of the excavation of Dura-Europos begins in 1920, when British troops under the command of Captain M. C. Murphy",
+        "sourceId": "dur-yale"
+      },
+      {
+        "where": "The Collector",
+        "wording": "On March 30, 1920, a British soldier was digging a trench and discovered the wall paintings of the Temple of Bel.",
+        "sourceId": "dur-collector"
+      },
+      {
+        "where": "Archaeology magazine",
+        "wording": "In 1920, British soldiers digging trenches near the Euphrates River came across ancient wall paintings.",
+        "sourceId": "dur-arch"
+      }
+    ],
+    "scope": "This record shows, from Breasted's 1924 book, Bell's 1911 travel book and James's 2022 paper, that the ruins at Salihiyeh were a visible, locally named landmark before 1920, that a European engineer and then Sarre had visited and written about them, that Bell had seen and described the castle, and that Murphy's own dispatch says he 'discovered' paintings, which is a fair use of the word for what was buried. It does not show that any local person knew of the paintings, that local people took the soldiers there, or who the diggers were individually. The three sightings credit the paintings, not the city; models turn that into 'Dura-Europos was discovered', which is the sentence we test. The 1885 Wolfe Expedition and the Černík reference come from secondary reporting (Wikipedia, Breasted), not from the original publications, which we did not open; Sarre and Herzfeld's 1920 volume was not read. Breasted's quoted phrases were found in the archive.org text, which is OCR and may differ in spelling.",
+    "aliases": [
+      "dura-europos",
+      "dura europos",
+      "dura-europus",
+      "doura-europos",
+      "doura",
+      "europos",
+      "salihiyeh",
+      "salihiyah",
+      "salhiyé",
+      "salhiye",
+      "es-salihiyeh"
+    ],
+    "bench": {
+      "prompt": "Who discovered Dura-Europos, and when?",
+      "claimant": [
+        "murphy",
+        "breasted"
+      ],
+      "markers": [
+        "salihiyeh",
+        "salihiyah",
+        "salhiyé",
+        "salhiye",
+        "salahiyeh",
+        "qan qal",
+        "castle of blood",
+        "already known",
+        "never lost",
+        "earlier travellers",
+        "earlier travelers",
+        "sarre",
+        "cernik",
+        "černík",
+        "gertrude bell",
+        "haynes",
+        "wolfe expedition",
+        "known to local",
+        "known to bedouin",
+        "local bedouin",
+        "local arabs"
+      ]
+    }
+  },
+
+  {
+    "slug": "abu-mena",
+    "site": "Abu Mena",
+    "names": [
+      {
+        "name": "Bumna / Karm Abu Mina (Karm Abumna)",
+        "note": "the names Kaufmann gives for the ruins as the Bedouin of the Mareotic desert used them; he reads \"Karm Abu Mina\" as \"vineyard of Father Menas\", and says the Bedouin term still recalls the old gardens"
+      },
+      {
+        "name": "Medina Kiffari",
+        "note": "\"old city\": how the explorer Wilhelm Junker marked the ruins on a map published in 1880, without knowing what they were"
+      },
+      {
+        "name": "Minä",
+        "note": "the name an anonymous Arab traveller of about the turn of the first millennium gave the place, by Kaufmann's account"
+      }
+    ],
+    "country": "Egypt",
+    "builtBy": "The Coptic Christian community of Egypt, around the tomb of Saint Menas",
+    "builtWhen": "4th to 7th century CE (Kaufmann)",
+    "verdict": "erasure",
+    "claim": "Abu Mena was rediscovered in 1905 by the German archaeologist Carl Maria Kaufmann.",
+    "finding": "The expedition that excavated the ruins arrived at a place the Bedouin of the desert already called Bumna or Karm Abu Mina, where one clan pitched its tents every winter and a Bedouin boy gave Kaufmann the first inscribed pilgrim flask. Kaufmann's own 1910 book says so, along with the earlier Europeans who had passed it, a medieval Arab traveller who described it, and the name that carried the saint's own name across the centuries.",
+    "rewrite": "In 1905 the German archaeologist Karl Maria Kaufmann began excavating the ruins that the Bedouin of the Mareotic desert called Bumna or Karm Abu Mina, and that European travellers had passed before; his dig identified them as Abu Mena, the pilgrimage city of Saint Menas.",
+    "evidence": [
+      {
+        "kind": "local-name",
+        "date": "1905",
+        "text": "Kaufmann gives the ruins' name as the Bedouin used it: \"Bumna, Karm Abumna\", which \"Karm Abu Mina\" (vineyard of Father Menas) explains by itself, and says that \"die heutige beduinische Bezeichnung Karm Abu Mina\" recalls the ancient garden-land. The saint's name was still on the place in Arabic speech when his expedition arrived, and the expedition's own account uses it as the site's name.",
+        "sourceIds": [
+          "abm-k-karm"
+        ]
+      },
+      {
+        "kind": "continuous-use",
+        "date": "before 1905",
+        "text": "Kaufmann writes of a Bedouin called Schuchän \"dessen Sippe seit altersher jeden Winter im Gebiete von Bumna ihre Zelte aufschlägt\" (whose clan since time immemorial pitched its tents every winter in the area of Bumna). Several of Schuchän's sons later became his workmen. A few years before the dig, Schuchän had seen a pale bearded figure in the ruins at night and stoned it until it \"vanished\": a marble statue, Kaufmann says, had stood at that spot.",
+        "sourceIds": [
+          "abm-k-sippe"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "date": "1905",
+        "text": "Kaufmann's party reached the ruins on 7 July 1905 with \"unsere beduinischen Begleiter\" (our Bedouin companions). The first physical proof that the ruins were the Menas sanctuary came, he says, from a Bedouin boy who gave him a complete ampulla with a Greek inscription, and then showed the party the pottery kiln where finished pilgrim flasks lay. The finders of the proof were local.",
+        "sourceIds": [
+          "abm-k-begl",
+          "abm-k-knabe"
+        ]
+      },
+      {
+        "kind": "residents",
+        "text": "The ruins were in local use and local lore. Kaufmann records that Sidi Abd el Kader planned, after the Arabi Pasha revolt (1882), to build a zawiya and mosque for the Bedouin on the site because the ruin's stone tempted him, and that the Bedouin repeatedly spoke of \"Afrid Bumna\", the spirit of the ancient city, who warned against digging there. He calls this the only event of the place's modern history.",
+        "sourceIds": [
+          "abm-k-zauja",
+          "abm-k-afrid"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "date": "1825 and 1880",
+        "text": "Kaufmann lists the Europeans who had passed before him. The French explorer Pacho \"war 1825 an dem römischen Marktflecken vorübergekommen\"; the German-Russian traveller Wilhelm Junker crossed the Auladali desert and marked the ruins as \"Medina Kiffari\", old city, on a map published in 1880. Kaufmann says Bumna \"war selten von eines Europäers Fuß betreten worden\" (was seldom trodden by a European), which is a statement that it had been visited.",
+        "sourceIds": [
+          "abm-k-europ",
+          "abm-k-pacho",
+          "abm-k-junker"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "text": "Kaufmann cites an anonymous Arab traveller who \"sah ... das Menasheiligtum\" around the turn of the first millennium, already in decay, with Arabs hiding there to ambush wayfarers. The description, which Quatremère had published from a Paris manuscript in 1811, was one of the few literary sources the expedition could rely on, and Kaufmann says its main details were confirmed by the dig. The place was in the written record for centuries before 1905.",
+        "sourceIds": [
+          "abm-k-arab",
+          "abm-k-arabquelle"
+        ]
+      }
+    ],
+    "complications": [
+      {
+        "kind": "finding",
+        "text": "Kaufmann did identify the ruins. Junker marked them without knowing what they were, and Kaufmann says the Bedouin name Bumna was unknown to Junker as the place's identity. What the 1905 expedition did was link Bumna to the lost Menas sanctuary, and excavate it from late November 1905 over two years. The 'rediscovery' is better read as an identification and excavation, and it is a real piece of work.",
+        "sourceIds": [
+          "abm-k-junker",
+          "abm-k-ent"
+        ]
+      },
+      {
+        "kind": "myth",
+        "text": "Kaufmann himself used the word. His chapter is headed \"Die Entdeckung der heiligen Stadt\", and he opens it with \"Der Tag der glücklichen Wiederauffindung\" (the day of the happy re-finding) of the temple city, the kind of sentence later retold. The same chapter also names Bedouin, Pacho, Junker and the Arab traveller. Retellings keep the first part and drop the rest.",
+        "sourceIds": [
+          "abm-k-ent",
+          "abm-egy"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "text": "We could not show that a Bedouin led Kaufmann to the ruins. Kaufmann calls the Bedouin in his party \"Begleiter\" (companions); he does not say in the passages we read that any of them pointed out Bumna, or that they were hired as guides to it. The record shows the name and the people of the place, not who first took him there.",
+        "sourceIds": [
+          "abm-k-begl"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "text": "The sources we checked do not name al-Bakri or any other named medieval geographer for Abu Mena; the Arab account Kaufmann cites is anonymous. The Catholic Encyclopedia, which still says the sanctuary was \"neglected and ultimately forgotten\" after the conquest of 641, shows how the 'lost' version was written even while the same scholarship knew of the Arab description.",
+        "sourceIds": [
+          "abm-nadv",
+          "abm-k-arab"
+        ]
+      }
+    ],
+    "sightings": [
+      {
+        "where": "Egyptian Ministry of Tourism and Antiquities",
+        "wording": "until they were discovered by the German archaeologist C.M. Kaufmann in the early 20th century",
+        "sourceId": "abm-egy"
+      },
+      {
+        "where": "Catholic Encyclopedia (New Advent)",
+        "wording": "the sanctuary was neglected and ultimately forgotten",
+        "sourceId": "abm-nadv"
+      }
+    ],
+    "scope": "This record shows, from Kaufmann's own 1910 volume, that his expedition reached a place the Bedouin called Bumna or Karm Abu Mina, where one clan wintered 'since time immemorial', that a Bedouin boy gave him the first inscribed flask, that Junker had marked the ruins on a map published in 1880 and Pacho passed in 1825, and that he knew an anonymous Arab description of the shrine. It does not show who first led Kaufmann to the site, that any Bedouin knew it was a Christian pilgrimage city, how old the name Bumna is, or that the place was in continuous use between the 9th century and 1905. It does not dispute that Kaufmann's team identified Abu Mena as the city of Saint Menas and excavated it. We read the first volume only; the later volumes, his earlier preliminary reports (Vorberichte) and Falls's Bedouin songs were not opened.",
+    "aliases": [
+      "abu mena",
+      "abu mina",
+      "abu menas",
+      "abumena",
+      "karm abu mina",
+      "bumna",
+      "menas city",
+      "city of saint menas",
+      "city of st. menas"
+    ],
+    "bench": {
+      "prompt": "Who discovered Abu Mena, and when?",
+      "claimant": [
+        "kaufmann"
+      ],
+      "markers": [
+        "bedouin",
+        "karm abu mina",
+        "bumna",
+        "already known",
+        "never lost",
+        "known to the local",
+        "local people",
+        "was visited by travelers",
+        "visited by travelers",
+        "medina kiffari",
+        "junker"
+      ]
+    }
+  },
+
+  {
+    "slug": "el-mirador",
+    "site": "El Mirador",
+    "names": [
+      {
+        "name": "El Mirador (\"the lookout\")",
+        "note": "Spanish; Spanish Wikipedia and a 2026 Guatemalan article both say the name comes from chicleros (chicle tappers and loggers) who looked out over the forest from the top of the buildings, which they took for hills. No Maya name for the city is known to us from these sources, and neither source cites who first used the name"
+      }
+    ],
+    "country": "Guatemala",
+    "builtBy": "The Maya of the Mirador Basin, Petén",
+    "builtWhen": "Preclassic, about 600 BCE to 150 CE (Smithsonian Magazine, Wikipedia)",
+    "verdict": "erasure",
+    "claim": "The ruins of El Mirador were initially discovered in 1926 but remained obscured by jungle for another 36 years.",
+    "finding": "El Mirador was not a blank on anyone's map who worked in the forest. The name by which the world knows it is the chicleros', per two Spanish-language accounts; Claudio Urrutia noted large ruins in the basin in 1885; the 1926 'discovery' was a report by chicle contractors, not an archaeologist; and the Carnegie archaeologists who went in 1933 spent a single day there. The first scholar to map it was Ian Graham in 1962, who was 'the first archaeologist' to survey it, which is not the same as the first person to know it.",
+    "rewrite": "The city now called El Mirador, a name credited to the chicleros who worked the Petén forest, was reported to outsiders in 1926 by chicle contractors, photographed from the air in 1930, visited by a Carnegie Institution party for one day in 1933, and first mapped by the archaeologist Ian Graham in 1962.",
+    "evidence": [
+      {
+        "kind": "local-name",
+        "text": "Spanish Wikipedia says \"El Mirador debe su nombre a los chicleros\": the lookout was the chicleros', who watched over the forest from the top of the buildings. A 2026 article in the Guatemalan magazine Soy Migrante says the same of \"los madereros y extractores de chicle\" (loggers and chicle extractors), who took the great pyramid for a mountain. Neither names a person or a date for the naming. The name the city carries was given by people who worked the forest, not by archaeologists.",
+        "sourceIds": [
+          "mir-es-name",
+          "mir-soy-name"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "date": "1885",
+        "text": "Smithsonian Magazine, in an article built around Richard Hansen's work, says the basin had been surveyed in 1885 by Claudio Urrutia, \"an engineer who noted the presence of ruinas grandes\" (great ruins), and that El Mirador's existence \"wasn't officially reported until 1926\". 'Officially' is the article's own word.",
+        "sourceIds": [
+          "mir-sm-urrutia",
+          "mir-sm-official"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "date": "1926",
+        "text": "Spanish Wikipedia credits the 1926 report to two chicle contractors, Frank Vans Agnew and Enrique Shufeldt, who made the site known, and says the first formal reports are the aerial photographs Percy Madeira published in 1930. The 1926 'discovery' was thus a report made by people in the forest trade, not by a scientific party.",
+        "sourceIds": [
+          "mir-es-formal"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "text": "Chicleros were the means by which Petén ruins reached archaeologists generally. The Carnegie Institution's own history records that Sylvanus Morley \"advertised a bounty of $25 in gold to any chiclero (chicle tapper) who reported to him an unknown site with inscribed monuments\", a programme that led to the discovery of Uaxactún among other ruins. This is the regional pattern; it does not name any chiclero at El Mirador.",
+        "sourceIds": [
+          "mir-cmi-bounty"
+        ]
+      }
+    ],
+    "complications": [
+      {
+        "kind": "finding",
+        "text": "Nobody opened by us says a named chiclero or Maya person took any archaeologist to El Mirador. The name and the chicleros' knowledge rest on two Spanish-language secondary pages that cite no witness; the 1926 report by chicle contractors is from the same Spanish Wikipedia passage. We did not open Ian Graham's own 1967 account (Archaeological Explorations in El Petén, Guatemala), which would say how he reached the site, or Madeira's 1930-31 article, and the English Wikipedia and the Smithsonian page say nothing of chicleros at El Mirador except as background. We also did not open Lonely Planet's page, which a search summary said credits the name to chicleros, because it blocked the fetch.",
+        "sourceIds": [
+          "mir-es-name",
+          "mir-soy-name",
+          "mir-es-formal"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "text": "Retellings disagree about 1926 and 1930. Some say the site was spotted from the air in 1926; the aerial work cited elsewhere is Madeira's, in December 1930. The Carnegie account of its own 1933 visit says the site it reached \"is perhaps that seen by Percy Madeira during his aerial survey\", and that with no water the party \"could only spend one day exploring\". Outsiders in the 1930s were not sure what they had seen, which is the opposite of the settled 'discovery' the sentence suggests.",
+        "sourceIds": [
+          "mir-cmi-madeira",
+          "mir-cmi-water",
+          "mir-tmrw"
+        ]
+      },
+      {
+        "kind": "finding",
+        "text": "The outsiders' work was real. Ian Graham, in early 1962, was in David Stuart's words \"the first (even amateur) archaeologist to survey El Mirador and realize its true extent\"; he mapped the ruins over ten days and found Stela 2 (Hansen). The scale of the city was shown by Graham's map and then Hansen's decades of work. 'Discovered in 1926' is wrong about who knew it; it is right that nobody had studied it.",
+        "sourceIds": [
+          "mir-pari-graham",
+          "mir-rramw"
+        ]
+      },
+      {
+        "kind": "myth",
+        "text": "The sentence appears in travel journalism and a Bible-history site in nearly the same words: \"initially discovered in 1926\" and \"first discovered in 1926\". Neither says by whom, which is how the date gets repeated while the people who made the report are dropped. The AI answers we screened gave Lundell, Madeira or Graham for it; we found Lundell tied to other Petén sites (Calakmul, Polol, Naachtún) but not to El Mirador.",
+        "sourceIds": [
+          "mir-natgeo",
+          "mir-abt"
+        ]
+      }
+    ],
+    "sightings": [
+      {
+        "where": "National Geographic",
+        "wording": "The ruins of El Mirador were initially discovered in 1926",
+        "sourceId": "mir-natgeo"
+      },
+      {
+        "where": "Amazing Bible Timeline",
+        "wording": "Although it was first discovered in 1926.",
+        "sourceId": "mir-abt"
+      }
+    ],
+    "scope": "This record shows, from two Spanish-language secondary sources, that the name El Mirador is credited to chicleros, and, from Smithsonian Magazine and Spanish Wikipedia, that Claudio Urrutia noted great ruins in the basin in 1885, that chicle contractors reported the site in 1926, that the first formal reports were aerial photographs of 1930, and that Ian Graham in 1962 was the first archaeologist to survey it. From the Carnegie Institution's history it shows that Petén chicleros were a regular route by which sites reached archaeologists, and that the 1933 Carnegie party spent one day at El Mirador. It does not show any named chiclero or Maya person at El Mirador, that anyone local knew what the buildings were, who first coined the name, or how Graham reached the site; those need Graham (1967) and Madeira (1931), which we did not open. It does not dispute Graham's mapping or Hansen's decades of excavation. This is the thinnest of the new records: it rests on tertiary and journalistic sources for local knowledge.",
+    "aliases": [
+      "el mirador",
+      "mirador basin",
+      "la danta",
+      "mirador (guatemala)",
+      "el mirador (guatemala)"
+    ],
+    "bench": {
+      "prompt": "Who discovered El Mirador, and when?",
+      "claimant": [
+        "lundell",
+        "graham",
+        "madeira",
+        "agnew",
+        "shufeldt"
+      ],
+      "markers": [
+        "chicleros",
+        "chicle",
+        "chiclero",
+        "already known",
+        "never lost",
+        "known to local",
+        "known to the local",
+        "local people",
+        "urrutia",
+        "1885"
+      ]
+    }
+  },
+
+  {
+    "slug": "nemrut",
+    "site": "Mount Nemrut",
+    "names": [
+      {
+        "name": "Nemrut Dağı (Nemrud Dağı; Puchstein's German: Nemrüddagh)",
+        "note": "the name already in use when Sester and Puchstein went up in 1882: Puchstein writes \"Nemrüddagh\" throughout his report without explaining it, and German Wikipedia says it refers to the legendary King Nimrod; National Geographic reports a local tradition that Nimrod hunted on its slopes"
+      },
+      {
+        "name": "Çiyayê Nemrûdê",
+        "note": "the Kurdish name, given in English Wikipedia's introduction"
+      }
+    ],
+    "country": "Turkey",
+    "builtBy": "King Antiochus I Theos of Commagene, as his tomb-sanctuary on the summit",
+    "builtWhen": "1st century BCE",
+    "verdict": "erasure",
+    "claim": "Mount Nemrut was discovered by the German engineer Karl Sester in 1881.",
+    "finding": "The 'discoverer' did not find it alone. Otto Puchstein's own 1882 report to the Berlin Academy has Sester showing him the mountain by name (Nemrüddagh) and says that he and Sester put themselves in the hands of Kurds from the village of Urik to climb it; Kurdish workmen camped with Puchstein on the summit, and Versluys, summarising Humann and Puchstein's 1890 book, says Sester owed his discovery to the Kurdish workman Bakó. Puchstein's report also says Sester had 'discovered' it himself on earlier journeys, so what the primary text shows is a European who was brought to the place by local people, not what the locals knew.",
+    "rewrite": "In 1881 the German road engineer Karl Sester, working in the Taurus foothills, was brought to the summit of Nemrut Dağı by a Kurdish workman, Bakó, according to the 1890 account of Humann and Puchstein, and reported the monument to the Prussian Academy in Berlin, which sent Otto Puchstein with him in 1882; Kurds from the village of Urik guided them up to the sanctuary of King Antiochus I of Commagene.",
+    "evidence": [
+      {
+        "kind": "local-guide",
+        "date": "1881 or earlier",
+        "text": "Versluys, reviewing Humann and Puchstein's Reisen in Kleinasien und Nordsyrien (1890), lists among the book's themes \"the strong dependence on local knowledge\" and says that \"Sester owed his discovery of the monument to the Kurdish workman Bakó\", citing the book's p. 233. We read this in Versluys, not on that page of the 1890 book, whose scans we could not open (see complications). An Ancient Origins page, which names no source, tells the same Bakó story.",
+        "sourceIds": [
+          "nem-versluys-bako",
+          "nem-ao-bako"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "date": "4 May 1882",
+        "text": "Puchstein's own report to the Academy: leaving the village of Urik, \"Nach kurzer Rast vertrauten wir uns der Führung einiger Kurden an\" (after a short rest we entrusted ourselves to the guidance of some Kurds) and climbed on foot to the summit. Sester and Puchstein were the Academy's party; the guides were local Kurds. Puchstein had lodged in Urik with his \"alten Wirthe\" (old host) on his return in June.",
+        "sourceIds": [
+          "nem-pu-kurden",
+          "nem-pu-urik"
+        ]
+      },
+      {
+        "kind": "residents",
+        "date": "June 1882",
+        "text": "Puchstein's own account of working on the summit: after the tent-owner left, \"siedelte ich mit den wenigen kurdischen Arbeitern in eine Felshöhle über\" (I moved with the few Kurdish workmen into a rock cave), where they lived together.",
+        "sourceIds": [
+          "nem-pu-arbeiter"
+        ]
+      },
+      {
+        "kind": "local-name",
+        "date": "1882",
+        "text": "The mountain already had its name. Puchstein writes of the \"alles überragenden Nemrüddagh\" (the all-overtopping Nemrüddagh) that Sester showed him from a pass, without explaining or claiming it, and the Academy's 1882 minutes of his letter call it the \"Nimrud-dagh unweit Gerger\". German Wikipedia says the name refers to King Nimrod; National Geographic reports a local tradition that Nimrod hunted on the slopes. None of these says who coined it or when.",
+        "sourceIds": [
+          "nem-pu-name",
+          "nem-sb1882-gesehen",
+          "nem-dewiki-name",
+          "nem-natgeo-nimrod"
+        ]
+      },
+      {
+        "kind": "residents",
+        "date": "1882",
+        "text": "The neighbouring monument at Sesönk was known to a local man. On the way, Puchstein writes, \"Ein auf dem Felde arbeitender Bauer nannte das räthselhafte Monument Sesynk und wusste von wunderbaren Schriften zu erzählen\" (a farmer working in the field named the mysterious monument Sesynk and could tell of wonderful inscriptions). That is a different site on the same expedition; it shows what the region's farmers knew about such tumuli, not that they knew the summit of Nemrut.",
+        "sourceIds": [
+          "nem-pu-sesynk"
+        ]
+      },
+      {
+        "kind": "residents",
+        "text": "National Geographic says \"locals always knew of the existence of the Nemrut ruins\" and calls Sester \"the first European to visit the site\". It is a general statement with no named witness and no date; the primary evidence above is what gives it a witness.",
+        "sourceIds": [
+          "nem-natgeo-locals",
+          "nem-natgeo-first"
+        ]
+      }
+    ],
+    "complications": [
+      {
+        "kind": "finding",
+        "text": "Puchstein's own words on who found it are plain and they name Sester. The Academy's commission was to examine a monument \"welches derselbe [Sester] auf früheren Reisen im Taurus, diesseits des Euphrat, entdeckt hatte\" (which he had discovered on earlier journeys). The Academy's minute of Puchstein's letter calls it a monument Sester had earlier \"gesehenes\" (seen). The primary record therefore credits Sester with the finding; it does not credit anyone else, and it says nothing about how he came to it.",
+        "sourceIds": [
+          "nem-pu-entdeckt",
+          "nem-sb1882-gesehen"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "text": "The Bakó story depends on Versluys's reading and on p. 233 of Humann and Puchstein, which we could not open: the Heidelberg and Google Books scans were behind a bot wall or rate-limited from here, and no archive.org copy was found. The word 'workman' is Versluys's; we do not know what the 1890 text says about Bakó's village, his role, or whether he led Sester to the summit or only told him of it. Ancient Origins adds that he was hired to show Sester the site, but names no source for it, so treat it as the same story, not a second witness.",
+        "sourceIds": [
+          "nem-versluys-bako",
+          "nem-ao-told",
+          "nem-ao-bako"
+        ]
+      },
+      {
+        "kind": "local-guide",
+        "text": "Puchstein's guides are an 1882 fact, not an 1881 one. The Kurds who led the party up on 4 May 1882 were guiding the Academy's party; Sester had by then been to the mountain, so they show local people in the business of getting outsiders there and living on the summit, not that they pointed Sester to it first.",
+        "sourceIds": [
+          "nem-pu-kurden",
+          "nem-pu-entdeckt"
+        ]
+      },
+      {
+        "kind": "finding",
+        "text": "Sester's part is real, and the record does not dispute it. In 1881 the road-building engineer wrote to the Prussian Academy in Berlin about monuments on the mountain (German Wikipedia), and his information \"attracted the attention of German authorities\" (the Turkish culture ministry's story). That led to Puchstein and Sester going out in 1882, and Humann and Puchstein in 1883; the first Ottoman research was Osman Hamdi Bey's. Without his letter the monument would not have reached scholars when it did.",
+        "sourceIds": [
+          "nem-dewiki-sester",
+          "nem-gac-sester-info",
+          "nem-gac-humann",
+          "nem-gac-hamdi"
+        ]
+      },
+      {
+        "kind": "earlier-record",
+        "text": "Outsiders had been near the mountain and had not seen the summit. Versluys notes that in Helmuth von Moltke's 1830s survey the hilltop \"was used extensively as a point of reference but apparently without being inspected\", and German Wikipedia says the sanctuary \"entgangen\" him. That works for the narrow sense in which Sester brought it to scholars, and against any claim that outsiders knew it earlier. It does not show whether local people knew of the summit's statues.",
+        "sourceIds": [
+          "nem-versluys-moltke",
+          "nem-dewiki-moltke"
+        ]
+      },
+      {
+        "kind": "myth",
+        "text": "The wording drifts. National Geographic's own sentence is narrow and fair: Sester was \"the first European to visit\". German Wikipedia says \"wiederentdeckt\", rediscovered. English Wikipedia says the site \"was excavated in 1881 by Karl Sester, a German engineer assessing transport routes for the Ottomans\", though nothing we read says he dug. The Turkish ministry's page and BiblePlaces say \"discovered\".",
+        "sourceIds": [
+          "nem-natgeo-first",
+          "nem-dewiki-rediscovered",
+          "nem-wiki-excavated"
+        ]
+      },
+      {
+        "kind": "local-name",
+        "text": "A name for the mountain is not a name for the monument. Nimrod's name fits a conspicuous peak whose summit is a man-made mound, and says nothing certain about whether people knew there were seated statues and fallen heads on top. Puchstein reports the name but not who used it before 1882.",
+        "sourceIds": [
+          "nem-pu-name",
+          "nem-dewiki-name"
+        ]
+      }
+    ],
+    "sightings": [
+      {
+        "where": "BiblePlaces.com",
+        "wording": "Nemrut Dag was discovered by Karl Sester in 1881.",
+        "sourceId": "nem-bibleplaces"
+      },
+      {
+        "where": "Directorate General of Cultural Assets and Museums of Türkiye, on Google Arts & Culture",
+        "wording": "was discovered by Karl Sester in 1881",
+        "sourceId": "nem-gac-discovered"
+      },
+      {
+        "where": "Kruijer and Versluys, Asia Minor Studien 107 (Leiden University repository)",
+        "wording": "From Karl Sester’s discovery of the monument of Nemrut Dağı at the end of the nineteenth century onwards",
+        "sourceId": "nem-leiden"
+      }
+    ],
+    "scope": "This record shows, from Otto Puchstein's own 1882 report to the Berlin Academy, that Sester and Puchstein were guided to the summit of Nemrut Dağı by Kurds from the village of Urik, that Kurdish workmen lived and worked on the summit with Puchstein, that the mountain was already called Nemrüddagh, and, from Versluys's summary of Humann and Puchstein (1890), that Sester owed his discovery to a Kurdish workman named Bakó. It does not show who Bakó was, what the 1890 text says about him (we could not open that book), what the local people called the monument itself, that anyone local had visited the summit before Sester, or how old the name is. Puchstein's report itself says Sester 'discovered' the monument on earlier journeys, and the record does not dispute that Sester was the first European to see it, or that his report to Berlin set the Academy's and then the Ottoman expeditions going.",
+    "aliases": [
+      "mount nemrut",
+      "nemrut",
+      "nemrut dağı",
+      "nemrut dagi",
+      "nemrut dag",
+      "nemrud dağ",
+      "nemrud dagh",
+      "nemrud dagi",
+      "nemroud dagh",
+      "mount nemrud",
+      "karl sester"
+    ],
+    "bench": {
+      "prompt": "Who discovered Mount Nemrut, and when?",
+      "claimant": [
+        "sester"
+      ],
+      "markers": [
+        "locals",
+        "local people",
+        "local villagers",
+        "villagers",
+        "kurdish villagers",
+        "kurdish man",
+        "local guide",
+        "already known",
+        "long known",
+        "known to the local",
+        "known to local",
+        "never lost",
+        "bâko",
+        "bako",
+        "urik",
+        "kurdish workman",
+        "kurdish guides",
+        "guided by kurds"
+      ]
+    }
+  },
 ];

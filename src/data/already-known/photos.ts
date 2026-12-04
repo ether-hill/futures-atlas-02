@@ -440,6 +440,66 @@ export const PHOTOS: Record<string, Photo> = {
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg"
   },
+
+  "sipan": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Site_of_Huaca_Rajada.jpg/960px-Site_of_Huaca_Rajada.jpg",
+    "width": 5184,
+    "height": 3456,
+    "alt": "A low adobe mound under a lattice of pale canopies on a sandy plain, with two thorny trees and a marked-off pit in the foreground",
+    "caption": "The Huaca Rajada mound complex near Sipán, Peru, with the protective canopies over the excavated platform.",
+    "credit": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Site_of_Huaca_Rajada.jpg"
+  },
+
+  "dura-europos": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Dura_Europos_Panorama_-_GAR_-_1-01.jpg/960px-Dura_Europos_Panorama_-_GAR_-_1-01.jpg",
+    "width": 2272,
+    "height": 1704,
+    "alt": "Low ruined mud-brick and stone walls of excavated houses on a bluff, with the Euphrates and a green floodplain with villages beyond, under a hazy sky",
+    "caption": "General view of the excavated ruins of Dura-Europos above the Euphrates, in 2006.",
+    "credit": "Ilario Di Nardo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dura_Europos_Panorama_-_GAR_-_1-01.jpg"
+  },
+
+  "abu-mena": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Landscape_at_Abu_Mena_%28I%29.jpg/960px-Landscape_at_Abu_Mena_%28I%29.jpg",
+    "width": 3296,
+    "height": 2472,
+    "alt": "Low stone foundations of excavated ruins in dry reed grass on a flat desert plain, with a dirt road in the foreground and the towers of a modern church among trees on the horizon",
+    "caption": "Excavated foundations on the plain at Abu Mena, with the modern church complex on the horizon.",
+    "credit": "isawnyu (Institute for the Study of the Ancient World)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_at_Abu_Mena_(I).jpg"
+  },
+
+  "el-mirador": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Guatemala_1828_-_La_Danta_at_the_Mayan_site_of_El_Mirador_%284272305705%29.jpg/960px-Guatemala_1828_-_La_Danta_at_the_Mayan_site_of_El_Mirador_%284272305705%29.jpg",
+    "width": 4288,
+    "height": 2848,
+    "alt": "The stepped stone summit of a large pyramid rising above an unbroken green forest canopy, with a flat forested horizon behind",
+    "caption": "The top of La Danta, the great pyramid at El Mirador, standing above the forest canopy.",
+    "credit": "Dennis G. Jarvis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guatemala_1828_-_La_Danta_at_the_Mayan_site_of_El_Mirador_(4272305705).jpg"
+  },
+
+  "nemrut": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Nemrut_Mountain_Peak.JPG/960px-Nemrut_Mountain_Peak.JPG",
+    "width": 6133,
+    "height": 2229,
+    "alt": "A broad conical mound of grey-brown stone chippings rising against a blue sky, with a terrace of statue bases and fallen heads at its left foot and rocky ground in front",
+    "caption": "The artificial summit mound of Nemrut Dağı, with the east-facing row of statues at left, shortly before sunset, August 2009.",
+    "credit": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nemrut_Mountain_Peak.JPG"
+  },
 };
 
 export function srcFor(p: Photo, w: 500 | 960 | 1280 | 1920): string {

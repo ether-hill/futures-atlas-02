@@ -3778,4 +3778,632 @@ export const SOURCES: Source[] = [
     "quote": "was built in the 8th and 9th centuries AD during the reign of the Syailendra Dynasty",
     "verified": true
   },
+  {
+    "id": "sip-traff",
+    "citation": "Trafficking Culture Encyclopedia, \"Sipán\" (University of Glasgow)",
+    "url": "https://traffickingculture.org/encyclopedia/case-studies/sipan",
+    "quote": "a team of looters led by an unemployed car mechanic named Ernil Bernal began to tunnel into Huaca Rajada",
+    "verified": true
+  },
+  {
+    "id": "sip-traff2",
+    "citation": "Trafficking Culture Encyclopedia, \"Sipán\" (University of Glasgow)",
+    "url": "https://traffickingculture.org/encyclopedia/case-studies/sipan",
+    "quote": "a layer of hundreds of ceramic pots which were mostly destroyed while the looters searched for more valuable metal objects",
+    "verified": true
+  },
+  {
+    "id": "sip-time",
+    "citation": "Time, \"Golden Wonder\" (archive)",
+    "url": "https://time.com/archive/6725539/golden-wonder",
+    "quote": "In 1987 a local looter stumbled upon a royal tomb deep inside an adobe-brick pyramid",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-great",
+    "citation": "Current World Archaeology, \"Alva at Huaca Rajada\", issue 55, 2012",
+    "url": "https://www.world-archaeology.com/great-discoveries/alva-at-huaca-rajada/",
+    "quote": "A gang of impoverished local looters entered one of three pyramids at Huaca Rajada",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-great2",
+    "citation": "Current World Archaeology, \"Alva at Huaca Rajada\", issue 55, 2012",
+    "url": "https://www.world-archaeology.com/great-discoveries/alva-at-huaca-rajada/",
+    "quote": "The looters had missed many of the original objects in the tomb",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-huacas",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "even though Lambayeque is rich with ancient sacred sites, or huacas (pronounced ‘wakas’), it was also rich with huaqueros (or looters)",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-name",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "takes its name from a large cut made through the site by road-building",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-platform",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "It was Huaca Rajada’s more accessible low platform",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-sealed",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "still sealed and in an unplundered context",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-informer",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "feeling he had not received his fair share of the treasure, turned informer to the police",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-start",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "On 1 April 1987, Alva and Chero began work at Huaca Rajada",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-holes",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "locals who were angry at the death and that their treasure had been usurped",
+    "verified": true
+  },
+  {
+    "id": "sip-wa-collector",
+    "citation": "Nadia Durrani, \"Tombs of the Lords of Sipan\", Current World Archaeology, issue 35, 2009",
+    "url": "https://www.world-archaeology.com/features/tombs-of-the-lords-of-sipan/",
+    "quote": "a quantity of material is still in the hands of a private Italian collector based in Lima",
+    "verified": true
+  },
+  {
+    "id": "sip-wiki-alva2",
+    "citation": "Wikipedia, \"Walter Alva\"",
+    "url": "https://en.wikipedia.org/wiki/Walter_Alva",
+    "quote": "a group of three pyramids once thought to belong to the later Chimú culture",
+    "verified": false,
+    "tertiary": true,
+    "todo": "The page was read directly and the wording matches, but the checker was refused with HTTP 429 by Wikipedia on every attempt; re-run scripts/already-known-sources.mts before setting verified."
+  },
+  {
+    "id": "sip-wiki-museum",
+    "citation": "Wikipedia, \"Royal Tombs of Sipán Museum\"",
+    "url": "https://en.wikipedia.org/wiki/Royal_Tombs_of_Sip%C3%A1n_Museum",
+    "quote": "found at Huaca Rajada by archeologist Walter Alva in 1987",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "sip-wiki-lord",
+    "citation": "Wikipedia, \"Lord of Sipán\"",
+    "url": "https://en.wikipedia.org/wiki/Lord_of_Sip%C3%A1n",
+    "quote": "the first of several Moche mummies found at Huaca Rajada, Sipán, Peru by archaeologist Walter Alva",
+    "verified": false,
+    "tertiary": true,
+    "todo": "The page was read directly and the wording matches, but the checker was refused with HTTP 429 by Wikipedia on every attempt; re-run scripts/already-known-sources.mts before setting verified."
+  },
+  {
+    "id": "sip-wiki-hr",
+    "citation": "Wikipedia, \"Huaca Rajada\"",
+    "url": "https://en.wikipedia.org/wiki/Huaca_Rajada",
+    "quote": "Sipán is an archaeological site where royal tombs were discovered and excavated between 1987 and 1990",
+    "verified": false,
+    "tertiary": true,
+    "todo": "The page was read directly and the wording matches, but the checker was refused with HTTP 429 by Wikipedia on every attempt; re-run scripts/already-known-sources.mts before setting verified."
+  },
+  {
+    "id": "dur-breasted-murphy",
+    "citation": "J. H. Breasted, \"Oriental Forerunners of Byzantine Painting\", University of Chicago Oriental Institute Publications vol. 1, 1924 (archive.org scan), p. 53, Murphy's dispatch of 31 March 1920",
+    "url": "https://archive.org/details/orientalforerunn00brea_0",
+    "quote": "While at Salihiyah I discovered on 30th inst. some ancient wall paintings in a wonderful state of preservation.",
+    "verified": true
+  },
+  {
+    "id": "dur-breasted-leachman",
+    "citation": "J. H. Breasted, \"Oriental Forerunners of Byzantine Painting\", University of Chicago Oriental Institute Publications vol. 1, 1924 (archive.org scan), Leachman's covering note",
+    "url": "https://archive.org/details/orientalforerunn00brea_0",
+    "quote": "As a result of our occupation of the old fort at Salahiyeh and the digging of trenches, a certain amount of finds have been made.",
+    "verified": true
+  },
+  {
+    "id": "dur-breasted-name",
+    "citation": "J. H. Breasted, \"Oriental Forerunners of Byzantine Painting\", University of Chicago Oriental Institute Publications vol. 1, 1924 (archive.org scan), ch. 'The History of Dura-Salihiyah'",
+    "url": "https://archive.org/details/orientalforerunn00brea_0",
+    "quote": "they naturally associated a fortress so imposing with the heroic memories of Saladin",
+    "verified": true
+  },
+  {
+    "id": "dur-breasted-cernik",
+    "citation": "J. H. Breasted, \"Oriental Forerunners of Byzantine Painting\", University of Chicago Oriental Institute Publications vol. 1, 1924 (archive.org scan), ch. 'The Discovery of the Dura-Salihiyah Paintings'",
+    "url": "https://archive.org/details/orientalforerunn00brea_0",
+    "quote": "visited the site and published a brief summary of his observations",
+    "verified": true
+  },
+  {
+    "id": "dur-breasted-sarre",
+    "citation": "J. H. Breasted, \"Oriental Forerunners of Byzantine Painting\", University of Chicago Oriental Institute Publications vol. 1, 1924 (archive.org scan), ch. 'The Discovery of the Dura-Salihiyah Paintings'",
+    "url": "https://archive.org/details/orientalforerunn00brea_0",
+    "quote": "He inspected it several times subsequently",
+    "verified": true
+  },
+  {
+    "id": "dur-breasted-lost",
+    "citation": "J. H. Breasted, \"Oriental Forerunners of Byzantine Painting\", University of Chicago Oriental Institute Publications vol. 1, 1924 (archive.org scan), ch. 'The History of Dura-Salihiyah'",
+    "url": "https://archive.org/details/orientalforerunn00brea_0",
+    "quote": "thereafter it was a lost city for sixteen centuries",
+    "verified": true
+  },
+  {
+    "id": "dur-bell-1911",
+    "citation": "Gertrude Bell, \"Amurath to Amurath\", Heinemann, 1911 (archive.org scan)",
+    "url": "https://archive.org/details/amurathtoamurath00bell",
+    "quote": "hills whereon stands the castle of Salihiyeh",
+    "verified": true
+  },
+  {
+    "id": "dur-james-local",
+    "citation": "Simon James, \"Strange Meeting at Salihiyeh: Who Discovered (or Encountered, or Identified, or Invented) Dura-Europos, and When?\", Electrum 29, 2022 (Wayback copy; the journal's own server fails certificate checks)",
+    "url": "https://web.archive.org/web/2023if_/https://ejournals.eu/pliki/art/21435/",
+    "quote": "the city was never completely ‘lost.’ The great ruined Citadel and city walls remained prominent landmarks to the local inhabitants",
+    "verified": true
+  },
+  {
+    "id": "dur-james-names",
+    "citation": "Simon James, \"Strange Meeting at Salihiyeh: Who Discovered (or Encountered, or Identified, or Invented) Dura-Europos, and When?\", Electrum 29, 2022 (Wayback copy; the journal's own server fails certificate checks)",
+    "url": "https://web.archive.org/web/2023if_/https://ejournals.eu/pliki/art/21435/",
+    "quote": "the ruins became known as Salihiyeh, a name thought to refer to Saladin",
+    "verified": true
+  },
+  {
+    "id": "dur-james-sarre",
+    "citation": "Simon James, \"Strange Meeting at Salihiyeh: Who Discovered (or Encountered, or Identified, or Invented) Dura-Europos, and When?\", Electrum 29, 2022 (Wayback copy; the journal's own server fails certificate checks)",
+    "url": "https://web.archive.org/web/2023if_/https://ejournals.eu/pliki/art/21435/",
+    "quote": "Some Westerners noted the ruins while travelling in the Ottoman Empire.",
+    "verified": true
+  },
+  {
+    "id": "dur-james-identified",
+    "citation": "Simon James, \"Strange Meeting at Salihiyeh: Who Discovered (or Encountered, or Identified, or Invented) Dura-Europos, and When?\", Electrum 29, 2022 (Wayback copy; the journal's own server fails certificate checks)",
+    "url": "https://web.archive.org/web/2023if_/https://ejournals.eu/pliki/art/21435/",
+    "quote": "But the city was not so much discovered as identified",
+    "verified": true
+  },
+  {
+    "id": "dur-james-murphy",
+    "citation": "Simon James, \"Strange Meeting at Salihiyeh: Who Discovered (or Encountered, or Identified, or Invented) Dura-Europos, and When?\", Electrum 29, 2022 (Wayback copy; the journal's own server fails certificate checks)",
+    "url": "https://web.archive.org/web/2023if_/https://ejournals.eu/pliki/art/21435/",
+    "quote": "Captain Murphy, a veterinary officer who had been at Salihiyeh and witnessed the discovery",
+    "verified": true
+  },
+  {
+    "id": "dur-james-bell",
+    "citation": "Simon James, \"Strange Meeting at Salihiyeh: Who Discovered (or Encountered, or Identified, or Invented) Dura-Europos, and When?\", Electrum 29, 2022 (Wayback copy; the journal's own server fails certificate checks)",
+    "url": "https://web.archive.org/web/2023if_/https://ejournals.eu/pliki/art/21435/",
+    "quote": "she could see only the clifftop citadel",
+    "verified": true
+  },
+  {
+    "id": "dur-wiki",
+    "citation": "Wikipedia, \"Dura-Europos\"",
+    "url": "https://en.wikipedia.org/wiki/Dura-Europos",
+    "quote": "Its actual location was rediscovered by the American \"Wolfe Expedition\" in 1885",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "dur-yale",
+    "citation": "Yale University Art Gallery, \"Dura-Europos: Excavating Antiquity\"",
+    "url": "https://duraeuropos.artgallery.yale.edu/",
+    "quote": "The story of the excavation of Dura-Europos begins in 1920, when British troops under the command of Captain M. C. Murphy",
+    "verified": true
+  },
+  {
+    "id": "dur-collector",
+    "citation": "The Collector, \"Dura Europos: The Unknown Pompeii of the Desert\"",
+    "url": "https://thecollector.com/dura-europos-pompeii-desert",
+    "quote": "On March 30, 1920, a British soldier was digging a trench and discovered the wall paintings of the Temple of Bel.",
+    "verified": true
+  },
+  {
+    "id": "dur-arch",
+    "citation": "Archaeology magazine, \"The Melting Pot of the Ancient Middle East\"",
+    "url": "https://archive.archaeology.org/online/features/dura_europos/",
+    "quote": "In 1920, British soldiers digging trenches near the Euphrates River came across ancient wall paintings.",
+    "verified": true
+  },
+  {
+    "id": "abm-k-europ",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 4, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "war selten von eines Europäers Fuß betreten worden",
+    "verified": true
+  },
+  {
+    "id": "abm-k-karm",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), in the passage on the garden-land of the city, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "noch die heutige beduinische Bezeichnung Karm Abu Mina",
+    "verified": true
+  },
+  {
+    "id": "abm-k-sippe",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 61, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "dessen Sippe seit altersher jeden Winter im Gebiete von",
+    "verified": true
+  },
+  {
+    "id": "abm-k-knabe",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 5, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "als ein Beduinenknabe eine vollständige Ampulle mit griechischer Inschrift schenkte",
+    "verified": true
+  },
+  {
+    "id": "abm-k-begl",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 3, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "unsere beduinischen Begleiter",
+    "verified": true
+  },
+  {
+    "id": "abm-k-junker",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 4, note 2, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "die er als Medina Kiffari, d. i. alte Stadt, auf seiner Karte",
+    "verified": true
+  },
+  {
+    "id": "abm-k-pacho",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 4, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "Pacho, der Erforscher der Cyrenaika, war 1825 an dem",
+    "verified": true
+  },
+  {
+    "id": "abm-k-arab",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 12, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "sah ein anonymer arabischer Reisender das Menasheiligtum",
+    "verified": true
+  },
+  {
+    "id": "abm-k-arabquelle",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 12, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "Sie war eine der wenigen literarischen Quellen, an welche die Entdeckungsexpedition sich halten konnte",
+    "verified": true
+  },
+  {
+    "id": "abm-k-ent",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 3, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "Der Tag der glücklichen Wiederauffindung jener christlichen Tempelstadt Ägyptens",
+    "verified": true
+  },
+  {
+    "id": "abm-k-zauja",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 112, note 1, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "dorten eine Zauja und Moschee für die Beduinen zu bauen",
+    "verified": true
+  },
+  {
+    "id": "abm-k-afrid",
+    "citation": "Karl Maria Kaufmann, Die Menasstadt und das Nationalheiligtum der altchristlichen Aegypter in der westalexandrinischen Wüste, vol. 1 (Leipzig: Hiersemann, 1910), p. 112, note 1, archive.org scan",
+    "url": "https://archive.org/details/ldpd_7138227_000",
+    "quote": "Afrid Bumna d. i. der Geist der antiken Stadt",
+    "verified": true
+  },
+  {
+    "id": "abm-egy",
+    "citation": "Egyptian Ministry of Tourism and Antiquities, \"Abu Mina\" (egymonuments.gov.eg)",
+    "url": "https://egymonuments.gov.eg/en/archaeological-sites/abu-mina-1",
+    "quote": "until they were discovered by the German archaeologist C.M. Kaufmann in the early 20th century",
+    "verified": true
+  },
+  {
+    "id": "abm-nadv",
+    "citation": "Catholic Encyclopedia, \"Menas\" (1911), New Advent",
+    "url": "https://www.newadvent.org/cathen/10178d.htm",
+    "quote": "the sanctuary was neglected and ultimately forgotten",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "mir-es-name",
+    "citation": "Wikipedia (Spanish), \"El Mirador (ciudad maya)\", opening of the article",
+    "url": "https://es.wikipedia.org/wiki/El_Mirador_(ciudad_maya)",
+    "quote": "El Mirador debe su nombre a los chicleros quienes observaron desde la cima de algunos edificios la vista y paisaje de la densa selva petenera",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "mir-es-formal",
+    "citation": "Wikipedia (Spanish), \"El Mirador (ciudad maya)\", same passage",
+    "url": "https://es.wikipedia.org/wiki/El_Mirador_(ciudad_maya)",
+    "quote": "los primeros reportes formales del sitio corresponden a las fotos que Percy Madeira publicó en 1930",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "mir-soy-name",
+    "citation": "Gustavo Montenegro, \"Este 2026 se cumple un siglo del hallazgo del sitio maya El Mirador en Petén, Guatemala\", Soy Migrante, 13 Feb 2026",
+    "url": "https://soymigrante.com/revista/este-2026-se-cumple-un-siglo-del-hallazgo-del-sitio-maya-el-mirador-en-peten-guatemala/",
+    "quote": "El Mirador debe su actual nombre a los madereros y extractores de chicle",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "mir-sm-urrutia",
+    "citation": "Smithsonian Magazine, May 2011, \"El Mirador, the Lost City of the Maya\" (copy hosted by Idaho State University, anthropology)",
+    "url": "https://www.isu.edu/media/libraries/anthropology/Mirador-Smithsonian52011-copy-2.pdf",
+    "quote": "an engineer who noted the presence of ruinas grandes",
+    "verified": true
+  },
+  {
+    "id": "mir-sm-official",
+    "citation": "Smithsonian Magazine, May 2011, \"El Mirador, the Lost City of the Maya\" (copy hosted by Idaho State University, anthropology)",
+    "url": "https://www.isu.edu/media/libraries/anthropology/Mirador-Smithsonian52011-copy-2.pdf",
+    "quote": "officially reported until",
+    "verified": true
+  },
+  {
+    "id": "mir-cmi-madeira",
+    "citation": "Carnegie Institution of Washington, Maya Research Program volumes I-IV (compiled history of CIW fieldwork; Ruppert and Denison expedition of 1933), archive.org scan",
+    "url": "https://archive.org/details/carnegie-maya-i-iv",
+    "quote": "is perhaps that seen by Percy Madeira during his aerial survey in 1931",
+    "verified": true
+  },
+  {
+    "id": "mir-cmi-water",
+    "citation": "Carnegie Institution of Washington, Maya Research Program volumes I-IV (compiled history of CIW fieldwork; Ruppert and Denison expedition of 1933), archive.org scan",
+    "url": "https://archive.org/details/carnegie-maya-i-iv",
+    "quote": "As there was no water, it was only possible to spend one day exploring.",
+    "verified": true
+  },
+  {
+    "id": "mir-cmi-bounty",
+    "citation": "Carnegie Institution of Washington, Maya Research Program volumes I-IV (compiled history of CIW fieldwork; Ruppert and Denison expedition of 1933), archive.org scan, on Sylvanus Morley's Petén search (citing Coe 1993)",
+    "url": "https://archive.org/details/carnegie-maya-i-iv",
+    "quote": "Morley advertised a bounty of $25 in gold to any chiclero (chicle tapper) who reported to him an unknown site with inscribed monuments",
+    "verified": true
+  },
+  {
+    "id": "mir-pari-graham",
+    "citation": "David Stuart, \"Ian Graham and the Maya\", The PARI Journal 18(1), 2017",
+    "url": "https://www.mesoweb.com/pari/publications/journal/1801/IanGraham.pdf",
+    "quote": "first (even amateur) archaeologist to survey El Mirador",
+    "verified": true
+  },
+  {
+    "id": "mir-rramw",
+    "citation": "Richard D. Hansen, \"An Early Maya Text from El Mirador, Guatemala\", Research Reports on Ancient Maya Writing 37, 1991",
+    "url": "https://www.mesoweb.com/bearc/cmr/RRAMW37.pdf",
+    "quote": "EL MIRADOR STELA 2 was discovered by Ian Graham in 1962",
+    "verified": true
+  },
+  {
+    "id": "mir-natgeo",
+    "citation": "National Geographic, \"Facts About the Holy Cities of El Mirador and Tikal, Guatemala\" (2016)",
+    "url": "https://www.nationalgeographic.com/travel/article/el-mirador-tikal-fast-facts-holy-city",
+    "quote": "The ruins of El Mirador were initially discovered in 1926",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "mir-abt",
+    "citation": "Amazing Bible Timeline, \"El Mirador (Guatemala): Early Maya City\"",
+    "url": "https://amazingbibletimeline.com/blog/el-mirador-guatemala-early-maya-city/",
+    "quote": "Although it was first discovered in 1926.",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "mir-tmrw",
+    "citation": "The Mayan Ruins Website, \"El Mirador\"",
+    "url": "https://www.themayanruinswebsite.com/el-mirador.html",
+    "quote": "The first serious exploration was in 1962 by renowned researcher Ian Graham",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-pu-entdeckt",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882 (Jan.-Mai 1883), Otto Puchstein, \"Bericht über eine Reise in Kurdistan\" (read 19 Oct. 1882; Gesammtsitzung 11 Jan. 1883), archive.org scan",
+    "url": "https://archive.org/details/sitzungsberichte1883deut",
+    "quote": "ein Monument zu untersuchen, welches derselbe auf früheren Reisen im Taurus, diesseits des Euphrat, entdeckt hatte",
+    "verified": true
+  },
+  {
+    "id": "nem-pu-kurden",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882 (Jan.-Mai 1883), Otto Puchstein, \"Bericht über eine Reise in Kurdistan\" (read 19 Oct. 1882; Gesammtsitzung 11 Jan. 1883), archive.org scan",
+    "url": "https://archive.org/details/sitzungsberichte1883deut",
+    "quote": "Nach kurzer Rast vertrauten wir uns der Führung einiger Kurden an und stiegen zu Fuss in dem rauhen kahlen Gebirge weiter hinauf",
+    "verified": true
+  },
+  {
+    "id": "nem-pu-arbeiter",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882 (Jan.-Mai 1883), Otto Puchstein, \"Bericht über eine Reise in Kurdistan\" (read 19 Oct. 1882; Gesammtsitzung 11 Jan. 1883), archive.org scan",
+    "url": "https://archive.org/details/sitzungsberichte1883deut",
+    "quote": "siedelte ich mit den wenigen kurdischen Arbeitern in eine Felshöhle über",
+    "verified": true
+  },
+  {
+    "id": "nem-pu-sesynk",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882 (Jan.-Mai 1883), Otto Puchstein, \"Bericht über eine Reise in Kurdistan\" (read 19 Oct. 1882; Gesammtsitzung 11 Jan. 1883), archive.org scan",
+    "url": "https://archive.org/details/sitzungsberichte1883deut",
+    "quote": "Ein auf dem Felde arbeitender Bauer nannte das räthselhafte Monument Sesynk und wusste von wunderbaren Schriften zu erzählen",
+    "verified": true
+  },
+  {
+    "id": "nem-pu-name",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882 (Jan.-Mai 1883), Otto Puchstein, \"Bericht über eine Reise in Kurdistan\" (read 19 Oct. 1882; Gesammtsitzung 11 Jan. 1883), archive.org scan",
+    "url": "https://archive.org/details/sitzungsberichte1883deut",
+    "quote": "konnte mir Hr. Sester voller Freude zum ersten Male den alles überragenden Nemrüddagh",
+    "verified": true
+  },
+  {
+    "id": "nem-pu-urik",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882 (Jan.-Mai 1883), Otto Puchstein, \"Bericht über eine Reise in Kurdistan\" (read 19 Oct. 1882; Gesammtsitzung 11 Jan. 1883), archive.org scan",
+    "url": "https://archive.org/details/sitzungsberichte1883deut",
+    "quote": "mussten wir in Urik wieder bei unserem alten Wirthe absteigen",
+    "verified": true
+  },
+  {
+    "id": "nem-sb1882-gesehen",
+    "citation": "K. Preuss. Akademie der Wissenschaften zu Berlin, Sitzungsberichte 1882, session report of Puchstein's letter from Diarbekr of 26 May 1882 (communicated by Conze), archive.org scan",
+    "url": "https://archive.org/details/sitzungsbericht00unkngoog",
+    "quote": "gesehenes Monument auf dem Nimrud-dagh unweit Gerger",
+    "verified": true
+  },
+  {
+    "id": "nem-versluys-bako",
+    "citation": "M. J. Versluys, Visual Style and Constructing Identity in the Hellenistic World: Nemrud Dağ and Commagene under Antiochos I (Cambridge University Press, 2017), archive.org scan; the passage reviews Humann and Puchstein, Reisen in Kleinasien und Nordsyrien (1890), p. 233",
+    "url": "https://archive.org/details/m-john-versluys-visual-style-and-constructing-identity-in-the-hellenistic-world-2017",
+    "quote": "Sester owed his discovery of the monument to the Kurdish workman Bakó",
+    "verified": true
+  },
+  {
+    "id": "nem-versluys-moltke",
+    "citation": "M. J. Versluys, Visual Style and Constructing Identity in the Hellenistic World: Nemrud Dağ and Commagene under Antiochos I (Cambridge University Press, 2017), archive.org scan, footnote on the 1830s Moltke survey",
+    "url": "https://archive.org/details/m-john-versluys-visual-style-and-constructing-identity-in-the-hellenistic-world-2017",
+    "quote": "used extensively as a point of reference but apparently without being inspected",
+    "verified": true
+  },
+  {
+    "id": "nem-ao-bako",
+    "citation": "Ancient Origins, \"Mount Nemrut\" (ancient-origins.net; no sources named)",
+    "url": "https://www.ancient-origins.net/articles/mount-nemrut",
+    "quote": "he hired a Kurdish man named Bâko to show him the site",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-ao-told",
+    "citation": "Ancient Origins, \"Mount Nemrut\" (ancient-origins.net; no sources named)",
+    "url": "https://www.ancient-origins.net/articles/mount-nemrut",
+    "quote": "they told him about some monumental statues that lay in ruins on Mount Nemrut or Nemrut Dag",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-natgeo-locals",
+    "citation": "National Geographic, \"The eighth wonder of the ancient world may have an untouched tomb\" (nationalgeographic.com)",
+    "url": "https://www.nationalgeographic.com/history/article/mount-nemrut-dag-wonder-of-the-ancient-world",
+    "quote": "Although locals always knew of the existence of the Nemrut ruins",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-natgeo-nimrod",
+    "citation": "National Geographic, \"The eighth wonder of the ancient world may have an untouched tomb\" (nationalgeographic.com)",
+    "url": "https://www.nationalgeographic.com/history/article/mount-nemrut-dag-wonder-of-the-ancient-world",
+    "quote": "According to local tradition, Nimrod once hunted on the slopes of Mount Nemrut.",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-natgeo-first",
+    "citation": "National Geographic, \"The eighth wonder of the ancient world may have an untouched tomb\" (nationalgeographic.com)",
+    "url": "https://www.nationalgeographic.com/history/article/mount-nemrut-dag-wonder-of-the-ancient-world",
+    "quote": "The first European to visit the site was German engineer Karl Sester.",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-dewiki-name",
+    "citation": "Wikipedia (German), \"Nemrut Dağı (Adıyaman)\", introduction",
+    "url": "https://de.wikipedia.org/wiki/Nemrut_Da%C4%9F%C4%B1_(Ad%C4%B1yaman)",
+    "quote": "Der heutige, türkische Name des Berges bezieht sich auf den sagenhaften, in Bibel und Koran vorkommenden König Nimrod",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-dewiki-sester",
+    "citation": "Wikipedia (German), \"Nemrut Dağı (Adıyaman)\", history of research",
+    "url": "https://de.wikipedia.org/wiki/Nemrut_Da%C4%9F%C4%B1_(Ad%C4%B1yaman)",
+    "quote": "1881 berichtete der Straßenbauingenieur Karl Sester in einem Brief an die Königlich-Preußische Akademie der Wissenschaften in Berlin von assyrischen Monumenten auf dem Berg",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-dewiki-rediscovered",
+    "citation": "Wikipedia (German), \"Nemrut Dağı (Adıyaman)\", introduction",
+    "url": "https://de.wikipedia.org/wiki/Nemrut_Da%C4%9F%C4%B1_(Ad%C4%B1yaman)",
+    "quote": "Die Kultstätte wurde 1881 vom deutschen Ingenieur Karl Sester wiederentdeckt",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-gac-discovered",
+    "citation": "Directorate General of Cultural Assets and Museums of Türkiye, \"A Majestic Mountaintop Sanctuary of Ancient Gods\", Google Arts & Culture",
+    "url": "https://artsandculture.google.com/story/qAXhBnA8A6xqyg",
+    "quote": "was discovered by Karl Sester in 1881",
+    "verified": true
+  },
+  {
+    "id": "nem-gac-sester-info",
+    "citation": "Directorate General of Cultural Assets and Museums of Türkiye, \"A Majestic Mountaintop Sanctuary of Ancient Gods\", Google Arts & Culture",
+    "url": "https://artsandculture.google.com/story/qAXhBnA8A6xqyg",
+    "quote": "attracted the attention of German authorities",
+    "verified": true
+  },
+  {
+    "id": "nem-gac-humann",
+    "citation": "Directorate General of Cultural Assets and Museums of Türkiye, \"A Majestic Mountaintop Sanctuary of Ancient Gods\", Google Arts & Culture",
+    "url": "https://artsandculture.google.com/story/qAXhBnA8A6xqyg",
+    "quote": "Karl Humann and Otto Puchstein came to Nemrut",
+    "verified": true
+  },
+  {
+    "id": "nem-gac-hamdi",
+    "citation": "Directorate General of Cultural Assets and Museums of Türkiye, \"A Majestic Mountaintop Sanctuary of Ancient Gods\", Google Arts & Culture",
+    "url": "https://artsandculture.google.com/story/qAXhBnA8A6xqyg",
+    "quote": "the first archaeological research conducted by the Ottomans",
+    "verified": true
+  },
+  {
+    "id": "nem-leiden",
+    "citation": "L. W. Kruijer and M. J. Versluys, on whether Antiochos I's monument at Nemrut Dağı is a cenotaph, Asia Minor Studien 107 (2025), pp. 17–27 (Leiden University repository)",
+    "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A4294438/view",
+    "quote": "From Karl Sester’s discovery of the monument of Nemrut Dağı at the end of the nineteenth century onwards",
+    "verified": true
+  },
+  {
+    "id": "nem-bibleplaces",
+    "citation": "BiblePlaces.com, \"Nemrut Dag\"",
+    "url": "https://www.bibleplaces.com/nemrut-dag/",
+    "quote": "Nemrut Dag was discovered by Karl Sester in 1881.",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-wiki-excavated",
+    "citation": "Wikipedia, \"Mount Nemrut\"",
+    "url": "https://en.wikipedia.org/wiki/Mount_Nemrut",
+    "quote": "a German engineer assessing transport routes for the Ottomans",
+    "verified": true,
+    "tertiary": true
+  },
+  {
+    "id": "nem-dewiki-moltke",
+    "citation": "Wikipedia (German), \"Nemrut Dağı (Adıyaman)\", history of research",
+    "url": "https://de.wikipedia.org/wiki/Nemrut_Da%C4%9F%C4%B1_(Ad%C4%B1yaman)",
+    "quote": "war ihm das Heiligtum auf dem Gipfel entgangen",
+    "verified": true,
+    "tertiary": true
+  },
 ];
