@@ -47,7 +47,7 @@ export function modelsOnRecord() {
  * headline answers. The matrix shows only these, so every cell means the same
  * thing. Sites added from the screen (scripts/already-known-screen.mts) have
  * fewer answers and fewer models until the bench is run on them in full; they
- * still have their own pages and can be on Evidence.
+ * still have their own pages and can be on Claims.
  */
 export function fullPanel(): Case[] {
   const n = BENCH?.samples ?? 0;

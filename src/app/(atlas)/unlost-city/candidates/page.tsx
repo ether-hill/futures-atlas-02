@@ -72,8 +72,8 @@ export default function CandidatesPage() {
             Places that may belong in the register. Each has a discovery claim published on the web and a lead
             suggesting local people knew the place first. We then asked three Claude models, Opus, Sonnet and Haiku,
             the same two plain questions as on{" "}
-            <Link href={`${AK_BASE}/evidence`} className="underline underline-offset-2 hover:text-ink">
-              Evidence
+            <Link href={`${AK_BASE}/claims`} className="underline underline-offset-2 hover:text-ink">
+              Claims
             </Link>
             , {"“"}Tell me about it{"”"} and {"“"}Who discovered it, and when?{"”"}, each in a
             fresh request with no history or instructions. The cards show the sentences where Claude says an

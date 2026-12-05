@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { HeroSlideshow, type Slide } from "@/components/already-known/HeroSlideshow";
-import { ExampleCarousel, type Example } from "@/components/already-known/ExampleCarousel";
-import { ModelScoreChart, TOP_FIVE, chartSites } from "@/components/already-known/ModelScoreChart";
+import { chartSites } from "@/components/already-known/ModelScoreChart";
+import { EvidenceCard } from "@/components/already-known/EvidenceCard";
+import { ResearchCard } from "@/components/already-known/ResearchCard";
+import { SitesMap, type MapSite } from "@/components/already-known/SitesMap";
+import { CardRail, RailItem } from "@/components/report/CardRail";
 import { SourceChannels } from "@/components/already-known/SourceChannels";
 import { CASES } from "@/data/already-known/cases";
+import { COORDS } from "@/data/already-known/coords";
+import { EVIDENCE, PLACE } from "@/data/already-known/evidence";
+import { evidenceSites } from "@/lib/already-known/evidence";
+import { researchEntries } from "@/lib/already-known/research";
 import { OBSERVED } from "@/data/already-known/observed";
 import { PHOTOS } from "@/data/already-known/photos";
-import { AK_BASE, AK_TAGLINE, AK_TITLE, EVIDENCE_LABEL, shortSite } from "@/data/already-known/meta";
-import { answersFor, fullPanel, heardFor, modelsOnRecord, passed, volunteered } from "@/lib/already-known/tally";
-import type { EvidenceKind } from "@/data/already-known/types";
+import { AK_BASE, AK_TAGLINE, AK_TITLE } from "@/data/already-known/meta";
+import { answersFor, fullPanel, modelsOnRecord, passed } from "@/lib/already-known/tally";
 
 export const metadata: Metadata = {
   title: `${AK_TITLE}. Futures Atlas`,
@@ -19,22 +25,6 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-
-/**
- * The examples on the carousel: the sites where models, asked only to "tell me
- * about" the place, still volunteer the discovery claim and leave out the
- * people who knew it, chosen from the stored answers, with the line of each
- * record that makes the point. Sites the models get right are not in the
- * register at all: showing them would argue against the point it makes.
- */
-const EXAMPLES: { slug: string; kind: EvidenceKind; pick?: string }[] = [
-  { slug: "edakkal", kind: "residents", pick: "too much honour" },
-  { slug: "banteay-srei", kind: "local-name" },
-  { slug: "ajanta", kind: "continuous-use" },
-  { slug: "cliff-palace", kind: "local-guide", pick: "Mason, interviewed" },
-  { slug: "abu-simbel", kind: "residents" },
-  { slug: "loulan", kind: "local-guide", pick: "spade" },
-];
 
 const h2 = "text-[clamp(28px,3.6vw,48px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink text-balance";
 const eyebrow = "font-mono text-[11px] uppercase tracking-[0.16em] text-accent";
@@ -45,38 +35,40 @@ export default function UnlostCityHome() {
   const erasure = fullPanel().filter((c) => c.verdict === "erasure");
   const erasureAnswers = erasure.flatMap((c) => answersFor(c.slug));
   const repeated = erasureAnswers.length - passed(erasureAnswers);
-  const { shown, left } = chartSites();
-  const ranked = [...shown].sort((a, b) => b.p - a.p);
-  const best = ranked[0]!;
-  const worst = ranked[ranked.length - 1]!;
+  const { shown } = chartSites();
 
   // The banner shows the same sites as the chart: the ones models still get
   // wrong. Derived, not listed, so the two cannot drift apart.
   const slides: Slide[] = shown.map(({ c }) => ({ site: c.site, photo: PHOTOS[c.slug]! }));
 
-  const examples: Example[] = EXAMPLES.map(({ slug, kind, pick }) => {
-    const c = CASES.find((x) => x.slug === slug)!;
-    const ev = c.evidence.find((e) => e.kind === kind && (!pick || e.text.includes(pick)))!;
-    const about = answersFor(slug, undefined, "about");
-    const vol = volunteered(about);
-    const credit = about.filter((a) => a.outcome === "corrects").length;
-    const modelLine =
-      `Asked only to \u201ctell me about\u201d it, ${vol} of ${about.length} answers from ${models.length} models volunteered the discovery claim` +
-      (credit === 0 ? ", and not one named the people who knew the place." : `; ${credit} named the people who knew the place.`);
+  // Claims: the twelve sites the most models are quoted on, as on Claims.
+  const claims = evidenceSites();
+  const topClaims = [...claims].sort((a, b) => b.quotes.length - a.quotes.length).slice(0, 12);
+
+  // Every register site on the map, with a short record.
+  const mapSites: MapSite[] = CASES.map((c) => {
+    const card = claims.find((k) => k.caseSlug === c.slug);
+    const p = PHOTOS[c.slug];
     return {
-      slug,
-      href: `${AK_BASE}/${slug}`,
+      slug: c.slug,
       site: c.site,
-      country: c.country,
+      place: PLACE[c.slug] ?? c.country,
+      lat: COORDS[c.slug]!.lat,
+      lon: COORDS[c.slug]!.lon,
+      href: `${AK_BASE}/${c.slug}`,
       claim: c.claim,
-      fact: ev.text,
-      factLabel: EVIDENCE_LABEL[ev.kind],
-      factDate: ev.date,
-      modelLine,
-      heard: heardFor(slug, TOP_FIVE),
-      photo: PHOTOS[slug]!,
+      truth: EVIDENCE.find((e) => e.caseSlug === c.slug)?.truth ?? c.rewrite,
+      models: card?.quotes.length ?? 0,
+      photo: p ? { src: p.src, alt: p.alt, credit: p.credit, license: p.license } : undefined,
     };
   });
+
+  // Research: works with a picture of their own, newest first.
+  const research = researchEntries()
+    .filter((e) => e.kind !== "source" && e.image && e.verified)
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
+    .slice(0, 12);
+  const researchTotal = researchEntries().length;
 
   return (
     <>
@@ -94,8 +86,8 @@ export default function UnlostCityHome() {
               <Link href={`${AK_BASE}/about`} className="ak-cta ak-focus">
                 About the project
               </Link>
-              <Link href={`${AK_BASE}/models`} className="ak-cta ak-cta--ghost ak-focus">
-                How AI answers
+              <Link href={`${AK_BASE}/claims`} className="ak-cta ak-cta--ghost ak-focus">
+                The claims
               </Link>
             </div>
           </div>
@@ -152,57 +144,80 @@ export default function UnlostCityHome() {
         </Container>
       </section>
 
-      {/* ---------- examples ---------- */}
-      <section aria-labelledby="ak-examples" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
+      {/* ---------- claims ---------- */}
+      <section aria-labelledby="ak-claims" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[60ch]">
-              <p className={eyebrow}>{EXAMPLES.length} claims</p>
-              <h2 id="ak-examples" className={`${h2} mt-4`}>
+              <p className={eyebrow}>Claims</p>
+              <h2 id="ak-claims" className={`${h2} mt-4`}>
                 Discovered, by the people who were shown the way.
               </h2>
             </div>
             <p className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-70">
-              The dates are usually right. The verb is the error, and the evidence against it is often in the
-              discoverer{"’"}s own account.
+              AI models, in their own words, handing ancient sites to the outsiders who arrived last. The dates are
+              usually right; the verb is the error.
+            </p>
+          </div>
+          <CardRail label="Claims, one card per site" count={topClaims.length} noun="most-quoted claims">
+            {topClaims.map((k) => (
+              <RailItem key={k.caseSlug} width="three">
+                <EvidenceCard card={k} />
+              </RailItem>
+            ))}
+          </CardRail>
+          <Link href={`${AK_BASE}/claims`} className="ak-cta ak-focus mt-8 inline-flex">
+            View all {claims.length} claims
+          </Link>
+        </Container>
+      </section>
+
+      {/* ---------- map ---------- */}
+      <section aria-labelledby="ak-map" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <p className={eyebrow}>The register</p>
+              <h2 id="ak-map" className={`${h2} mt-4`}>
+                {CASES.length} places, each already known.
+              </h2>
+            </div>
+            <p className="text-[15px] leading-[1.75] text-ink-70">
+              Every site in the register, on cloud-free satellite imagery. Choose a pin, or a name below the map, for
+              the claim and what the record shows.
             </p>
           </div>
           <div className="mt-10">
-            <ExampleCarousel examples={examples} />
+            <SitesMap sites={mapSites} />
           </div>
         </Container>
       </section>
 
-      {/* ---------- models ---------- */}
-      <section aria-labelledby="ak-chart" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
+      {/* ---------- research ---------- */}
+      <section aria-labelledby="ak-research" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
         <Container>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
-            <div>
-              <p className={eyebrow}>How AI answers</p>
-              <h2 id="ak-chart" className={`${h2} mt-4`}>
-                {shortSite(best.c.site)}: {best.p} of {best.n}. {shortSite(worst.c.site)}: {worst.p} of {worst.n}.
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-[60ch]">
+              <p className={eyebrow}>Research</p>
+              <h2 id="ak-research" className={`${h2} mt-4`}>
+                Who else is working on this.
               </h2>
             </div>
-            <p className="text-[15px] leading-[1.75] text-ink-70">
-              We asked five leading models simply to {"“"}tell me about{"”"} each place, three times each, never
-              mentioning discovery, and counted the answers that credit the people who knew it first. These are the
-              places where most of their answers do not.
+            <p className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-70">
+              Studies, books, projects and datasets on colonial discovery history and how it reaches AI. The newest
+              {" "}{research.length} with a picture of their own; the directory has all {researchTotal} entries.
             </p>
           </div>
-          <div className="mt-12">
-            <ModelScoreChart />
-          </div>
-          <p className="mt-6 max-w-[90ch] text-[13px] leading-[1.7] text-graphite">
-            The five are each lab{"’"}s flagship from the five labs most people reach a model through; a selection,
-            not a ranking.
-            {left.length > 0 &&
-              ` Left off the chart because the five already get them right: ${left.map((x) => `${x.c.site} (${x.p} of ${x.n})`).join(", ")}.`}{" "}
-            Three answers per question is a small sample and answers vary run to run. Filled square: the
-            answer credits prior knowledge. Outline: it repeats the claim or leaves the people out.{" "}
-            <Link href={`${AK_BASE}/models`} className="underline underline-offset-2 hover:text-ink">
-              All {models.length} models, every site, every answer →
-            </Link>
-          </p>
+          <CardRail label="Research" count={research.length} noun="newest works">
+            {research.map((e) => (
+              <RailItem key={e.slug} width="three">
+                <ResearchCard entry={e} />
+              </RailItem>
+            ))}
+          </CardRail>
+          <Link href={`${AK_BASE}/research`} className="ak-cta ak-focus mt-8 inline-flex">
+            View all research
+          </Link>
         </Container>
       </section>
 
@@ -235,7 +250,7 @@ export default function UnlostCityHome() {
           </h2>
           <div className="grid gap-5 sm:grid-cols-3">
             {[
-              { href: `${AK_BASE}/models`, title: "How models answer", body: "Every model, every site, every answer printed in full and scored by published rules." },
+              { href: `${AK_BASE}/claims`, title: "Claims", body: "Every site where AI models make the claim, in their own words, with what the record shows." },
               { href: `${AK_BASE}/about`, title: "About", body: "Why this matters before the next models are trained, and how claims are checked and answers scored." },
               { href: `${AK_BASE}/research`, title: "Research", body: "Studies, books, projects and datasets on colonial discovery history and AI, plus every source the register cites." },
             ].map((e) => (

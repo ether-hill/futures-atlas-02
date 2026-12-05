@@ -104,10 +104,7 @@ export default function AboutPage() {
           </dl>
           <p className="pb-6 font-mono text-[10.5px] leading-[1.6] tracking-[0.04em] text-graphite">
             Computed from the stored answers on every page load, none typed in. Answers to {"“"}Tell me about X.{"”"}, three per
-            model per site.{" "}
-            <Link href={`${AK_BASE}/models`} className="underline underline-offset-2 hover:text-ink">
-              Every answer
-            </Link>
+            model per site.
           </p>
         </Container>
       </section>

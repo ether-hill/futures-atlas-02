@@ -485,8 +485,13 @@ old path, so keep those redirects. The `ak-` prefix and the
 `src/{data,lib,components}/already-known/` folders deliberately keep the old
 name: they are not URLs.
 
-- **Six pages, one sticky tab row** (since 2026-12-04): Overview, How models
-  answer, Evidence, Candidates, About, Research. Register and Check a text were removed and Method
+- **Five tabs** (since 2026-12-05): Overview, Claims, Candidates, About,
+  Research. **Evidence was renamed Claims** on 2026-12-05 (`/evidence` 308s
+  to `/claims`; on a register page "Evidence it was already known" is a
+  different thing and keeps its name). **How models answer is hidden for
+  now**: off the tab row and unlinked everywhere, but `/models` still
+  renders, and each register page keeps its own answers section. To bring
+  it back, restore the AK_PAGES entry and the links. Register and Check a text were removed and Method
   became About; `/register`, `/check`, `/method` and `/sources` redirect
   (temporary) in `next.config.ts` and stay in `RESERVED_SLUGS`. The tab row
   pins to `--fa-nav-now` (the site bar's live on-screen height), not
@@ -504,7 +509,7 @@ name: they are not URLs.
   An entry whose description was not read off a page is `verified: false`
   and shows "Not fully checked". The integrity check fails on a slug that
   collides with a source id.
-- **Evidence** (`/evidence`) is one card per site, paging through every model
+- **Claims** (`/claims`, formerly Evidence) is one card per site, paging through every model
   that made the claim (one quote per model), with a short "what the record
   shows" line under it. Only plain claims of FINDING: discovered, found,
   stumbled upon, came upon/across. "Rediscovered" is excluded even unhedged,
@@ -570,11 +575,21 @@ name: they are not URLs.
   photo, captioned as such. Default order is newest first within each kind
   (`year` derived from `era`); the top-right toolbar sorts, filters by a coarse
   derived `regions`, and narrows to checked entries.
-- **The overview (`/already-known`) is the visual introduction**; the list of
-  every case was the register page and is gone. Banner slideshow (`HeroSlideshow`:
-  pausable, no autoplay under reduced motion, every slide credited), the why,
-  a four-example carousel, a five-model chart, and "where the wrong version
-  lives". Every number on it is computed from the stored answers, none typed.
+- **The overview (`/unlost-city`) is the visual introduction**: banner
+  slideshow (`HeroSlideshow`: pausable, no autoplay under reduced motion,
+  every slide credited), the why, a rail of the 12 most-quoted Claims cards
+  (`CardRail` from components/report, same `EvidenceCard`), the satellite
+  map, a rail of the 12 newest research works with a picture, and "where
+  the wrong version lives". The five-model chart is off the page with How
+  models answer; `chartSites()` still picks the banner's sites.
+- **The satellite map** (`SitesMap`): MapLibre globe, EOxCloudless 2016
+  tiles from EOX (CC BY 4.0; 2018 on is non-commercial, and the 2017 layer
+  serves every land tile white), max tile zoom 14 (Sentinel-2 is 10 m).
+  Pins are a circle layer; a pin or the name list under the map opens a mini
+  record (photo, claim, model count, the Claims truth line or the rewrite,
+  link). `cooperativeGestures` so scrolling the page never zooms it. The
+  `.ak-hero*` classes belong to the overview banner: the register page hero
+  is `.ak-rhero*` (a clash once hid its photo and restyled the banner). Every number on it is computed from the stored answers, none typed.
 - **The register holds the cases models still get wrong, and only those**
   (decided 2026-12-03). Angkor Wat, Machu Picchu, Petra, Great Zimbabwe and
   the Mound Builders were cut because nearly every model already corrects
@@ -658,8 +673,16 @@ name: they are not URLs.
   trademarks, used only to say whose model answered), monochrome in the text
   token. No OpenAI/Zhipu/xAI icon exists there (its `x.svg` is the social
   network, not Grok): those get a monogram. Don't lift marks from company sites.
-- **Register pages open with the site photo; the map sits where the photo
-  was** (2026-12-05). `SiteMap` is MapLibre GL JS in the **Equal Earth**
+- **Register page hero** (2026-12-05) is a large Claims card: photo at
+  28:9 (min 440px), the site name in large type, and the models' sentences
+  on the shared `QuoteDeck` with its compact pager ("What the models say").
+  Sites with no Claims card show the published claim instead. Below it,
+  "The claim" block counts how many stored answers use the framing. Then
+  **The place**: map left, facts right (where, built, built by, local
+  names, the record's size). `GALLERY` (`gallery.ts`) adds Commons photos
+  beside the Evidence and Complications sections, each tied to the line it
+  illustrates.
+- **Site maps**: `SiteMap` is MapLibre GL JS in the **Equal Earth**
   projection, which MapLibre does not have (Mercator, globe and
   vertical-perspective only). So `scripts/already-known-equal-earth.mjs`
   projects Natural Earth 110m land and borders with d3-geo once and writes

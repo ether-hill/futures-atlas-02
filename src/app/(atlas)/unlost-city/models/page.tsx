@@ -152,8 +152,8 @@ export default function ModelsPage() {
                   {later.length} more sites were added from a screen with fewer answers per model, so they are left out
                   of this table until every model has been asked in full. Their answers are on their own pages, and the
                   plainest of them are on{" "}
-                  <Link href={`${AK_BASE}/evidence`} className="underline underline-offset-2 hover:text-ink">
-                    Evidence
+                  <Link href={`${AK_BASE}/claims`} className="underline underline-offset-2 hover:text-ink">
+                    Claims
                   </Link>
                   .
                 </p>

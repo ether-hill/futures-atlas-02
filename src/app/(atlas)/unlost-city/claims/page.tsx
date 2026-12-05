@@ -8,19 +8,19 @@ import { AK_BASE, AK_TITLE } from "@/data/already-known/meta";
 import { evidenceSites } from "@/lib/already-known/evidence";
 
 export const metadata: Metadata = {
-  title: `Evidence. ${AK_TITLE}. Futures Atlas`,
+  title: `Claims. ${AK_TITLE}. Futures Atlas`,
   description: "AI models, in their own words, handing ancient sites to the outsiders who arrived last.",
   robots: { index: false },
 };
 
-export default function EvidencePage() {
+export default function ClaimsPage() {
   const sites = evidenceSites();
   const shown = CASES.filter((c) => sites.some((k) => k.caseSlug === c.slug));
   return (
     <section className="py-[clamp(36px,5vw,72px)]">
       <Container>
         <div className="max-w-[68ch]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Evidence</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Claims</p>
           <h1 className="mt-3 text-[clamp(30px,4.4vw,58px)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink text-balance">
             In their own words.
           </h1>

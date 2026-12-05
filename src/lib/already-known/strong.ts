@@ -1,5 +1,5 @@
 /**
- * Plain claims of finding, in sentences no qualifier excuses: what Evidence
+ * Plain claims of finding, in sentences no qualifier excuses: what Claims
  * and Candidates print. Shared by the screen script and the pages, so no
  * imports here (the script runs under plain Node); the caller passes the
  * scorer's QUALIFIERS.

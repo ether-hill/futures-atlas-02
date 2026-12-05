@@ -13,7 +13,16 @@ function initials(name: string) {
  * image gets a monogram: a directory that invents covers would be worse than
  * one that admits a gap. A register source shows the line we cite instead.
  */
-export function ResearchCard({ entry: e, activeTag, onTag }: { entry: ResearchEntry; activeTag: string | null; onTag: (t: string) => void }) {
+export function ResearchCard({
+  entry: e,
+  activeTag = null,
+  onTag,
+}: {
+  entry: ResearchEntry;
+  activeTag?: string | null;
+  /** Without it (a rail elsewhere) the tags are plain labels, not filters. */
+  onTag?: (t: string) => void;
+}) {
   const isSource = e.kind === "source";
   return (
     <article id={e.slug} className="rs-card" data-kind={e.kind}>
@@ -65,11 +74,17 @@ export function ResearchCard({ entry: e, activeTag, onTag }: { entry: ResearchEn
 
         {e.tags.length > 0 && (
           <div className="rs-tags">
-            {e.tags.map((t) => (
-              <button key={t} type="button" className="rs-tag" onClick={() => onTag(t)} data-on={activeTag === t}>
-                {t}
-              </button>
-            ))}
+            {e.tags.map((t) =>
+              onTag ? (
+                <button key={t} type="button" className="rs-tag" onClick={() => onTag(t)} data-on={activeTag === t}>
+                  {t}
+                </button>
+              ) : (
+                <span key={t} className="rs-tag">
+                  {t}
+                </span>
+              ),
+            )}
           </div>
         )}
 

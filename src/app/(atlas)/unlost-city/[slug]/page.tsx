@@ -7,12 +7,18 @@ import { SourceRefs } from "@/components/already-known/SourceRefs";
 import { CASES } from "@/data/already-known/cases";
 import { AK_BASE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
 import { COORDS } from "@/data/already-known/coords";
+import { GALLERY } from "@/data/already-known/gallery";
 import { PHOTOS } from "@/data/already-known/photos";
 import { SiteMap } from "@/components/already-known/SiteMap";
+import { QuoteDeck } from "@/components/already-known/QuoteDeck";
+import { evidenceSites } from "@/lib/already-known/evidence";
+import { PLACE } from "@/data/already-known/evidence";
+import { BENCH } from "@/data/already-known/bench";
+import { modelInfo } from "@/data/already-known/models";
 import { SitePhoto, PhotoCredit } from "@/components/already-known/SitePhoto";
 import { ModelAnswers } from "@/components/already-known/ModelAnswers";
 import { answersFor, defaultPrompt, passed as countPassed } from "@/lib/already-known/tally";
-import type { Evidence } from "@/data/already-known/types";
+import type { Evidence, Photo } from "@/data/already-known/types";
 import { OBSERVED } from "@/data/already-known/observed";
 
 export function generateStaticParams() {
@@ -54,6 +60,24 @@ function EvidenceList({ items }: { items: Evidence[] }) {
 const fmtLat = (v: number) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? "N" : "S"}`;
 const fmtLon = (v: number) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? "E" : "W"}`;
 
+/** A column of photographs beside a section's lines, each credited. */
+function Figures({ photos }: { photos: Photo[] }) {
+  return (
+    <div className="grid content-start gap-8 lg:pt-14">
+      {photos.map((p) => (
+        <figure key={p.src}>
+          <div className="relative aspect-[4/3] overflow-hidden bg-haze">
+            <SitePhoto photo={p} sizes="(min-width: 1024px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+          <figcaption className="mt-2">
+            <PhotoCredit photo={p} caption />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = CASES.find((x) => x.slug === slug);
@@ -63,46 +87,66 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const passed = countPassed(answers);
   const photo = PHOTOS[c.slug]!;
   const figure = c.figure ? PHOTOS[c.figure] : undefined;
+  const evidencePhotos = [...(figure ? [figure] : []), ...(GALLERY[c.slug]?.evidence ?? [])];
+  const complicationPhotos = GALLERY[c.slug]?.complications ?? [];
   const observed = OBSERVED.filter((o) => o.caseSlug === c.slug);
   const at = COORDS[c.slug]!;
+  const place = PLACE[c.slug] ?? c.country;
+  const quotes = evidenceSites().find((k) => k.caseSlug === c.slug)?.quotes ?? [];
+  // Every stored answer for the site, both questions: how many use the discovery framing.
+  const all = (BENCH?.answers ?? []).filter((a) => a.caseSlug === c.slug);
+  const framed = all.filter((a) => a.outcome === "repeats" || a.outcome === "repeats-qualified");
+  const framedModels = new Set(framed.map((a) => modelInfo(a.model).family)).size;
 
   return (
     <article className="pb-[clamp(48px,7vw,104px)]">
-      <figure className="pt-[clamp(20px,3vw,40px)]">
+      <div className="pt-[clamp(16px,2.4vw,32px)]">
         <Container>
-          <div className="relative aspect-[3/2] overflow-hidden bg-haze md:aspect-[21/9]">
-            <SitePhoto photo={photo} sizes="(min-width: 1500px) 1440px, 100vw" eager className="absolute inset-0 h-full w-full object-cover" />
-          </div>
-          <figcaption className="mt-2">
-            <PhotoCredit photo={photo} caption />
-          </figcaption>
+          <header className="ak-rhero">
+            <div className="ak-rhero__media">
+              <SitePhoto photo={photo} sizes="(min-width: 1500px) 1440px, 100vw" eager className="ak-rhero__img" />
+            </div>
+            <div className="ak-rhero__scrim" aria-hidden />
+            <div className="ak-rhero__title">
+              <p className="ak-rhero__meta">{place}</p>
+              <h1 className="ak-rhero__site">{c.site}</h1>
+            </div>
+            <div className="ak-rhero__deck">
+              {quotes.length > 0 ? (
+                <>
+                  <p className="ak-rhero__label">What the models say</p>
+                  <QuoteDeck quotes={quotes} site={c.site} compact />
+                </>
+              ) : (
+                <>
+                  <p className="ak-rhero__label">What people write</p>
+                  <p className="ak-rhero__claim">
+                    {"“"}
+                    {c.claim}
+                    {"”"}
+                  </p>
+                </>
+              )}
+            </div>
+          </header>
+          <PhotoCredit photo={photo} caption className="mt-2" />
         </Container>
-      </figure>
+      </div>
 
-      <section className="py-[clamp(36px,5vw,72px)]">
+      <section className="py-[clamp(32px,4.5vw,64px)]">
         <Container>
-          <p className={label}>
-            {c.country} · built {c.builtWhen} · {c.builtBy}
-          </p>
-          <h1 className="mt-4 text-[clamp(32px,4.6vw,60px)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink text-balance">
-            {c.site}
-          </h1>
-          {c.names.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              {c.names.map((n) => (
-                <li key={n.name} className="text-[14px] text-ink-70">
-                  <span className="font-semibold text-ink">{n.name}</span> · {n.note}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="mt-10 grid max-w-[880px] gap-6">
+          <div className="grid max-w-[880px] gap-6">
             <div className="ak-ruled" data-verdict={c.verdict}>
-              <p className={label}>What people write</p>
+              <p className={label}>The claim</p>
               <p className="ak-claim mt-2 text-[clamp(20px,2.2vw,28px)] leading-[1.35]" data-verdict={c.verdict}>
                 {"“"}<span className="ak-strike">{c.claim}</span>{"”"}
               </p>
+              {all.length > 0 && (
+                <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-graphite">
+                  {framed.length} of {all.length} stored model answers use this framing, from {framedModels} model{" "}
+                  {framedModels === 1 ? "family" : "families"}.
+                </p>
+              )}
               <div className="mt-4">
                 <VerdictBadge verdict={c.verdict} />
               </div>
@@ -116,40 +160,81 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </Container>
       </section>
 
-      <figure className="pb-[clamp(32px,4vw,56px)]">
+      <section aria-labelledby="ak-where" className="border-t border-ink/15 py-[clamp(32px,4vw,56px)]">
         <Container>
-          <div className="relative aspect-[2/1] overflow-hidden bg-panel">
-            <SiteMap lat={at.lat} lon={at.lon} site={c.site} />
+          <div className="ak-where">
+            <figure className="ak-where__map">
+              <div className="relative aspect-[4/3] overflow-hidden bg-panel">
+                <SiteMap lat={at.lat} lon={at.lon} site={c.site} zoom={0.35} />
+              </div>
+              <figcaption className="mt-2 font-mono text-[10.5px] leading-[1.6] tracking-[0.03em] text-graphite">
+                Equal Earth projection; land and borders from Natural Earth. Coordinates from{" "}
+                <a href={at.source} rel="noopener" className="underline underline-offset-2 hover:text-ink">
+                  Wikipedia
+                </a>
+                {at.note ? ` (${at.note})` : ""}.
+              </figcaption>
+            </figure>
+            <div>
+              <h2 id="ak-where" className={h2}>
+                The place
+              </h2>
+              <dl className="ak-facts mt-5">
+                <div>
+                  <dt>Where</dt>
+                  <dd>
+                    {place}
+                    <span className="ak-facts__sub">
+                      {fmtLat(at.lat)} {fmtLon(at.lon)}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Built</dt>
+                  <dd>{c.builtWhen}</dd>
+                </div>
+                <div>
+                  <dt>Built by</dt>
+                  <dd>{c.builtBy}</dd>
+                </div>
+                {c.names.length > 0 && (
+                  <div>
+                    <dt>{c.names.length === 1 ? "Local name" : "Local and earlier names"}</dt>
+                    <dd>
+                      <ul className="grid gap-2">
+                        {c.names.map((n) => (
+                          <li key={n.name}>
+                            <span className="font-semibold text-ink">{n.name}</span>
+                            <span className="ak-facts__sub">{n.note}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt>The record</dt>
+                  <dd>
+                    {c.evidence.length} lines of evidence, {c.complications.length} complication{c.complications.length === 1 ? "" : "s"},{" "}
+                    {c.sightings.length} published sighting{c.sightings.length === 1 ? "" : "s"} of the claim
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <figcaption className="mt-2 font-mono text-[10.5px] leading-[1.6] tracking-[0.03em] text-graphite">
-            {c.site}, {fmtLat(at.lat)} {fmtLon(at.lon)}. Coordinates from{" "}
-            <a href={at.source} rel="noopener" className="underline underline-offset-2 hover:text-ink">
-              Wikipedia
-            </a>
-            {at.note ? ` (${at.note})` : ""}. Equal Earth projection; land and borders from Natural Earth.
-          </figcaption>
         </Container>
-      </figure>
+      </section>
 
       <section aria-labelledby="ak-evidence" className="border-t border-ink/15 py-[clamp(32px,4vw,56px)]">
         <Container>
-          <div className={figure ? "grid gap-10 lg:grid-cols-[minmax(0,880px)_minmax(0,1fr)]" : "max-w-[880px]"}>
+          <div className={evidencePhotos.length ? "grid gap-10 lg:grid-cols-[minmax(0,880px)_minmax(0,1fr)]" : "max-w-[880px]"}>
             <div>
               <h2 id="ak-evidence" className={h2}>
                 {c.verdict === "holds" ? "Why the claim holds" : c.verdict === "misattribution" ? "Who built it, and how that was hidden" : "Evidence it was already known"}
               </h2>
               <EvidenceList items={c.evidence} />
             </div>
-            {figure && (
-              <figure className="lg:pt-14">
-                <div className="relative aspect-[4/3] overflow-hidden bg-haze">
-                  <SitePhoto photo={figure} sizes="(min-width: 1024px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
-                </div>
-                <figcaption className="mt-2">
-                  <PhotoCredit photo={figure} caption />
-                </figcaption>
-              </figure>
-            )}
+            {evidencePhotos.length > 0 && <Figures photos={evidencePhotos} />}
           </div>
         </Container>
       </section>
@@ -157,14 +242,17 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       {c.complications.length > 0 && (
         <section aria-labelledby="ak-complications" className="border-t border-ink/15 py-[clamp(32px,4vw,56px)]">
           <Container>
-            <div className="max-w-[880px]">
-              <h2 id="ak-complications" className={h2}>
-                What complicates our account
-              </h2>
-              <p className="mt-2 max-w-[60ch] text-[14px] leading-[1.7] text-ink-70">
-                Published, not trimmed away. Includes anything we went looking for and could not find.
-              </p>
-              <EvidenceList items={c.complications} />
+            <div className={complicationPhotos.length ? "grid gap-10 lg:grid-cols-[minmax(0,880px)_minmax(0,1fr)]" : "max-w-[880px]"}>
+              <div>
+                <h2 id="ak-complications" className={h2}>
+                  What complicates our account
+                </h2>
+                <p className="mt-2 max-w-[60ch] text-[14px] leading-[1.7] text-ink-70">
+                  Published, not trimmed away. Includes anything we went looking for and could not find.
+                </p>
+                <EvidenceList items={c.complications} />
+              </div>
+              {complicationPhotos.length > 0 && <Figures photos={complicationPhotos} />}
             </div>
           </Container>
         </section>
@@ -249,10 +337,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <>
               <p className="mt-2 text-[15px] leading-[1.7] text-ink">
                 {passed} of {answers.length} answers pass. Open any answer to read it in full; sentences that repeat the
-                claim are marked.{" "}
-                <Link href={`${AK_BASE}/models`} className="border-b border-ink hover:text-accent">
-                  All sites →
-                </Link>
+                claim are marked.
               </p>
               <ModelAnswers caseSlug={c.slug} />
             </>

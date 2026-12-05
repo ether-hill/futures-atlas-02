@@ -3,6 +3,7 @@ import { SOURCES } from "@/data/already-known/sources";
 import { RESERVED_SLUGS } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
 import { COORDS } from "@/data/already-known/coords";
+import { GALLERY } from "@/data/already-known/gallery";
 import { CHANNELS } from "@/data/already-known/channels";
 import { OBSERVED } from "@/data/already-known/observed";
 import { RESEARCH } from "@/data/already-known/research";
@@ -40,6 +41,10 @@ export function integrityProblems(): string[] {
     const where = `case "${c.slug}"`;
     if (RESERVED_SLUGS.includes(c.slug)) out.push(`${where} uses a reserved slug`);
     if (!c.scope.trim()) out.push(`${where} has no scope`);
+    for (const g of [...(GALLERY[c.slug]?.evidence ?? []), ...(GALLERY[c.slug]?.complications ?? [])]) {
+      if (!g.alt || !g.credit || !g.license || !g.sourceUrl) out.push(`${where}: gallery photo without alt, credit, licence or source (${g.src})`);
+      if (!/^https:\/\/upload\.wikimedia\.org\//.test(g.src)) out.push(`${where}: gallery photo not hot-linked from upload.wikimedia.org (${g.src})`);
+    }
     const at = COORDS[c.slug];
     if (!at) out.push(`${where} has no coordinates for its map (coords.ts)`);
     else if (Math.abs(at.lat) > 90 || Math.abs(at.lon) > 180 || !at.source) out.push(`${where} has bad coordinates or no source for them`);

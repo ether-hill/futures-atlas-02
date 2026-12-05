@@ -38,7 +38,7 @@ function paint(el: HTMLElement) {
 }
 
 /** A locator map in the Equal Earth projection, drawn by MapLibre GL JS. */
-export function SiteMap({ lat, lon, site }: { lat: number; lon: number; site: string }) {
+export function SiteMap({ lat, lon, site, zoom = 0 }: { lat: number; lon: number; site: string; zoom?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -97,7 +97,20 @@ export function SiteMap({ lat, lon, site }: { lat: number; lon: number; site: st
         m.on("error", () => setFailed(true));
         // No zooming out past the whole world (maxBounds would crop the poles
         // instead: it forbids any view wider than its box).
-        m.once("load", () => m.setMinZoom(m.getZoom()));
+        // Then lean in toward the site by `zoom` levels (a narrow box would
+        // otherwise show the whole world small, mostly empty above and below).
+        m.once("load", () => {
+          if (!zoom) return m.setMinZoom(m.getZoom());
+          // Fill the box with the world (maxBounds raises the zoom until no
+          // empty band shows above or below), then lean in by `zoom` levels,
+          // centred on the site as far as the edges allow.
+          m.setMaxBounds([
+            [-179.9, -65.6],
+            [179.9, 65.6],
+          ]);
+          m.setMinZoom(m.getZoom());
+          m.jumpTo({ center: at, zoom: m.getZoom() + zoom });
+        });
         // Follow theme switches: the tokens change, the paint is re-read.
         observer = new MutationObserver(() => {
           if (!map?.isStyleLoaded()) return;
@@ -121,7 +134,7 @@ export function SiteMap({ lat, lon, site }: { lat: number; lon: number; site: st
       observer?.disconnect();
       map?.remove();
     };
-  }, [lat, lon]);
+  }, [lat, lon, zoom]);
 
   return (
     <div

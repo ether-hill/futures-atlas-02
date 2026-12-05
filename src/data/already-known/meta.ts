@@ -10,8 +10,7 @@ export const AK_BASE = "/unlost-city";
 
 export const AK_PAGES = [
   { label: "Overview", href: AK_BASE },
-  { label: "How models answer", href: `${AK_BASE}/models` },
-  { label: "Evidence", href: `${AK_BASE}/evidence` },
+  { label: "Claims", href: `${AK_BASE}/claims` },
   { label: "Candidates", href: `${AK_BASE}/candidates` },
   { label: "About", href: `${AK_BASE}/about` },
   { label: "Research", href: `${AK_BASE}/research` },
@@ -20,7 +19,7 @@ export const AK_PAGES = [
 /** Case slugs may not take these: they are the project's own pages. */
 // "register", "check", "method" and "sources" were pages once and now redirect,
 // so they stay reserved: a case there would be shadowed by the redirect.
-export const RESERVED_SLUGS = ["register", "check", "models", "method", "sources", "about", "research", "evidence", "candidates"];
+export const RESERVED_SLUGS = ["register", "check", "models", "method", "sources", "about", "research", "evidence", "claims", "candidates"];
 
 export const VERDICT_ORDER: Verdict[] = ["erasure", "misattribution", "holds"];
 

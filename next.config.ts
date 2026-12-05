@@ -248,6 +248,7 @@ const nextConfig: NextConfig = {
       { source: "/already-known/sources", destination: "/unlost-city/research", permanent: true },
       { source: "/already-known", destination: "/unlost-city", permanent: true },
       { source: "/already-known/:path*", destination: "/unlost-city/:path*", permanent: true },
+      { source: "/unlost-city/evidence", destination: "/unlost-city/claims", permanent: true },
       { source: "/unlost-city/register", destination: "/unlost-city", permanent: false },
       { source: "/unlost-city/check", destination: "/unlost-city", permanent: false },
       { source: "/unlost-city/method", destination: "/unlost-city/about", permanent: false },
