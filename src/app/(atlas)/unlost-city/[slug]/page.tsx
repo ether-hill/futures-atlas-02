@@ -6,7 +6,9 @@ import { VerdictBadge } from "@/components/already-known/VerdictBadge";
 import { SourceRefs } from "@/components/already-known/SourceRefs";
 import { CASES } from "@/data/already-known/cases";
 import { AK_BASE, AK_TITLE, EVIDENCE_LABEL } from "@/data/already-known/meta";
+import { COORDS } from "@/data/already-known/coords";
 import { PHOTOS } from "@/data/already-known/photos";
+import { SiteMap } from "@/components/already-known/SiteMap";
 import { SitePhoto, PhotoCredit } from "@/components/already-known/SitePhoto";
 import { ModelAnswers } from "@/components/already-known/ModelAnswers";
 import { answersFor, defaultPrompt, passed as countPassed } from "@/lib/already-known/tally";
@@ -49,6 +51,9 @@ function EvidenceList({ items }: { items: Evidence[] }) {
   );
 }
 
+const fmtLat = (v: number) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? "N" : "S"}`;
+const fmtLon = (v: number) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? "E" : "W"}`;
+
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = CASES.find((x) => x.slug === slug);
@@ -59,9 +64,21 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const photo = PHOTOS[c.slug]!;
   const figure = c.figure ? PHOTOS[c.figure] : undefined;
   const observed = OBSERVED.filter((o) => o.caseSlug === c.slug);
+  const at = COORDS[c.slug]!;
 
   return (
     <article className="pb-[clamp(48px,7vw,104px)]">
+      <figure className="pt-[clamp(20px,3vw,40px)]">
+        <Container>
+          <div className="relative aspect-[3/2] overflow-hidden bg-haze md:aspect-[21/9]">
+            <SitePhoto photo={photo} sizes="(min-width: 1500px) 1440px, 100vw" eager className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+          <figcaption className="mt-2">
+            <PhotoCredit photo={photo} caption />
+          </figcaption>
+        </Container>
+      </figure>
+
       <section className="py-[clamp(36px,5vw,72px)]">
         <Container>
           <p className={label}>
@@ -101,11 +118,15 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
       <figure className="pb-[clamp(32px,4vw,56px)]">
         <Container>
-          <div className="relative aspect-[3/2] overflow-hidden bg-haze md:aspect-[21/9]">
-            <SitePhoto photo={photo} sizes="(min-width: 1500px) 1440px, 100vw" eager className="absolute inset-0 h-full w-full object-cover" />
+          <div className="relative aspect-[2/1] overflow-hidden bg-panel">
+            <SiteMap lat={at.lat} lon={at.lon} site={c.site} />
           </div>
-          <figcaption className="mt-2">
-            <PhotoCredit photo={photo} caption />
+          <figcaption className="mt-2 font-mono text-[10.5px] leading-[1.6] tracking-[0.03em] text-graphite">
+            {c.site}, {fmtLat(at.lat)} {fmtLon(at.lon)}. Coordinates from{" "}
+            <a href={at.source} rel="noopener" className="underline underline-offset-2 hover:text-ink">
+              Wikipedia
+            </a>
+            {at.note ? ` (${at.note})` : ""}. Equal Earth projection; land and borders from Natural Earth.
           </figcaption>
         </Container>
       </figure>

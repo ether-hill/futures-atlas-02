@@ -720,3 +720,10 @@
 .ak-cand__list strong { color: var(--text); }
 .ak-cand__list p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-body); }
 .ak-cand__place { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-body); }
+
+/* The site map (MapLibre, Equal Earth). The controls take the site's tokens. */
+.ak-map .maplibregl-ctrl-group { background: var(--bg); border: 1px solid var(--border-hairline); border-radius: 0; box-shadow: none; }
+.ak-map .maplibregl-ctrl-group button + button { border-top-color: var(--border-hairline); }
+.ak-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: var(--ak-map-icon, none); }
+:root.dark .ak-map { --ak-map-icon: invert(1); }
+.ak-map[data-failed] { background: var(--panel); }

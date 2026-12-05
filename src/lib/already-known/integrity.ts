@@ -2,6 +2,7 @@ import { CASES } from "@/data/already-known/cases";
 import { SOURCES } from "@/data/already-known/sources";
 import { RESERVED_SLUGS } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
+import { COORDS } from "@/data/already-known/coords";
 import { CHANNELS } from "@/data/already-known/channels";
 import { OBSERVED } from "@/data/already-known/observed";
 import { RESEARCH } from "@/data/already-known/research";
@@ -39,6 +40,9 @@ export function integrityProblems(): string[] {
     const where = `case "${c.slug}"`;
     if (RESERVED_SLUGS.includes(c.slug)) out.push(`${where} uses a reserved slug`);
     if (!c.scope.trim()) out.push(`${where} has no scope`);
+    const at = COORDS[c.slug];
+    if (!at) out.push(`${where} has no coordinates for its map (coords.ts)`);
+    else if (Math.abs(at.lat) > 90 || Math.abs(at.lon) > 180 || !at.source) out.push(`${where} has bad coordinates or no source for them`);
     if (!c.rewrite.trim()) out.push(`${where} has no rewrite`);
     if (c.evidence.length === 0) out.push(`${where} has no evidence`);
     if (c.aliases.length === 0) out.push(`${where} has no aliases for the checker`);

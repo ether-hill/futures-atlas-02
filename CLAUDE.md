@@ -652,6 +652,28 @@ name: they are not URLs.
   trademarks, used only to say whose model answered), monochrome in the text
   token. No OpenAI/Zhipu/xAI icon exists there (its `x.svg` is the social
   network, not Grok): those get a monogram. Don't lift marks from company sites.
+- **Register pages open with the site photo; the map sits where the photo
+  was** (2026-12-05). `SiteMap` is MapLibre GL JS in the **Equal Earth**
+  projection, which MapLibre does not have (Mercator, globe and
+  vertical-perspective only). So `scripts/already-known-equal-earth.mjs`
+  projects Natural Earth 110m land and borders with d3-geo once and writes
+  each point as the lon/lat whose Web Mercator position IS its Equal Earth
+  position (`public/unlost-city/equal-earth.json`, committed, 126 KB);
+  `lib/already-known/equal-earth.ts` puts the marker through the same
+  formula, and its `K` must match the script's. Three traps: v6 looks for
+  its worker beside its own script, which the bundler moves, hence
+  `setWorkerUrl(new URL(".../maplibre-gl-worker.mjs", import.meta.url))`;
+  MapLibre reads a -180..180 box as zero wide (the map opened at zoom 4.5
+  on the antimeridian), so bounds stay at ±179.9; and `maxBounds` forbids
+  any view wider than its box, which cropped the poles, so the floor is
+  `setMinZoom` after the fit instead. `.maplibregl-map` sets
+  `position: relative`, so the map div is `h-full w-full`, never
+  `absolute inset-0` (that collapsed it to zero height). Colours are the
+  theme tokens, converted to rgba through a 1px canvas (MapLibre parses
+  neither var() nor oklch) and re-read when the `dark` class flips.
+  Coordinates are in `coords.ts`, from each site's Wikipedia article, with
+  a `note` where the point is approximate; the integrity check fails on a
+  case without them.
 - **Photos** (`photos.ts`) are Commons, hot-linked with `crossOrigin`, credit
   and licence rendered wherever one appears, mosaic and matrix included
   (`CreditList`). Captions claim only what the file page supports.
