@@ -11,7 +11,7 @@ import { ModelMark } from "./ModelMark";
  */
 const VERB = /\b(?:first\s+)?discovered\b|\bfound\b|\bstumbled (?:up)?on\b|\bcame (?:up)?on\b|\bcame across\b/gi;
 
-function marked(quote: string) {
+export function marked(quote: string) {
   const out: React.ReactNode[] = [];
   let last = 0;
   for (const m of quote.matchAll(VERB)) {

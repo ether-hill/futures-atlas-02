@@ -824,7 +824,7 @@
 .ak-sitesmap__place { margin: 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .ak-sitesmap__site { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--text); }
 .ak-sitesmap__label { margin: 6px 0 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-.ak-sitesmap__claim { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text); }
+.ak-sitesmap__claim { margin: 0; font-size: 16px; line-height: 1.42; font-weight: 600; color: var(--text); text-wrap: pretty; }
 .ak-sitesmap__models { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-body); }
 .ak-sitesmap__truth { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-body); }
 .ak-sitesmap__more { margin-top: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none; }
@@ -845,3 +845,29 @@
   .ak-sitesmap__card { top: auto; bottom: 8px; left: 8px; width: calc(100% - 16px); max-height: 70%; }
   .ak-sitesmap__img { display: none; }
 }
+
+/* ---------- research: small tile (rails) and details page ---------- */
+.rs-tile {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  background: var(--panel); border: var(--border-hairline) solid var(--ak-rule); border-radius: 8px; overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.rs-tile:hover { border-color: var(--accent); }
+.rs-tile .rs-shot { aspect-ratio: 4 / 3; }
+.rs-tile:hover .rs-shot img { transform: scale(1.03); }
+.rs-tile .rs-shot-note { font-size: 8.5px; padding: 4px 6px; left: 6px; right: 6px; bottom: 6px; }
+.rs-tile[data-kind="book"] .rs-shot img { object-fit: contain; padding: 10px; }
+.rs-tile__body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px 14px 14px; }
+.rs-tile__meta { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.rs-tile__name {
+  font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.25; letter-spacing: -0.01em; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rs-tile__host { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+.rs-detail { display: grid; gap: clamp(24px, 4vw, 56px); }
+@media (min-width: 900px) { .rs-detail { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.rs-detail__shot { border: var(--border-hairline) solid var(--ak-rule); border-radius: 8px; }
+.rs-detail__shot:has(.rs-mono) { aspect-ratio: 3 / 2; }
+.rs-detail__shot[data-kind="book"] img { object-fit: contain; padding: 16px; }
+.rs-detail .rs-tag { cursor: default; }

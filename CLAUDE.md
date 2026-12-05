@@ -501,6 +501,11 @@ name: they are not URLs.
   training data → answer → web loop (`RecordLoop`), what we do, then the full
   scoring rules. `Reveal` only hides a block that starts below the fold, and
   never under reduced motion.
+- **Every research entry has a details page** (`/research/<slug>`): the
+  card's own fields given room, the outbound link, related entries by shared
+  tag, and for a register source the records that cite it. Nothing is
+  written for the page that the entry does not hold. Directory cards and
+  rail tiles open it; the host link still goes straight to the work.
 - **Research** (`/research`) is ToneGen's directory ported (cymatics repo,
   `components/directory/*`, `.dir-*` CSS → `.rs-*` on site tokens). Entries
   live in `src/data/already-known/research.ts` (from four research passes,
@@ -575,12 +580,15 @@ name: they are not URLs.
   photo, captioned as such. Default order is newest first within each kind
   (`year` derived from `era`); the top-right toolbar sorts, filters by a coarse
   derived `regions`, and narrows to checked entries.
-- **The overview (`/unlost-city`) is the visual introduction**: banner
-  slideshow (`HeroSlideshow`: pausable, no autoplay under reduced motion,
-  every slide credited), the why, a rail of the 12 most-quoted Claims cards
-  (`CardRail` from components/report, same `EvidenceCard`), the satellite
-  map, a rail of the 12 newest research works with a picture, and "where
-  the wrong version lives". The five-model chart is off the page with How
+- **The overview (`/unlost-city`) is the visual introduction**, in this
+  order: banner slideshow (`HeroSlideshow`: pausable, no autoplay under
+  reduced motion, every slide credited), a rail of the 12 most-quoted
+  Claims cards (`CardRail` from components/report, same `EvidenceCard`),
+  the satellite map ("A view from above"), a five-up rail of the 15 newest
+  research works with a picture (`ResearchTile`), "where the wrong version
+  lives", the onward links, and "Why we are doing this" last. The rails use
+  `showCount={false}` with a "View all" button in the section header: they
+  are selections, and the button points at the full set. The five-model chart is off the page with How
   models answer; `chartSites()` still picks the banner's sites.
 - **The satellite map** (`SitesMap`): MapLibre globe, EOxCloudless 2016
   tiles from EOX (CC BY 4.0; 2018 on is non-commercial, and the 2017 layer

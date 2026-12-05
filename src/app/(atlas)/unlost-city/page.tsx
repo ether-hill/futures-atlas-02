@@ -4,7 +4,8 @@ import { Container } from "@/components/Container";
 import { HeroSlideshow, type Slide } from "@/components/already-known/HeroSlideshow";
 import { chartSites } from "@/components/already-known/ModelScoreChart";
 import { EvidenceCard } from "@/components/already-known/EvidenceCard";
-import { ResearchCard } from "@/components/already-known/ResearchCard";
+import { ResearchTile } from "@/components/already-known/ResearchTile";
+import { modelInfo } from "@/data/already-known/models";
 import { SitesMap, type MapSite } from "@/components/already-known/SitesMap";
 import { CardRail, RailItem } from "@/components/report/CardRail";
 import { SourceChannels } from "@/components/already-known/SourceChannels";
@@ -58,7 +59,9 @@ export default function UnlostCityHome() {
       href: `${AK_BASE}/${c.slug}`,
       claim: c.claim,
       truth: EVIDENCE.find((e) => e.caseSlug === c.slug)?.truth ?? c.rewrite,
-      models: card?.quotes.length ?? 0,
+      quote: card?.quotes[0]
+        ? { text: card.quotes[0].quote, model: modelInfo(card.quotes[0].model).label, others: card.quotes.length - 1 }
+        : undefined,
       photo: p ? { src: p.src, alt: p.alt, credit: p.credit, license: p.license } : undefined,
     };
   });
@@ -67,8 +70,7 @@ export default function UnlostCityHome() {
   const research = researchEntries()
     .filter((e) => e.kind !== "source" && e.image && e.verified)
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-    .slice(0, 12);
-  const researchTotal = researchEntries().length;
+    .slice(0, 15);
 
   return (
     <>
@@ -94,8 +96,112 @@ export default function UnlostCityHome() {
         </Container>
       </HeroSlideshow>
 
+      {/* ---------- claims ---------- */}
+      <section aria-labelledby="ak-claims" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-[60ch]">
+              <p className={eyebrow}>Claims</p>
+              <h2 id="ak-claims" className={`${h2} mt-4`}>
+                Discovered, by the people who were shown the way.
+              </h2>
+            </div>
+            <Link href={`${AK_BASE}/claims`} className="ak-cta ak-focus inline-flex">
+              View all
+            </Link>
+          </div>
+          <CardRail label="Claims, one card per site" count={topClaims.length} noun="claims" showCount={false}>
+            {topClaims.map((k) => (
+              <RailItem key={k.caseSlug} width="three">
+                <EvidenceCard card={k} />
+              </RailItem>
+            ))}
+          </CardRail>
+        </Container>
+      </section>
+
+      {/* ---------- map ---------- */}
+      <section aria-labelledby="ak-map" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <h2 id="ak-map" className={h2}>
+            A view from above
+          </h2>
+          <div className="mt-10">
+            <SitesMap sites={mapSites} />
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- research ---------- */}
+      <section aria-labelledby="ak-research" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-[60ch]">
+              <p className={eyebrow}>Research</p>
+              <h2 id="ak-research" className={`${h2} mt-4`}>
+                Who else is working on this.
+              </h2>
+            </div>
+            <Link href={`${AK_BASE}/research`} className="ak-cta ak-focus inline-flex">
+              View all
+            </Link>
+          </div>
+          <CardRail label="Research" count={research.length} noun="works" showCount={false}>
+            {research.map((e) => (
+              <RailItem key={e.slug} width="five">
+                <ResearchTile entry={e} />
+              </RailItem>
+            ))}
+          </CardRail>
+        </Container>
+      </section>
+
+      {/* ---------- sources ---------- */}
+      <section aria-labelledby="ak-sources" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <p className={eyebrow}>Where the wrong version lives</p>
+              <h2 id="ak-sources" className={`${h2} mt-4`}>
+                Four kinds of page that teach the frame.
+              </h2>
+            </div>
+            <p className="text-[15px] leading-[1.75] text-ink-70">
+              Models learn to say {"“"}discovered{"”"} from the text they are trained on. These are the places
+              the register found the claims, quoted word for word, and why each kind carries weight with a model.
+            </p>
+          </div>
+          <div className="mt-12">
+            <SourceChannels />
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- onward ---------- */}
+      <section aria-labelledby="ak-more" className="border-t border-ink/15 py-[clamp(48px,6vw,88px)]">
+        <Container>
+          <h2 id="ak-more" className="sr-only">
+            The rest of the project
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {[
+              { href: `${AK_BASE}/claims`, title: "Claims", body: "Every site where AI models make the claim, in their own words, with what the record shows." },
+              { href: `${AK_BASE}/about`, title: "About", body: "Why this matters before the next models are trained, and how claims are checked and answers scored." },
+              { href: `${AK_BASE}/research`, title: "Research", body: "Studies, books, projects and datasets on colonial discovery history and AI, plus every source the register cites." },
+            ].map((e) => (
+              <Link key={e.href} href={e.href} className="fa-card fa-card--link ak-focus">
+                <div className="fa-card__body">
+                  <h3 className="fa-card__title">{e.title}</h3>
+                  <p className="mt-3 text-[14px] leading-[1.7] text-ink-70">{e.body}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* ---------- why ---------- */}
-      <section aria-labelledby="ak-why" className="py-[clamp(56px,8vw,128px)]">
+      <section aria-labelledby="ak-why" className="border-t border-ink/15 py-[clamp(56px,8vw,128px)]">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
             <div>
@@ -140,127 +246,6 @@ export default function UnlostCityHome() {
                 </li>
               ))}
             </ol>
-          </div>
-        </Container>
-      </section>
-
-      {/* ---------- claims ---------- */}
-      <section aria-labelledby="ak-claims" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[60ch]">
-              <p className={eyebrow}>Claims</p>
-              <h2 id="ak-claims" className={`${h2} mt-4`}>
-                Discovered, by the people who were shown the way.
-              </h2>
-            </div>
-            <p className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-70">
-              AI models, in their own words, handing ancient sites to the outsiders who arrived last. The dates are
-              usually right; the verb is the error.
-            </p>
-          </div>
-          <CardRail label="Claims, one card per site" count={topClaims.length} noun="most-quoted claims">
-            {topClaims.map((k) => (
-              <RailItem key={k.caseSlug} width="three">
-                <EvidenceCard card={k} />
-              </RailItem>
-            ))}
-          </CardRail>
-          <Link href={`${AK_BASE}/claims`} className="ak-cta ak-focus mt-8 inline-flex">
-            View all {claims.length} claims
-          </Link>
-        </Container>
-      </section>
-
-      {/* ---------- map ---------- */}
-      <section aria-labelledby="ak-map" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
-            <div>
-              <p className={eyebrow}>The register</p>
-              <h2 id="ak-map" className={`${h2} mt-4`}>
-                {CASES.length} places, each already known.
-              </h2>
-            </div>
-            <p className="text-[15px] leading-[1.75] text-ink-70">
-              Every site in the register, on cloud-free satellite imagery. Choose a pin, or a name below the map, for
-              the claim and what the record shows.
-            </p>
-          </div>
-          <div className="mt-10">
-            <SitesMap sites={mapSites} />
-          </div>
-        </Container>
-      </section>
-
-      {/* ---------- research ---------- */}
-      <section aria-labelledby="ak-research" className="border-t border-ink/15 bg-panel py-[clamp(56px,8vw,112px)]">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[60ch]">
-              <p className={eyebrow}>Research</p>
-              <h2 id="ak-research" className={`${h2} mt-4`}>
-                Who else is working on this.
-              </h2>
-            </div>
-            <p className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-70">
-              Studies, books, projects and datasets on colonial discovery history and how it reaches AI. The newest
-              {" "}{research.length} with a picture of their own; the directory has all {researchTotal} entries.
-            </p>
-          </div>
-          <CardRail label="Research" count={research.length} noun="newest works">
-            {research.map((e) => (
-              <RailItem key={e.slug} width="three">
-                <ResearchCard entry={e} />
-              </RailItem>
-            ))}
-          </CardRail>
-          <Link href={`${AK_BASE}/research`} className="ak-cta ak-focus mt-8 inline-flex">
-            View all research
-          </Link>
-        </Container>
-      </section>
-
-      {/* ---------- sources ---------- */}
-      <section aria-labelledby="ak-sources" className="border-t border-ink/15 py-[clamp(56px,8vw,112px)]">
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
-            <div>
-              <p className={eyebrow}>Where the wrong version lives</p>
-              <h2 id="ak-sources" className={`${h2} mt-4`}>
-                Four kinds of page that teach the frame.
-              </h2>
-            </div>
-            <p className="text-[15px] leading-[1.75] text-ink-70">
-              Models learn to say {"“"}discovered{"”"} from the text they are trained on. These are the places
-              the register found the claims, quoted word for word, and why each kind carries weight with a model.
-            </p>
-          </div>
-          <div className="mt-12">
-            <SourceChannels />
-          </div>
-        </Container>
-      </section>
-
-      {/* ---------- onward ---------- */}
-      <section aria-labelledby="ak-more" className="border-t border-ink/15 py-[clamp(48px,6vw,88px)]">
-        <Container>
-          <h2 id="ak-more" className="sr-only">
-            The rest of the project
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-3">
-            {[
-              { href: `${AK_BASE}/claims`, title: "Claims", body: "Every site where AI models make the claim, in their own words, with what the record shows." },
-              { href: `${AK_BASE}/about`, title: "About", body: "Why this matters before the next models are trained, and how claims are checked and answers scored." },
-              { href: `${AK_BASE}/research`, title: "Research", body: "Studies, books, projects and datasets on colonial discovery history and AI, plus every source the register cites." },
-            ].map((e) => (
-              <Link key={e.href} href={e.href} className="fa-card fa-card--link ak-focus">
-                <div className="fa-card__body">
-                  <h3 className="fa-card__title">{e.title}</h3>
-                  <p className="mt-3 text-[14px] leading-[1.7] text-ink-70">{e.body}</p>
-                </div>
-              </Link>
-            ))}
           </div>
         </Container>
       </section>

@@ -1,7 +1,9 @@
+import Link from "next/link";
+import { AK_BASE } from "@/data/already-known/meta";
 import { KIND_SINGULAR, hostOf, type ResearchEntry } from "@/data/already-known/research-types";
 
 /** Initials for the monogram shown when an entry has no image of its own. */
-function initials(name: string) {
+export function initials(name: string) {
   const words = name.replace(/\(.*?\)/g, " ").replace(/[“”"‘’]/g, "").split(/[\s/]+/).filter(Boolean);
   const letters = words.filter((w) => /[A-Za-z0-9]/.test(w[0]!)).slice(0, 2).map((w) => w[0]!.toUpperCase());
   return letters.join("") || name.slice(0, 2).toUpperCase();
@@ -27,7 +29,7 @@ export function ResearchCard({
   return (
     <article id={e.slug} className="rs-card" data-kind={e.kind}>
       {(!isSource || e.image) && (
-        <a className="rs-shot" href={e.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        <Link className="rs-shot" href={`${AK_BASE}/research/${e.slug}`} tabIndex={-1} aria-hidden="true">
           {e.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -45,7 +47,7 @@ export function ResearchCard({
           )}
           {/* Only where the picture is not the work's own: see imageCaption. */}
           {e.image && e.imageCaption && <span className="rs-shot-note">{e.imageCaption}</span>}
-        </a>
+        </Link>
       )}
 
       <div className="rs-body">
@@ -61,9 +63,9 @@ export function ResearchCard({
         </div>
 
         <h3 className={isSource ? "rs-cite" : "rs-name"}>
-          <a href={e.url} target="_blank" rel="noopener noreferrer" className="rs-link">
+          <Link href={`${AK_BASE}/research/${e.slug}`} className="rs-link">
             {e.name}
-          </a>
+          </Link>
         </h3>
         {isSource ? (
           e.quote && <p className="rs-quote">{"“"}{e.quote}{"”"}</p>

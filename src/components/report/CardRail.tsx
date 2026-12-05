@@ -34,6 +34,9 @@ const WIDTHS = {
     "basis-full min-[680px]:basis-[calc(50%-8px)] min-[1024px]:basis-[calc(33.333%-10.67px)] min-[1280px]:basis-[calc(25%-12px)]",
   // video and press — a picture each, so they want the room
   three: "basis-[86%] min-[680px]:basis-[calc(50%-8px)] min-[1100px]:basis-[calc(33.333%-10.67px)]",
+  // small tiles — a picture and a title, five up on a wide screen
+  five:
+    "basis-[62%] min-[560px]:basis-[calc(33.333%-10.67px)] min-[900px]:basis-[calc(25%-12px)] min-[1200px]:basis-[calc(20%-12.8px)]",
 } as const;
 
 const TONE = {
@@ -54,6 +57,7 @@ export function CardRail({
   count,
   noun,
   tone = "light",
+  showCount = true,
   children,
 }: {
   /** Names the scrollable region for a screen reader. */
@@ -63,6 +67,12 @@ export function CardRail({
   /** What is being counted — "findings", "broadcasts", "articles". */
   noun: string;
   tone?: keyof typeof TONE;
+  /**
+   * Off where the rail is a SELECTION shown beside a "view all" link to the
+   * full set: there the link carries the honesty, and "All 12" would read as
+   * all there is.
+   */
+  showCount?: boolean;
   children: React.ReactNode;
 }) {
   const track = useRef<HTMLDivElement>(null);
@@ -134,12 +144,14 @@ export function CardRail({
   return (
     <ChartViewport.Provider value={viewport}>
       <div className="mt-9">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${t.meta}`}>
-            All {count} {noun}
-            <span className={t.dot}> · </span>
-            {at.page} of {at.pages}
-          </p>
+        <div className={`mb-4 flex flex-wrap items-center gap-x-6 gap-y-3 ${showCount ? "justify-between" : "justify-end"}`}>
+          {showCount && (
+            <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${t.meta}`}>
+              All {count} {noun}
+              <span className={t.dot}> · </span>
+              {at.page} of {at.pages}
+            </p>
+          )}
           <div className="flex items-center gap-2">
             <Arrow tone={t.button} dir="prev" disabled={at.start} onClick={() => page(-1)} noun={noun} />
             <Arrow tone={t.button} dir="next" disabled={at.end} onClick={() => page(1)} noun={noun} />

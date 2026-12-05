@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { marked } from "./QuoteDeck";
 
 export interface MapSite {
   slug: string;
@@ -11,9 +12,11 @@ export interface MapSite {
   lat: number;
   lon: number;
   href: string;
+  /** The published claim: shown when no model is quoted on Claims. */
   claim: string;
   truth: string;
-  models: number; // models quoted making the claim on Claims (0 if no card)
+  /** The first model sentence on the site's Claims card, as on that card. */
+  quote?: { text: string; model: string; others: number };
   photo?: { src: string; alt: string; credit: string; license: string };
 }
 
@@ -170,15 +173,16 @@ export function SitesMap({ sites }: { sites: MapSite[] }) {
             <div className="ak-sitesmap__body">
               <p className="ak-sitesmap__place">{current.place}</p>
               <h3 className="ak-sitesmap__site">{current.site}</h3>
-              <p className="ak-sitesmap__label">The claim</p>
+              <p className="ak-sitesmap__label">{current.quote ? "What the models say" : "The claim"}</p>
               <p className="ak-sitesmap__claim">
                 {"“"}
-                <span className="ak-strike">{current.claim}</span>
+                {marked(current.quote?.text ?? current.claim)}
                 {"”"}
               </p>
-              {current.models > 0 && (
+              {current.quote && (
                 <p className="ak-sitesmap__models">
-                  {current.models} model{current.models === 1 ? "" : "s"} quoted making it
+                  {current.quote.model}
+                  {current.quote.others > 0 && `, and ${current.quote.others} other model${current.quote.others === 1 ? "" : "s"}`}
                 </p>
               )}
               <p className="ak-sitesmap__label">What the record shows</p>
