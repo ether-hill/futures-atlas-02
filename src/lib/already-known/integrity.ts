@@ -5,6 +5,7 @@ import { PHOTOS } from "@/data/already-known/photos";
 import { CHANNELS } from "@/data/already-known/channels";
 import { OBSERVED } from "@/data/already-known/observed";
 import { RESEARCH } from "@/data/already-known/research";
+import { candidateProblems } from "./candidates";
 import { evidenceProblems } from "./evidence";
 
 /**
@@ -114,7 +115,7 @@ export function integrityProblems(): string[] {
 }
 
 export function assertIntegrity(): void {
-  const problems = [...integrityProblems(), ...evidenceProblems()];
+  const problems = [...integrityProblems(), ...evidenceProblems(), ...candidateProblems()];
   if (problems.length) {
     throw new Error(`Unlost City integrity check failed:\n  - ${problems.join("\n  - ")}`);
   }

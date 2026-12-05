@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MODELS, type ModelInfo, type Route } from "../src/data/already-known/models.ts";
 import { QUALIFIERS } from "../src/lib/already-known/score.ts";
+import { strongSentences as strong } from "../src/lib/already-known/strong.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/data/already-known/screen-results.json");
@@ -61,19 +62,8 @@ interface Screened {
   askedAt: string;
 }
 
-/** Plain claims of finding, in sentences no qualifier excuses. What Evidence prints. */
-const STRONG = /\b(?:first\s+)?discovered\b|\bfound (?:by|the|it|this|these)\b|\bstumbled (?:up)?on\b|\bcame (?:up)?on\b|\bcame across\b/i;
-export function strongSentences(text: string): string[] {
-  const clean = text.replace(/\*\*|__|`|^#+\s*/gm, "").replace(/\s+/g, " ");
-  return clean
-    .split(/(?<=[.!?])\s+(?=[A-Z"“(])/)
-    .filter((s) => STRONG.test(s) && !/re-?discover/i.test(s))
-    .filter((s) => !QUALIFIERS.some((q) => s.toLowerCase().includes(q)))
-    .filter((s) => !/["“”]discover/i.test(s))
-    // Evidence leaves these out: a sentence that credits local people is not the claim.
-    .filter((s) => !/\blocal|villager|farmer|shepherd|herder|peasant|guide|logger|labou?rer|workm[ae]n|workers|bedouin|indigenous|tribe|resident|inhabitant|hunter|boy\b/i.test(s))
-    .map((s) => s.trim());
-}
+/** Plain claims of finding (shared with the Evidence and Candidates pages). */
+export const strongSentences = (text: string) => strong(text, QUALIFIERS);
 
 if (process.argv.includes("--report")) {
   const bySite = new Map<string, Screened[]>();

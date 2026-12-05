@@ -485,8 +485,8 @@ old path, so keep those redirects. The `ak-` prefix and the
 `src/{data,lib,components}/already-known/` folders deliberately keep the old
 name: they are not URLs.
 
-- **Five pages, one sticky tab row** (since 2026-12-04): Overview, How models
-  answer, Evidence, About, Research. Register and Check a text were removed and Method
+- **Six pages, one sticky tab row** (since 2026-12-04): Overview, How models
+  answer, Evidence, Candidates, About, Research. Register and Check a text were removed and Method
   became About; `/register`, `/check`, `/method` and `/sources` redirect
   (temporary) in `next.config.ts` and stay in `RESERVED_SLUGS`. The tab row
   pins to `--fa-nav-now` (the site bar's live on-screen height), not
@@ -520,6 +520,24 @@ name: they are not URLs.
   Three cards a row; each card's quotes sit on one sliding track (swipe on
   touch), and the viewport is as tall as the longest quote so paging never
   makes the card jump.
+- **Candidates** (`/candidates`, 2026-12-05) are leads, not records: sites a
+  research pass (seven region agents) found with a published discovery claim
+  and a sourced lead that the place was known first, screened on the three
+  Claude models only (no OpenRouter). `src/data/already-known/candidates.ts`
+  holds the claim, lead and source lines (`verified` only on a checker
+  FOUND); the quotes are computed at render from `screen-results.json` by
+  `siteClaims()` (lib/already-known/candidates.ts), which keeps only strong
+  sentences that name the site or the credited outsider and are not unsure
+  or negated, minus each candidate's `exclude` fragments (sentences that
+  credit a named local, or are fair). Same card as Evidence (`EvidenceCard`
+  takes a `photo` and a footer). Sites where Claude made no plain claim are
+  listed under the cards, not dropped. A candidate that gets a full record
+  must leave the list: the integrity check fails on a candidate that is also
+  a case. Natural landmarks the hunt returned (Victoria Falls, Yosemite...)
+  were held back: the register is archaeology.
+- **Wikipedia 429s**: the source checker falls back to the API's plain-text
+  extract of the same article, with a plain client name (Wikimedia throttles
+  a browser user agent on the API).
 - **New sites come from a screen, then the record** (2026-12-04, 10 → 30+
   sites). `scripts/already-known-screen.mts` asks candidate sites that have
   no record yet ("Tell me about X." or `--kind=who`, "Who discovered X, and

@@ -704,3 +704,19 @@
 .ak-ev__truthtext { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-body); }
 .ak-ev__more { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none; }
 .ak-ev__more:hover { color: var(--accent); }
+
+/* Candidates: the Evidence card with a lead instead of a record. */
+.ak-cand__strength { color: var(--text-body); }
+.ak-cand__tally { margin: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-body); }
+.ak-cand__sources { font-size: 13px; line-height: 1.55; color: var(--text-body); }
+.ak-cand__sources summary { cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.ak-cand__sources summary:hover { color: var(--accent); }
+.ak-cand__sources ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ak-cand__sources a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.ak-cand__sources q { display: block; margin-top: 2px; font-style: italic; }
+.ak-cand__srclabel { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.ak-cand__unchecked { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ak-cand__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.ak-cand__list strong { color: var(--text); }
+.ak-cand__list p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-body); }
+.ak-cand__place { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-body); }

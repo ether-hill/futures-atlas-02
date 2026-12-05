@@ -72,6 +72,20 @@ async function fetchFor(url: string): Promise<Response> {
   }
   const res = await get(url);
   if (res.status === 403 && /^https:\/\/whc\.unesco\.org\//.test(url)) return get(`https://web.archive.org/web/2026/${url}`);
+  // Wikipedia 429s article fetches for long stretches (a whole afternoon on
+  // 2026-12-05). The API's plain-text extract of the same live article is
+  // not limited the same way; it is the same text without the markup.
+  const wp = url.match(/^https:\/\/(\w+)\.wikipedia\.org\/wiki\/([^#?]+)/);
+  if (res.status === 429 && wp) {
+    // Wikimedia's API policy wants a plain client name, and throttles a browser one.
+    const api = await fetch(`https://${wp[1]}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&titles=${wp[2]}`, {
+      headers: { "user-agent": "source-checker/1.0" },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!api.ok) return api;
+    const pages = ((await api.json()) as { query: { pages: Record<string, { extract?: string }> } }).query.pages;
+    return new Response(Object.values(pages)[0]?.extract ?? "", { headers: { "content-type": "text/plain" } });
+  }
   return res;
 }
 

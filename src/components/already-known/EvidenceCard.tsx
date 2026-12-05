@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { AK_BASE } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
 import { modelInfo } from "@/data/already-known/models";
+import type { Photo } from "@/data/already-known/types";
 import type { EvidenceSiteCard } from "@/lib/already-known/evidence";
 import { ModelMark } from "./ModelMark";
 import { SitePhoto } from "./SitePhoto";
@@ -31,11 +32,15 @@ function marked(quote: string) {
   return out;
 }
 
-/** One site: its false sentences, one model at a time, and what the record shows. */
-export function EvidenceCard({ card }: { card: EvidenceSiteCard }) {
+/**
+ * One site: its false sentences, one model at a time, and what the record
+ * shows. Candidates reuse it with their own photo and footer (the lead), so
+ * the two pages stay one card design.
+ */
+export function EvidenceCard({ card, photo: given, children }: { card: EvidenceSiteCard; photo?: Photo; children?: React.ReactNode }) {
   const [i, setI] = useState(0);
   const n = card.quotes.length;
-  const photo = PHOTOS[card.caseSlug];
+  const photo = given ?? PHOTOS[card.caseSlug];
   const go = (d: number) => setI((x) => (x + d + n) % n);
   // Swipe on touch and pen; a mouse uses the arrows. 40px is a deliberate
   // horizontal move, not a scroll that drifted.
@@ -112,6 +117,7 @@ export function EvidenceCard({ card }: { card: EvidenceSiteCard }) {
           </div>
         )}
 
+        {children ?? (
         <div className="ak-ev__truth">
           <p className="ak-ev__truthlabel">What the record shows</p>
           <p className="ak-ev__truthtext">{card.truth}</p>
@@ -119,6 +125,7 @@ export function EvidenceCard({ card }: { card: EvidenceSiteCard }) {
             The full record {"→"}
           </Link>
         </div>
+        )}
       </div>
     </article>
   );
