@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { AK_BASE } from "@/data/already-known/meta";
 import { PHOTOS } from "@/data/already-known/photos";
@@ -37,8 +38,22 @@ function marked(quote: string) {
  * shows. Candidates reuse it with their own photo and footer (the lead), so
  * the two pages stay one card design.
  */
-export function EvidenceCard({ card, photo: given, children }: { card: EvidenceSiteCard; photo?: Photo; children?: React.ReactNode }) {
+export function EvidenceCard({
+  card,
+  photo: given,
+  children,
+  href: givenHref,
+}: {
+  card: EvidenceSiteCard;
+  photo?: Photo;
+  children?: React.ReactNode;
+  /** Where a click on the card goes. Defaults to the record; a candidate has none. */
+  href?: string | null;
+}) {
+  const router = useRouter();
+  const href = givenHref === undefined ? (children ? null : `${AK_BASE}/${card.caseSlug}`) : givenHref;
   const [i, setI] = useState(0);
+  const swiped = useRef(false);
   const n = card.quotes.length;
   const photo = given ?? PHOTOS[card.caseSlug];
   const go = (d: number) => setI((x) => (x + d + n) % n);
@@ -53,11 +68,31 @@ export function EvidenceCard({ card, photo: given, children }: { card: EvidenceS
     start.current = null;
     if (!s0 || n < 2) return;
     const dx = e.clientX - s0.x;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s0.y)) go(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s0.y)) {
+      swiped.current = true; // the click that follows a swipe is not a request to open the record
+      go(dx < 0 ? 1 : -1);
+    }
+  };
+  // The real link stays ("The full record"), for keyboards and screen readers;
+  // this only widens the target to the card. Clicks on controls, links, the
+  // sources and selected text are left alone.
+  const onCardClick = (e: React.MouseEvent) => {
+    if (!href) return;
+    if (swiped.current) return void (swiped.current = false);
+    if ((e.target as HTMLElement).closest("a, button, summary, details, input, label")) return;
+    if (window.getSelection()?.toString()) return;
+    if (e.metaKey || e.ctrlKey || e.button === 1) window.open(href, "_blank", "noopener");
+    else router.push(href);
   };
 
   return (
-    <article className="ak-ev fa-card" aria-label={card.site}>
+    <article
+      className="ak-ev fa-card"
+      aria-label={card.site}
+      data-href={href ?? undefined}
+      onClick={onCardClick}
+      onAuxClick={(e) => e.button === 1 && onCardClick(e)}
+    >
       <div className="ak-ev__plate">
         {photo && <SitePhoto photo={photo} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" className="ak-ev__img" />}
         <div className="ak-ev__where">

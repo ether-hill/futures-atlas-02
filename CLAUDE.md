@@ -520,6 +520,12 @@ name: they are not URLs.
   Three cards a row; each card's quotes sit on one sliding track (swipe on
   touch), and the viewport is as tall as the longest quote so paging never
   makes the card jump.
+  The site name sits in `--paper` on an `--fa-ink` scrim in both themes
+  (neither token flips). The whole card opens the record (`router.push`,
+  cmd/middle-click opens a tab); clicks on the pager, links, sources and
+  selected text, and the click that ends a swipe, are left alone, and the
+  "The full record" link stays for keyboards. Candidate cards have no
+  record, so they are not clickable.
 - **Candidates** (`/candidates`, 2026-12-05) are leads, not records: sites a
   research pass (seven region agents) found with a published discovery claim
   and a sourced lead that the place was known first, screened on the three
