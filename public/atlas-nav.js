@@ -193,6 +193,7 @@
     { name: "Social Composer", path: "/social-composer", draft: true },
     { name: "Generatives", path: "/generatives" },
     { name: "Specimens", path: "/specimens", draft: true },
+    { name: "SMA Config", path: "/sma-config", draft: true },
     { name: "Standing Waves", path: "/standing-waves", draft: true, pages: [
       { name: "Overview", path: "/standing-waves" },
       { name: "Timeline", path: "/standing-waves/timeline" },

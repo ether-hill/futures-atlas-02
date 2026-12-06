@@ -182,6 +182,26 @@ export const projects: Project[] = [
     cta: "Open the bench",
   },
   /*
+   * A replica of Frond Studio's SMA Config (/projects/sma-config): the same
+   * engine (src/lib/sma-config/, copied verbatim) and copy, on Atlas tokens.
+   */
+  {
+    id: "sma-config",
+    title: "SMA Config",
+    tagline:
+      "An advanced real-time studio for the Jones (2010) agent-based Physarum slime-mould model — hundreds of thousands of agents on the GPU, with deep live control over sensing, deposition, diffusion and colour.",
+    year: "2026",
+    date: "2026-12-05",
+    field: "Generative form",
+    topics: [],
+    kind: "tool",
+    status: "live",
+    visibility: "draft",
+    path: "/sma-config",
+    image: "/projects/sma-config.jpg", // Frond Studio's own card render
+    cta: "Open the studio",
+  },
+  /*
    * A replica of the cymatics site's V2 simulator page: the same engine and
    * copy (src/lib/cymatics/, ported from the cymatics repo), on Atlas tokens.
    */

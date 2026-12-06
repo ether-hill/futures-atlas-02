@@ -1,0 +1,138 @@
+/*
+  SMA Config — Frond Studio's StudioShell master template (STUDIO_CSS in
+  frond-studio/components/studio/StudioShell.tsx), rule for rule, on this
+  site's tokens.
+
+  Upstream styles the studio with Frond's own variables (--fg, --fg-dim,
+  --fg-faint, --line, --bg, --accent, --font-*). They are mapped below onto
+  core's semantic tokens, so the chrome follows the Atlas theme and any live
+  override. Literal colours become: the visual's ground `black` (the sim draws
+  on black in both themes, as Specimens and Cymatics do), the dark overlays
+  over it mixes of black, and their text mixes of --paper, which is always
+  light. Monospace stacks use --font-mono. Horizontal alignment comes from
+  <Container>, so .studio-head / .studio-wrap keep only their vertical padding.
+*/
+.sma {
+  --fg: var(--text);
+  --fg-dim: var(--muted);
+  --fg-faint: var(--faint);
+  --line: var(--hairline);
+  --font-body: var(--font-archivo), system-ui;
+  --font-display: var(--font-archivo), system-ui;
+  --sma-on: var(--paper);
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+.studio-root { font-family: var(--font-body), sans-serif; }
+
+/* header */
+.studio-head { padding: clamp(40px,6vw,88px) 0 clamp(26px,4vw,44px); }
+.studio-title { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: clamp(44px,7vw,108px); line-height: 0.94; letter-spacing: -0.035em; color: var(--fg); }
+.studio-intro { margin: clamp(18px,2.5vh,28px) 0 0; max-width: 60ch; font-size: clamp(14px,1.6vw,17px); line-height: 1.6; color: var(--fg-dim); }
+
+.studio-versions { display: flex; gap: 6px; margin-bottom: clamp(16px,2vw,24px); }
+.studio-versions a { font: 500 11px var(--font-mono); letter-spacing: 0.14em; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
+.studio-versions a:hover { color: var(--fg); border-color: var(--accent); }
+.studio-versions a[aria-current="page"] { color: var(--fg); border-color: var(--fg); }
+
+/* layout — visual + controls sidebar */
+.studio-wrap { padding: 0 0 clamp(72px, 11vh, 128px); }
+.studio-grid { display: grid; grid-template-columns: minmax(0,1fr) 304px; gap: clamp(20px,2.4vw,40px); align-items: start; }
+
+.studio-selectbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: clamp(16px,2vw,24px); }
+.studio-selectbar label { font: 700 10px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-faint); }
+.studio-selectbar select { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; font: 500 14px var(--font-body), sans-serif; cursor: pointer; min-width: min(460px, 84vw); }
+.studio-selectbar select:hover { border-color: var(--accent); }
+.studio-presetbar button { background: color-mix(in srgb, black 45%, transparent); color: var(--sma-on); border: 1px solid color-mix(in srgb, var(--sma-on) 24%, transparent); border-radius: 999px; width: 28px; height: 24px; padding: 0; font: 12px var(--font-mono); cursor: pointer; }
+.studio-presetbar button:hover { border-color: color-mix(in srgb, var(--sma-on) 60%, transparent); }
+
+/* the visual — the sim covers it via object-fit; pan-y keeps the page scrollable on touch */
+.studio-visual { position: relative; width: 100%; height: min(86vh, 1040px); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: black; touch-action: pan-y; }
+.studio-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; image-rendering: auto; touch-action: pan-y; }
+.studio-visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 88% 88% at 50% 50%, transparent 60%, color-mix(in srgb, black 45%, transparent) 100%); z-index: 1; }
+
+/* action buttons — over the visual, top-right */
+.studio-topctl { position: absolute; top: 12px; right: 12px; z-index: 13; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
+.studio-topctl button { background: color-mix(in srgb, black 60%, transparent); color: color-mix(in srgb, var(--sma-on) 93%, transparent); border: 1px solid color-mix(in srgb, var(--sma-on) 22%, transparent); border-radius: 999px; padding: 8px 15px; font: 600 10px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s ease, background-color .2s ease; }
+.studio-topctl button:hover { border-color: color-mix(in srgb, var(--sma-on) 60%, transparent); background: color-mix(in srgb, black 82%, transparent); }
+.studio-topctl button:disabled { opacity: 0.5; cursor: default; }
+
+/* preset / algorithm picker — over the visual, top-left */
+.studio-presetbar { position: absolute; top: 12px; left: 12px; z-index: 11; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: color-mix(in srgb, black 60%, transparent); border: 1px solid color-mix(in srgb, var(--sma-on) 18%, transparent); border-radius: 999px; padding: 6px 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100% - 24px); }
+.studio-presetbar label { color: color-mix(in srgb, var(--sma-on) 60%, transparent); font: 700 9px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.studio-presetbar select { background: color-mix(in srgb, black 45%, transparent); color: var(--sma-on); border: 1px solid color-mix(in srgb, var(--sma-on) 24%, transparent); border-radius: 999px; padding: 4px 9px; font: 11px var(--font-mono); cursor: pointer; max-width: 52vw; }
+.studio-hide { display: none !important; }
+
+.studio-fps { position: absolute; left: 14px; bottom: 12px; z-index: 11; color: color-mix(in srgb, var(--sma-on) 55%, transparent); font: 11px var(--font-mono); pointer-events: none; }
+.studio-fatal { position: absolute; inset: 0; display: none; place-items: center; padding: 2rem; color: color-mix(in srgb, red 40%, var(--sma-on)); text-align: center; line-height: 1.6; z-index: 14; }
+
+/* sidebar — controls, sticky under the site bar while it is on screen */
+.studio-side { display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--fa-nav-now, 0px) + 24px); }
+.studio-ctrltoggle { display: none; align-items: center; gap: 8px; align-self: flex-start; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.studio-ctrltoggle:hover { color: var(--fg); border-color: var(--accent); }
+.studio-controls { width: 100%; }
+.studio-controls .lil-gui { --background-color: color-mix(in srgb, black 92%, transparent); --widget-color: color-mix(in srgb, black 89%, var(--sma-on)); --title-background-color: color-mix(in srgb, black 95%, var(--sma-on)); max-height: calc(100svh - 150px); overflow-y: auto; }
+.studio-controls .lil-gui.root { width: 100% !important; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.studio-controls .tp-dfwv { width: 100%; }
+
+/* About — a wide, readable section below the studio */
+.studio-about { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line); padding-top: clamp(26px, 3vw, 40px); color: var(--fg-dim); }
+.studio-paneltoggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: transparent; border: 0; color: var(--fg); cursor: pointer; font: 500 12px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; padding: 0; }
+.studio-paneltoggle .caret { color: var(--fg-dim); }
+.studio-panelbody { margin-top: clamp(18px, 2.4vw, 30px); }
+.studio-panelbody.hidden { display: none; }
+.studio-about-body { color: var(--fg-dim); font-size: clamp(13px, 1vw, 15px); line-height: 1.65; overflow-wrap: anywhere; word-break: break-word; }
+.studio-about-cols > * { min-width: 0; }
+.studio-about-lead { max-width: 72ch; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; color: var(--fg); margin: 0 0 clamp(22px, 3vw, 36px); }
+.studio-about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 80px); max-width: 90ch; }
+.studio-about-body h4 { color: var(--fg); font: 700 10px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 13px; }
+.studio-about-body ul { margin: 0; padding-left: 17px; list-style: disc; }
+.studio-about-body li { margin: 0 0 11px; }
+.studio-about-body b { color: var(--fg); font-weight: 600; }
+.studio-about-body i { color: var(--fg); font-style: italic; }
+
+@media (max-width: 860px) {
+  .studio-grid { grid-template-columns: 1fr; gap: 16px; }
+  .studio-visual { height: min(58vh, 520px); }
+  .studio-side { position: static; top: auto; }
+  .studio-ctrltoggle { display: inline-flex; }
+  .studio-about-cols { grid-template-columns: 1fr; gap: clamp(20px, 5vw, 32px); }
+  .studio-selectbar select { min-width: 0; width: 100%; }
+}
+
+/* V2: the export folder's note on how the video is made */
+.studio-exportnote { padding: 6px 8px 8px; color: color-mix(in srgb, var(--sma-on) 55%, transparent); font: 10px/1.45 var(--font-mono); }
+
+/* V3: the whole stage is shown (contain, not cover), so its shape reads; the
+   letterbox around it is the visual's own black */
+.studio-root[data-version="v3"] .studio-visual canvas, .studio-root[data-version="v4"] .studio-visual canvas, .studio-root[data-version="v5"] .studio-visual canvas { object-fit: contain; }
+
+/* V3: an ⓘ on every control (lib/sma-config/v3/tips.ts) and its tooltip */
+.sma .lil-gui .controller.has-tip { position: relative; padding-right: 26px; }
+.sma .studio-info { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--sma-on) 35%, transparent); background: transparent; color: color-mix(in srgb, var(--sma-on) 70%, transparent); font: italic 600 9px/13px var(--font-display); text-align: center; cursor: help; }
+
+/* lil-gui sizes every button (height, radius): hold the ⓘ to a true circle */
+.sma .lil-gui button.studio-info { width: 15px; height: 15px; min-width: 15px; min-height: 15px; max-height: 15px; flex: none; aspect-ratio: 1; border-radius: 50%; line-height: 13px; }
+.sma .studio-info:hover, .sma .studio-info:focus-visible { border-color: var(--sma-on); color: var(--sma-on); outline: none; }
+.sma .studio-tip { position: fixed; z-index: 60; padding: 10px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--sma-on) 22%, transparent); background: color-mix(in srgb, black 92%, transparent); color: color-mix(in srgb, var(--sma-on) 92%, transparent); font: 11.5px/1.5 var(--font-body); box-shadow: 0 8px 28px color-mix(in srgb, black 50%, transparent); pointer-events: none; }
+.sma .studio-tip[hidden] { display: none; }
+
+/* V3: per-row toggles, 🎲 (RANDOMISE may change it) and ♩ (the metronome remixes it), left of the ⓘ */
+.sma .lil-gui .controller.has-flags { position: relative; padding-right: 72px; }
+.sma .studio-flags { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: flex; gap: 3px; }
+.sma .studio-flag, .sma .studio-flag-gap { width: 19px; height: 16px; }
+.sma .studio-flag { padding: 0; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--sma-on) 22%, transparent); background: transparent; color: color-mix(in srgb, var(--sma-on) 45%, transparent); font: 10px/14px var(--font-mono); text-align: center; cursor: pointer; filter: grayscale(1); opacity: 0.55; }
+.sma .studio-flag[aria-pressed="true"] { opacity: 1; color: var(--sma-on); border-color: color-mix(in srgb, var(--sma-on) 60%, transparent); background: color-mix(in srgb, var(--sma-on) 14%, transparent); }
+.sma .studio-flag:hover, .sma .studio-flag:focus-visible { opacity: 1; outline: none; border-color: var(--sma-on); }
+.sma .studio-beat { position: absolute; left: 14px; bottom: 32px; z-index: 11; display: flex; align-items: center; gap: 10px; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, black 60%, transparent); border: 1px solid color-mix(in srgb, var(--sma-on) 18%, transparent); color: color-mix(in srgb, var(--sma-on) 75%, transparent); font: 10px var(--font-mono); letter-spacing: 0.08em; pointer-events: none; }
+.sma .studio-beat[hidden] { display: none; }
+.sma .studio-beat .dots { display: flex; gap: 4px; }
+.sma .studio-beat i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--sma-on) 22%, transparent); }
+.sma .studio-beat i.down { outline: 1px solid color-mix(in srgb, var(--sma-on) 40%, transparent); }
+.sma .studio-beat i.now { background: var(--sma-on); }
+
+/* V3 panel: a static CONTROLS heading, and folder headers that read as sections */
+.studio-root[data-version="v3"] .lil-gui.root > .title, .studio-root[data-version="v4"] .lil-gui.root > .title, .studio-root[data-version="v5"] .lil-gui.root > .title { pointer-events: none; cursor: default; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 10px; }
+.studio-root[data-version="v3"] .lil-gui.root > .title::before, .studio-root[data-version="v4"] .lil-gui.root > .title::before, .studio-root[data-version="v5"] .lil-gui.root > .title::before { display: none; }
+.studio-root[data-version="v3"] .lil-gui .lil-gui > .title, .studio-root[data-version="v4"] .lil-gui .lil-gui > .title, .studio-root[data-version="v5"] .lil-gui .lil-gui > .title { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; height: auto; padding-top: 9px; padding-bottom: 9px; line-height: 1.3; }
+.studio-root[data-version="v3"] .lil-gui .lil-gui:not(:first-child), .studio-root[data-version="v4"] .lil-gui .lil-gui:not(:first-child), .studio-root[data-version="v5"] .lil-gui .lil-gui:not(:first-child) { margin-top: 10px; }
