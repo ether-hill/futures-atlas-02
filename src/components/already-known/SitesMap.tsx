@@ -164,7 +164,9 @@ export function SitesMap({ sites }: { sites: MapSite[] }) {
         {current && (
           <aside className="ak-sitesmap__card" aria-live="polite" aria-label={`${current.site}, a short record`}>
             <button type="button" className="ak-sitesmap__close" onClick={() => setSel(null)} aria-label="Close">
-              {"×"}
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+              </svg>
             </button>
             {current.photo && (
               // eslint-disable-next-line @next/next/no-img-element

@@ -4,9 +4,9 @@ import { Container } from "@/components/Container";
 import { HeroSlideshow, type Slide } from "@/components/already-known/HeroSlideshow";
 import { chartSites } from "@/components/already-known/ModelScoreChart";
 import { EvidenceCard } from "@/components/already-known/EvidenceCard";
-import { ResearchTile } from "@/components/already-known/ResearchTile";
 import { modelInfo } from "@/data/already-known/models";
 import { SitesMap, type MapSite } from "@/components/already-known/SitesMap";
+import { ResearchCard } from "@/components/already-known/ResearchCard";
 import { CardRail, RailItem } from "@/components/report/CardRail";
 import { SourceChannels } from "@/components/already-known/SourceChannels";
 import { CASES } from "@/data/already-known/cases";
@@ -149,7 +149,7 @@ export default function UnlostCityHome() {
           <CardRail label="Research" count={research.length} noun="works" showCount={false}>
             {research.map((e) => (
               <RailItem key={e.slug} width="five">
-                <ResearchTile entry={e} />
+                <ResearchCard entry={e} brief />
               </RailItem>
             ))}
           </CardRail>

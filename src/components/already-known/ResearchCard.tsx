@@ -19,11 +19,14 @@ export function ResearchCard({
   entry: e,
   activeTag = null,
   onTag,
+  brief = false,
 }: {
   entry: ResearchEntry;
   activeTag?: string | null;
   /** Without it (a rail elsewhere) the tags are plain labels, not filters. */
   onTag?: (t: string) => void;
+  /** In a rail: the same card without the long description (the details page has it). */
+  brief?: boolean;
 }) {
   const isSource = e.kind === "source";
   return (
@@ -72,7 +75,7 @@ export function ResearchCard({
         ) : (
           <p className="rs-tagline">{e.tagline}</p>
         )}
-        {e.description && <p className="rs-desc">{e.description}</p>}
+        {!brief && e.description && <p className="rs-desc">{e.description}</p>}
 
         {e.tags.length > 0 && (
           <div className="rs-tags">

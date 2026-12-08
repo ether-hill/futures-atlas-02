@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
-import { initials } from "@/components/already-known/ResearchCard";
-import { ResearchTile } from "@/components/already-known/ResearchTile";
+import { ResearchCard, initials } from "@/components/already-known/ResearchCard";
 import { CardRail, RailItem } from "@/components/report/CardRail";
 import { AK_BASE, AK_TITLE } from "@/data/already-known/meta";
 import { KIND_LABEL, KIND_SINGULAR, hostOf } from "@/data/already-known/research-types";
@@ -164,7 +163,7 @@ export default async function ResearchEntryPage({ params }: Params) {
             <CardRail label="Related research" count={related.length} noun="related" showCount={false}>
               {related.map((r) => (
                 <RailItem key={r.slug} width="five">
-                  <ResearchTile entry={r} />
+                  <ResearchCard entry={r} brief />
                 </RailItem>
               ))}
             </CardRail>

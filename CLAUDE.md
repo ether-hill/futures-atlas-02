@@ -505,7 +505,7 @@ name: they are not URLs.
   card's own fields given room, the outbound link, related entries by shared
   tag, and for a register source the records that cite it. Nothing is
   written for the page that the entry does not hold. Directory cards and
-  rail tiles open it; the host link still goes straight to the work.
+  rail cards open it; the host link still goes straight to the work.
 - **Research** (`/research`) is ToneGen's directory ported (cymatics repo,
   `components/directory/*`, `.dir-*` CSS → `.rs-*` on site tokens). Entries
   live in `src/data/already-known/research.ts` (from four research passes,
@@ -585,7 +585,8 @@ name: they are not URLs.
   reduced motion, every slide credited), a rail of the 12 most-quoted
   Claims cards (`CardRail` from components/report, same `EvidenceCard`),
   the satellite map ("A view from above"), a five-up rail of the 15 newest
-  research works with a picture (`ResearchTile`), "where the wrong version
+  research works with a picture (the directory's own `ResearchCard`, `brief`:
+  no long description), "where the wrong version
   lives", the onward links, and "Why we are doing this" last. The rails use
   `showCount={false}` with a "View all" button in the section header: they
   are selections, and the button points at the full set. The five-model chart is off the page with How
