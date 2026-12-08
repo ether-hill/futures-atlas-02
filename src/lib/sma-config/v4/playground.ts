@@ -587,7 +587,7 @@ const fLook = gui.addFolder("Look");
 fLook.add(autoLook, "on").name("↻ auto-random");
 fLook.add(autoLook, "speed", 0, 1, 0.01).name("↻ speed");
 addJump(fLook, autoLook);
-fLook.add(params, "displayMode", ["palette", "rgb"]).name("color mode");
+fLook.add(params, "displayMode", { palette: "palette", rgb: "rgb", monochrome: "mono", greyscale: "grey", yellows: "yellows", sepia: "sepia", neon: "neon" }).name("color mode");
 ctl.bg = fLook.addColor(params, "bg").name("background");
 ctl.lo = fLook.addColor(params, "lo").name("low / far");
 ctl.hi = fLook.addColor(params, "hi").name("high / near");
@@ -620,8 +620,8 @@ fAgents.add(params, "species", { "1": 1, "2": 2, "3": 3 }).name("species").onCha
   params.species = Number(v);
   engine.setParams(params);
 });
-const SPAWNS = ["center", "ring", "random", "horizon", "top", "bottom"] as const;
-fAgents.add(params, "spawn", { center: "center", ring: "ring", random: "random", horizon: "horizon", "top down": "top", "bottom up": "bottom" }).name("spawn").onChange(() => engine.setParams(params));
+const SPAWNS = ["center", "ring", "ringOut", "random", "horizon", "top", "bottom"] as const;
+fAgents.add(params, "spawn", { center: "center", ring: "ring", "ring out": "ringOut", random: "random", horizon: "horizon", "top down": "top", "bottom up": "bottom" }).name("spawn").onChange(() => engine.setParams(params));
 // Pulse: every interval (or every metronome bar), a share of the agents is
 // picked up and spawned again over the running network. On the run's clock
 // and seeded, so an export pulses at the same moments in the same places.
@@ -1322,7 +1322,7 @@ function randomizeKeys(keys: string[]) {
     stepSize: () => r(0.4, 3), deposit: () => r(0.02, 0.9), decay: () => r(0.8, 0.99),
     diffuse: () => Math.random(), avoid: () => Math.random(),
     spawn: () => SPAWNS[Math.floor(Math.random() * SPAWNS.length)],
-    displayMode: () => (Math.random() < 0.5 ? "palette" : "rgb"),
+    displayMode: () => (["palette", "palette", "rgb", "rgb", "mono", "grey", "yellows", "sepia", "neon"] as const)[Math.floor(Math.random() * 9)],
     intensity: () => r(0.6, 3.6), gamma: () => r(0.3, 1.6),
     bg: () => rcol(0, 46), lo: () => rcol(28, 150), hi: () => rcol(130, 256),
     colR: () => rcol(70, 256), colG: () => rcol(70, 256), colB: () => rcol(70, 256),

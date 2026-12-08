@@ -197,10 +197,25 @@ uniform vec3  uColR, uColG, uColB;
 uniform vec3  uSurround;
 uniform float uIntensity, uGamma;
 out vec4 frag;
+vec3 ramp3(vec3 a, vec3 b, vec3 c, float v) { return v < 0.5 ? mix(a, b, smoothstep(0.0, 0.5, v)) : mix(b, c, smoothstep(0.5, 1.0, v)); }
+// the single-ramp modes: the TOTAL trail of every species, dark to bright
+vec3 rampMode(int m, float v) {
+  if (m == 2) return ramp3(uBg, mix(uBg, uHi, 0.5), mix(uHi, vec3(1.0), 0.25), v);                 // monochrome: your high colour
+  if (m == 3) return vec3(v);                                                                      // greyscale
+  if (m == 4) return ramp3(vec3(0.035, 0.025, 0.0), vec3(0.86, 0.6, 0.06), vec3(1.0, 0.97, 0.74), v); // yellows
+  if (m == 5) return ramp3(vec3(0.07, 0.045, 0.03), vec3(0.6, 0.43, 0.27), vec3(0.98, 0.93, 0.8), v); // sepia
+  // neon: black, violet, hot pink, cyan, a white-hot core
+  vec3 c = mix(vec3(0.0), vec3(0.45, 0.0, 0.85), smoothstep(0.0, 0.3, v));
+  c = mix(c, vec3(1.0, 0.08, 0.58), smoothstep(0.3, 0.55, v));
+  c = mix(c, vec3(0.1, 0.95, 1.0), smoothstep(0.55, 0.82, v));
+  return mix(c, vec3(1.0), smoothstep(0.82, 1.0, v));
+}
 void main() {
   vec3 t = texture(uTrail, vUv).rgb * uIntensity;
   vec3 col;
-  if (uMode == 0) {
+  if (uMode >= 2) {
+    col = rampMode(uMode, pow(clamp(t.r + t.g + t.b, 0.0, 1.0), uGamma));
+  } else if (uMode == 0) {
     float v = pow(clamp(t.r, 0.0, 1.0), uGamma);
     col = mix(uBg, uLo, smoothstep(0.0, 0.5, v));
     col = mix(col, uHi, smoothstep(0.5, 1.0, v));

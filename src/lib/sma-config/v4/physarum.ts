@@ -45,6 +45,8 @@ export function rng(seed: number): () => number {
 const EDGE_CODE: Record<StageEdge, number> = { wrap: 0, walls: 1, open: 2 };
 
 const D2R = Math.PI / 180;
+/** Colour modes → the display shader's uMode. */
+const MODE_CODE: Record<Params["displayMode"], number> = { palette: 0, rgb: 1, mono: 2, grey: 3, yellows: 4, sepia: 5, neon: 6 };
 
 export class Physarum {
   readonly gl: WebGL2RenderingContext;
@@ -68,6 +70,7 @@ export class Physarum {
   private progDisplay: WebGLProgram;
   // V4 motion: the frame is drawn into `view`, then a camera pass draws it to the screen
   private progCamera: WebGLProgram;
+  private progFade: WebGLProgram;
   private view: Target | null = null;
   private cam: Camera | null = null;
   private camTile = false;
@@ -113,6 +116,7 @@ export class Physarum {
     this.progDecay = createProgram(gl, FULLSCREEN_VERT, DECAY_FRAG);
     this.progDisplay = createProgram(gl, FULLSCREEN_VERT, DISPLAY_FRAG);
     this.progCamera = createProgram(gl, FULLSCREEN_VERT, CAMERA_FRAG);
+    this.progFade = createProgram(gl, FULLSCREEN_VERT, "#version 300 es\nprecision mediump float;\nout vec4 o;\nvoid main() { o = vec4(0.0); }");
 
     this.vao = gl.createVertexArray()!;
     this.initTrails();
@@ -144,6 +148,11 @@ export class Physarum {
     if (kind === "ring") {
       const rad = m * 0.36, t = R() * Math.PI * 2;
       return [cx + Math.cos(t) * rad, cy + Math.sin(t) * rad, t + Math.PI + (R() - 0.5)];
+    }
+    if (kind === "ringOut") {
+      // a small ring at the centre, every agent facing outward: it grows as an expanding ring
+      const rad = m * 0.06, t = R() * Math.PI * 2;
+      return [cx + Math.cos(t) * rad, cy + Math.sin(t) * rad, t + jitter() * 0.5];
     }
     if (kind === "horizon") {
       // a line across the middle, half heading up and half down: it opens out vertically
@@ -184,15 +193,20 @@ export class Physarum {
   }
 
   /**
-   * V4 pulse: a fresh spawn laid over the running one. `fraction` of the agents
-   * (whole rows of the agent texture, from a seeded row) are picked up and put
-   * down again in the `kind` pattern; the trails they made stay. `seed` decides
-   * which rows and where, so the same pulse lands the same way live and in an export.
+   * V4 pulse: a RESTART laid over the running run, at `fraction` strength.
+   * That share of the agents (whole rows of the agent texture, from a seeded
+   * row) is picked up and put down again across the whole `kind` pattern, so
+   * the fresh spawn appears complete at that density; and the network fades by
+   * the same share, as a restart clears it. At 1 every agent respawns and the
+   * trails are wiped: a restart. `seed` decides which rows and where, so the
+   * same pulse lands the same way live and in an export.
    */
   pulse(fraction: number, kind: Params["spawn"], seed: number) {
     const gl = this.gl, w = this.p.agentTexW;
-    const rows = Math.max(1, Math.min(w, Math.round(fraction * w)));
     if (fraction <= 0) return;
+    const full = fraction >= 0.999;
+    const rows = full ? w : Math.max(1, Math.min(w, Math.round(fraction * w)));
+    this.fadeTrail(full ? 0 : 1 - fraction);
     const R = rng(seed);
     const row0 = Math.floor(R() * w);
     gl.bindTexture(gl.TEXTURE_2D, this.agentsA.tex);
@@ -201,6 +215,27 @@ export class Physarum {
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row0, w, first, gl.RGBA, gl.FLOAT, this.spawnRange(kind, R, row0 * w, first * w));
     if (rows > first) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, rows - first, gl.RGBA, gl.FLOAT, this.spawnRange(kind, R, 0, (rows - first) * w));
     gl.bindTexture(gl.TEXTURE_2D, null);
+  }
+
+  /** Multiply the trail by `keep` (0 clears it). Only trailA carries over to the next step. */
+  private fadeTrail(keep: number) {
+    const gl = this.gl;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.trailA.fbo);
+    gl.viewport(0, 0, this.W, this.H);
+    if (keep <= 0) {
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    } else {
+      // dst × keep, by blending: the source colour is ignored (ZERO), the destination scaled by the constant
+      gl.useProgram(this.progFade);
+      gl.bindVertexArray(this.vao);
+      gl.enable(gl.BLEND);
+      gl.blendColor(0, 0, 0, keep);
+      gl.blendFunc(gl.ZERO, gl.CONSTANT_ALPHA);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disable(gl.BLEND);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
 
   reset() {
@@ -364,7 +399,7 @@ export class Physarum {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.trailA.tex);
     gl.uniform1i(this.u(this.progDisplay, "uTrail"), 0);
-    gl.uniform1i(this.u(this.progDisplay, "uMode"), this.p.displayMode === "rgb" ? 1 : 0);
+    gl.uniform1i(this.u(this.progDisplay, "uMode"), MODE_CODE[this.p.displayMode] ?? 0);
     gl.uniform3fv(this.u(this.progDisplay, "uBg"), hexToRgb(this.p.bg));
     gl.uniform3fv(this.u(this.progDisplay, "uLo"), hexToRgb(this.p.lo));
     gl.uniform3fv(this.u(this.progDisplay, "uHi"), hexToRgb(this.p.hi));
@@ -443,7 +478,7 @@ export class Physarum {
       gl.deleteFramebuffer(t.fbo);
     }
     this.setCamera(null, false);
-    for (const pr of [this.progUpdate, this.progDeposit, this.progFood, this.progDecay, this.progDisplay, this.progCamera]) {
+    for (const pr of [this.progUpdate, this.progDeposit, this.progFood, this.progDecay, this.progDisplay, this.progCamera, this.progFade]) {
       gl.deleteProgram(pr);
     }
     gl.deleteVertexArray(this.vao);

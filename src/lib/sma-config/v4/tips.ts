@@ -95,7 +95,7 @@ export const TIPS: Record<string, string> = {
   // ---- Look
   "Look/on": AUTO("colour"),
   "Look/speed": AUTO_SPEED,
-  displayMode: "Palette: trail density is coloured from background, through low, to high (first species only). RGB: each species is drawn in its own colour, added over the background.",
+  displayMode: "Palette: trail density is coloured from background, through low, to high (first species only). RGB: each species is drawn in its own colour, added over the background. The rest colour the total trail of every species on one ramp, dark to bright: Monochrome (your high colour, from the background up to a pale tint of it), Greyscale, Yellows (amber to pale gold), Sepia (dark brown to cream) and Neon (violet, hot pink and cyan to a white-hot core). Intensity and gamma shape all of them.",
   "Look/bg": "The colour where there is no trail.",
   "Look/lo": "Palette mode: the colour of faint to medium trail.",
   "Look/hi": "Palette mode: the colour of the densest trail.",
@@ -113,12 +113,12 @@ export const TIPS: Record<string, string> = {
   // ---- Agents
   count: "How many agents there are. More gives a denser, smoother network and costs more GPU time. Changing it restarts the run.",
   species: "One to three populations, each laying its own trail and following mostly its own. Use with species avoid and RGB colour. Changing it restarts the run.",
-  spawn: "Where the agents start. Center: a small disc in the middle. Ring: a circle, facing inward. Random: scattered over the whole stage. Horizon: a line across the middle, half heading up and half down, so it opens out vertically. Top down: a line along the top edge, heading down. Bottom up: along the bottom, heading up. Changing it restarts the run.",
-  pulse: "Lays a fresh spawn over the running network, again and again: every interval (or every metronome bar) some of the agents are picked up and put back in the spawn pattern, and grow out again across the existing trails. Pulses follow the run's clock and the seed, so an export pulses at the same moments in the same places.",
-  pulseStrength: "How much of the colony each pulse respawns: 0.25 picks up a quarter of the agents. Their old trails stay and fade as usual.",
+  spawn: "Where the agents start. Center: a small disc in the middle. Ring: a circle, facing inward. Ring out: a small ring at the centre, facing outward, so it grows as an expanding ring. Random: scattered over the whole stage. Horizon: a line across the middle, half heading up and half down, so it opens out vertically. Top down: a line along the top edge, heading down. Bottom up: along the bottom, heading up. Changing it restarts the run.",
+  pulse: "A RESTART laid over the running network, again and again: every interval (or every metronome bar) a fresh spawn appears on top of what has grown, and the existing network fades back by the pulse strength. Pulses follow the run's clock and the seed, so an export pulses at the same moments in the same places.",
+  pulseStrength: "How much of a restart each pulse is. 0.25: a quarter of the agents are laid down fresh across the whole spawn pattern, and the existing network fades by a quarter. 1: every agent respawns and the network is wiped, exactly like pressing RESTART.",
   pulseMs: "Time between pulses, in milliseconds of the run (2000 = every two seconds). Not used while synced to the metronome bar.",
   pulseSync: "Pulse on the downbeat of every metronome bar instead of by the interval, so it lands with the remixes (bar length from the metronome's bpm and beats, even with the metronome off).",
-  pulseRandom: "Each pulse picks its own spawn pattern (center, ring, random, horizon, top down or bottom up) instead of using the spawn above. Picked from the seed, so an export picks the same ones.",
+  pulseRandom: "Each pulse picks its own spawn pattern (center, ring, ring out, random, horizon, top down or bottom up) instead of using the spawn above. Picked from the seed, so an export picks the same ones.",
 
   // ---- Soundscape
   sound: "Start or stop the generative soundscape: layered tones, drones and pulses with reverb. When it is on, the export includes it, rendered from its exact current settings.",
