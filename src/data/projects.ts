@@ -126,6 +126,28 @@ export const projects: Project[] = [
    * around it has not been made yet.
    */
   /*
+   * Cymatic Search: 1,011 images searched out of the Source Library, the
+   * Internet Archive and Wikimedia Commons and sorted by the symmetries cymatic
+   * figures make. Runs on the Story Maps engine (its files stay in
+   * public/story-maps/, its data in people/cymatic-search/) but is its own
+   * project at its own URL; the dossier's `ownPath` points its links there.
+   */
+  {
+    id: "cymatic-search",
+    title: "Cymatic Search",
+    tagline:
+      "More than 30,000 images from the Source Library, the Internet Archive and Wikimedia Commons, searched for the figures sound draws on a vibrating plate. A thousand favourites on one map, grouped by symmetry and by kind: manuscripts, nature, architecture.",
+    year: "2026",
+    date: "2026-12-12",
+    field: "Visual research",
+    topics: [],
+    kind: "visuals",
+    status: "in-progress",
+    visibility: "draft",
+    path: "/cymatic-search",
+    image: "/projects/cymatic-search.jpg",
+  },
+  /*
    * A register of archaeology "discovery" claims checked against who knew the
    * place first, with a text checker and a test of how models answer. Its own
    * typed data, source checker and integrity check live in

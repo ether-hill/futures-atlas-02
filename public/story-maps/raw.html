@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-fa-no-footer>
+<head>
+<meta charset="utf-8">
+<base href="/story-maps/">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Everything analysed</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/fonts/hanken.css">
+<link rel="stylesheet" href="style.css">
+<script>
+// Opened on its own, this page sends you to the map with Everything analysed open, so the rail is always the map's.
+// Inside the map (?embed=1) it shows only the raw map, in the map's theme.
+(function () {
+  var embed = /[?&]embed=1/.test(location.search), slug = (s => s[0] === 'story-maps' ? s[1] : s[0])(location.pathname.split('/').filter(Boolean));
+  if (!embed && window.top === window) { location.replace('/story-maps/' + slug + '#raw'); return; }
+  var dark = function () { var t = null; try { t = localStorage.getItem('fa-theme'); } catch (e) {} document.documentElement.classList.toggle('dark', t !== 'light'); };
+  dark(); addEventListener('storage', function (e) { if (e.key === 'fa-theme') dark(); });
+  document.documentElement.classList.add('embed');
+})();
+</script>
+</head>
+<body class="viewer raw">
+<canvas id="ov"></canvas>
+<header id="bar">
+  <a class="back" id="to-map" href="./">Back to the map</a>
+  <h1 id="who">Everything analysed</h1>
+  <nav><button id="recentre-top">Reset view</button></nav>
+</header>
+<section id="rawkey" aria-label="What the colours mean">
+  <p class="rtitle">Everything analysed</p>
+  <p class="lead"></p>
+  <div class="chips" role="group" aria-label="Highlight"></div>
+  <p class="small"></p>
+</section>
+<div id="rawtip" hidden></div>
+<aside id="panel" class="sheet" hidden><button class="close" aria-label="Close">×</button><div class="body"></div></aside>
+<script type="module" src="raw.js"></script>
+</body>
+</html>

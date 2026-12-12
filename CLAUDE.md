@@ -716,6 +716,36 @@ name: they are not URLs.
   and licence rendered wherever one appears, mosaic and matrix included
   (`CreditList`). Captions claim only what the file page supports.
 
+## Cymatic Search (`/cymatic-search`)
+
+1,011 images from the Source Library, the Internet Archive and Wikimedia
+Commons, sorted by the symmetries cymatic figures make. Draft. It runs on the
+**Story Maps engine** but is its own project (moved out of the Story Maps
+listing on 2026-12-12).
+
+- **Files stay in `public/story-maps/`**: the engine (`person.html`/`.js`,
+  `style.css`, `raw.*`, `vendor/`) and the data in
+  `people/cymatic-search/`. The pages carry `<base href="/story-maps/">`;
+  `next.config.ts` rewrites `/cymatic-search` (and `/raw`) onto them. The
+  dossier's `ownPath: "/cymatic-search"` makes its links point at its own URL
+  and drops the "All maps" rail link. The pages read the map's slug from
+  either `/story-maps/<slug>` or `/<slug>`.
+- **The images are committed** (≈360 MB, decided 2026-12-12): full size in
+  `img/`, thumbnails in `img/sm/`, plus a texture atlas. The build tooling
+  (`tools/story-maps/`, GBs of harvest cache) is not in the repo.
+- **Phones (`mobileUX` in the dossier)**: the rail is a bottom bar without
+  "Everything analysed" or "Reset view"; the map is laid out for the portrait
+  screen (column count chosen by fit, groups split evenly, the title block
+  across the top); headings are sized to read at the fit zoom and are
+  buttons that zoom to their group, width-filling with the title top-left
+  (`flyTo(..., { top: true })`, desktop too); a tap on a picture zooms to it
+  and a "View details" button slides the drawer up.
+- **Rare symmetries live in Misc**: 11, 15, 17, 18, 19, 21 and 22-fold were
+  folded into it (`RARE` in the build spec).
+- **Text is drawn at its device size with a 1e-4 rad tilt** (`drawText` in
+  person.js). Chrome snaps level text to whole pixels, so during a slow zoom
+  each line hopped a pixel at its own moment. Keep the tilt.
+
 ## Hypothetica Magnifica (`/magnifica`)
 
 Renamed from "Magnifica" (display title only — the slug, URLs and build paths

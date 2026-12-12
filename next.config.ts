@@ -102,6 +102,11 @@ const nextConfig: NextConfig = {
         { source: "/quantum-sandbox", destination: "/quantum-sandbox/index.html" },
         // Generatives — Vite static app; the dashboard + a separate embed.html player
         { source: "/generatives", destination: "/generatives/index.html" },
+        // Cymatic Search: runs on the Story Maps engine but is its own project. Its
+        // files live in public/story-maps/ (the pages' <base>); the dossier's ownPath
+        // points its links here. The map's slug is read from the path.
+        { source: "/cymatic-search", destination: "/story-maps/person.html" },
+        { source: "/cymatic-search/raw", destination: "/story-maps/raw.html" },
         // Literal Frequency — Vite static app (Source Library word-frequency viz)
         { source: "/literal-frequency", destination: "/literal-frequency/index.html" },
         // Hyperscale — Vite static app (data-center management sim)

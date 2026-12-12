@@ -1,0 +1,283 @@
+{
+ "title": "Cymatic Search",
+ "stories": [
+  {
+   "id": "overview",
+   "title": "Overview",
+   "blurb": "What the collection is and how it is grouped"
+  },
+  {
+   "id": "collections",
+   "title": "Collections",
+   "blurb": "Three of the symmetry groups: 4-fold, 6-fold and 10-fold"
+  },
+  {
+   "id": "filtering",
+   "title": "Nature and architecture",
+   "blurb": "The filter, narrowing the map to one collection at a time"
+  },
+  {
+   "id": "details",
+   "title": "Five details",
+   "blurb": "Five finds up close, each with its mode and frequencies"
+  },
+  {
+   "id": "sound",
+   "title": "The sound",
+   "blurb": "Hearing the frequencies under each heading"
+  }
+ ],
+ "steps": [
+  {
+   "story": "overview",
+   "title": "Sound and symmetry",
+   "text": "Make a plate vibrate at one steady note and sand on it settles into a still figure: a star, a cross, rings. This collection is that geometry found without any sound at all, in old books, buildings and nature.",
+   "target": {
+    "zone": "hero"
+   },
+   "lit": {
+    "zone": "hero"
+   }
+  },
+  {
+   "story": "overview",
+   "title": "The search",
+   "text": "The program went looking for that geometry in three places: manuscripts and printed books in the Source Library, plate books on the Internet Archive, and photographs of buildings and nature on Wikimedia Commons. It read 31,709 images for a centre, a number of repeats and a number of rings. A person then looked at every candidate and counted again. The figures on this map are what survived; Everything analysed shows all of them.",
+   "target": {
+    "all": true
+   },
+   "lit": {
+    "all": true
+   }
+  },
+  {
+   "story": "overview",
+   "title": "Grouped by symmetry",
+   "text": "Each group is one symmetry: how many times the figure repeats around its centre, from three-fold up, then rings. Use Filter to narrow by symmetry, by collection or by source.",
+   "target": {
+    "zone": "k3",
+    "fit": "width"
+   },
+   "lit": {
+    "zone": "k3"
+   }
+  },
+  {
+   "story": "collections",
+   "title": "Four-fold",
+   "text": "96 figures: two nodal diameters cut a circle into four. Most come from books (52): crosses in circles, floor plans, diagrams of the heavens. Among the rest are 23 from buildings and 9 from nature, the moon jellyfish among them.",
+   "target": {
+    "zone": "k4",
+    "fit": "width"
+   },
+   "lit": {
+    "zone": "k4"
+   }
+  },
+  {
+   "story": "collections",
+   "title": "Six-fold",
+   "text": "113 figures, matched to three nodal diameters. This is the group nature owns: 63 of the 113, most of them snow crystals, from Wilson Bentley's photographs to modern macro shots. Books add hexagons and six-pointed stars, buildings their six-light windows.",
+   "target": {
+    "zone": "k6",
+    "fit": "width"
+   },
+   "lit": {
+    "zone": "k6"
+   }
+  },
+  {
+   "story": "collections",
+   "title": "Ten-fold",
+   "text": "35 figures, five nodal diameters. Half are from nature: passion flowers, diatoms, an orange cut across. Most of the rest are rose windows. Five-pointed stars have a group of their own, matched to the mode with twice the sectors, because no pure mode of a round plate repeats an odd number of times.",
+   "target": {
+    "zone": "k10",
+    "fit": "width"
+   },
+   "lit": {
+    "zone": "k10"
+   }
+  },
+  {
+   "story": "filtering",
+   "title": "Only nature",
+   "text": "The filter narrows the map without moving anything. With Nature chosen, 257 figures stay lit: snow crystals, diatoms and radiolaria, flowers, sea urchins, succulents. Everything else fades and cannot be picked.",
+   "target": {
+    "all": true
+   },
+   "filter": {
+    "collection": [
+     "nature"
+    ]
+   }
+  },
+  {
+   "story": "filtering",
+   "title": "Nature, close in",
+   "text": "Six-fold is where nature gathers. With the filter on, the snow crystals stand out from the hexagons drawn in books around them.",
+   "target": {
+    "zone": "k6",
+    "fit": "width"
+   },
+   "filter": {
+    "collection": [
+     "nature"
+    ]
+   }
+  },
+  {
+   "story": "filtering",
+   "title": "Only architecture",
+   "text": "280 figures from buildings: rose windows, domes seen from below, ceilings and floors. Most are photographs on Wikimedia Commons, with engraved plates from architecture books among them.",
+   "target": {
+    "all": true
+   },
+   "filter": {
+    "collection": [
+     "architecture"
+    ]
+   }
+  },
+  {
+   "story": "filtering",
+   "title": "Architecture, close in",
+   "text": "Twelve-fold, with the filter on: twelve-light rose windows. Choose more than one collection to combine them, or clear the filter to see everything again.",
+   "target": {
+    "zone": "k12",
+    "fit": "width"
+   },
+   "filter": {
+    "collection": [
+     "architecture"
+    ]
+   }
+  },
+  {
+   "story": "details",
+   "title": "A rose window, Alexandra Palace",
+   "text": "Twelve petals of stained glass and three rings, counted by eye: the mode m = 6, c = 3. The program read ten repeats and two rings; the person who looked again counted twelve, and the person's count is the one the map uses. On the reference plate this figure sits at 3,724 Hz.",
+   "target": {
+    "item": "find:0488"
+   },
+   "lit": {
+    "item": "find:0488"
+   },
+   "open": "find:0488"
+  },
+  {
+   "story": "details",
+   "title": "A snow crystal",
+   "text": "Six arms and no rings: m = 3, c = 0, the plainest six-fold mode. The crystal is 4 or 5 millimetres across, photographed by Alexey Kljatov on glass, lit from behind. The reference dish would draw this figure at about 25 Hz, the plate at 142 Hz.",
+   "target": {
+    "item": "find:0707"
+   },
+   "lit": {
+    "item": "find:0707"
+   },
+   "open": "find:0707"
+  },
+  {
+   "story": "details",
+   "title": "A passion flower",
+   "text": "Ten petals and sepals around a ring of filaments: ten-fold, matched to m = 5, c = 0. The dish draws that mode at 40 Hz, the plate at 383 Hz.",
+   "target": {
+    "item": "find:0788"
+   },
+   "lit": {
+    "item": "find:0788"
+   },
+   "open": "find:0788"
+  },
+  {
+   "story": "details",
+   "title": "A wagon wheel diatom",
+   "text": "A single-celled alga in a shell of glass, photographed for NOAA. Twenty-two spokes and one ring, counted by eye: m = 11, c = 1, at 155 Hz on the dish and 3,350 Hz on the plate.",
+   "target": {
+    "item": "find:0755"
+   },
+   "lit": {
+    "item": "find:0755"
+   },
+   "open": "find:0755"
+  },
+  {
+   "story": "details",
+   "title": "A dome from below",
+   "text": "The dome of the Gould Memorial Library in the Bronx, looking straight up: sixteen ribs and three rings, m = 8, c = 3. The program saw only rings here; the count by eye found the ribs. 203 Hz on the dish, 4,890 Hz on the plate.",
+   "target": {
+    "item": "find:0568"
+   },
+   "lit": {
+    "item": "find:0568"
+   },
+   "open": "find:0568"
+  },
+  {
+   "story": "sound",
+   "title": "Common frequencies",
+   "text": "Under every heading are four tones: the frequencies at which a brass plate 24 cm across would draw that group's commonest shapes. This is four-fold, and 410 Hz is now playing as a plain sine wave. Press any of them; several can play at once.",
+   "target": {
+    "tones": "k4"
+   },
+   "lit": {
+    "zone": "k4"
+   },
+   "tones": [
+    410
+   ]
+  },
+  {
+   "story": "sound",
+   "title": "Two setups, two frequencies",
+   "text": "A figure has no frequency of its own. A frequency belongs to a setup. Each find shows two: where a small dish of water (the Standing Waves simulator's) shows that mode, and where a brass plate 24 cm across does. The same figure sits at very different pitches on the two, which is the point. Here is one four-fold mode on both: 70 Hz on the dish, 982 Hz on the plate.",
+   "target": {
+    "tones": "k4"
+   },
+   "lit": {
+    "zone": "k4"
+   },
+   "tones": [
+    70,
+    982
+   ]
+  },
+  {
+   "story": "sound",
+   "title": "Several at once",
+   "text": "Tones can be layered. These are the three commonest six-fold modes on the plate, 142, 616 and 1,302 Hz, playing together. The bar at the bottom of the screen lists what is playing and stops it all.",
+   "target": {
+    "tones": "k6"
+   },
+   "lit": {
+    "zone": "k6"
+   },
+   "tones": [
+    142,
+    616,
+    1302
+   ]
+  },
+  {
+   "story": "sound",
+   "title": "Low notes",
+   "text": "A small dish of water draws the same shapes at far lower notes, many of them below what most speakers can play, so the buttons give the plate's frequency. Open any figure to see both: the dish and the plate, side by side.",
+   "target": {
+    "tones": "k6"
+   },
+   "lit": {
+    "zone": "k6"
+   }
+  },
+  {
+   "story": "sound",
+   "title": "The list",
+   "text": "Open List for every find in a table: its geometry, its mode, the dish and plate frequencies, where it came from and when. Sort by frequency to hear the collection as a scale. The filter applies to the list too.",
+   "target": {
+    "all": true
+   },
+   "lit": {
+    "all": true
+   }
+  }
+ ]
+}
