@@ -14,7 +14,7 @@
 // Inside the map (?embed=1) it shows only the raw map, in the map's theme.
 (function () {
   var embed = /[?&]embed=1/.test(location.search), slug = (s => s[0] === 'story-maps' ? s[1] : s[0])(location.pathname.split('/').filter(Boolean));
-  if (!embed && window.top === window) { location.replace('/story-maps/' + slug + '#raw'); return; }
+  if (!embed && window.top === window) { location.replace((location.pathname.startsWith('/story-maps/') ? '/story-maps/' : '/') + slug + '#raw'); return; }
   var dark = function () { var t = null; try { t = localStorage.getItem('fa-theme'); } catch (e) {} document.documentElement.classList.toggle('dark', t !== 'light'); };
   dark(); addEventListener('storage', function (e) { if (e.key === 'fa-theme') dark(); });
   document.documentElement.classList.add('embed');
