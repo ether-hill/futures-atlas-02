@@ -716,7 +716,7 @@ name: they are not URLs.
   and licence rendered wherever one appears, mosaic and matrix included
   (`CreditList`). Captions claim only what the file page supports.
 
-## Cymatic Search (`/cymatic-search`)
+## Cymatics Search (`/cymatics-search`)
 
 1,011 images from the Source Library, the Internet Archive and Wikimedia
 Commons, sorted by the symmetries cymatic figures make. Draft. It runs on the
@@ -725,9 +725,9 @@ listing on 2026-12-12).
 
 - **Files stay in `public/story-maps/`**: the engine (`person.html`/`.js`,
   `style.css`, `raw.*`, `vendor/`) and the data in
-  `people/cymatic-search/`. The pages carry `<base href="/story-maps/">`;
-  `next.config.ts` rewrites `/cymatic-search` (and `/raw`) onto them. The
-  dossier's `ownPath: "/cymatic-search"` makes its links point at its own URL
+  `people/cymatics-search/`. The pages carry `<base href="/story-maps/">`;
+  `next.config.ts` rewrites `/cymatics-search` (and `/raw`) onto them. The
+  dossier's `ownPath: "/cymatics-search"` makes its links point at its own URL
   and drops the "All maps" rail link. The pages read the map's slug from
   either `/story-maps/<slug>` or `/<slug>`.
 - **The images are committed** (≈360 MB, decided 2026-12-12): full size in

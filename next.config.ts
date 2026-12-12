@@ -102,11 +102,11 @@ const nextConfig: NextConfig = {
         { source: "/quantum-sandbox", destination: "/quantum-sandbox/index.html" },
         // Generatives — Vite static app; the dashboard + a separate embed.html player
         { source: "/generatives", destination: "/generatives/index.html" },
-        // Cymatic Search: runs on the Story Maps engine but is its own project. Its
+        // Cymatics Search: runs on the Story Maps engine but is its own project. Its
         // files live in public/story-maps/ (the pages' <base>); the dossier's ownPath
         // points its links here. The map's slug is read from the path.
-        { source: "/cymatic-search", destination: "/story-maps/person.html" },
-        { source: "/cymatic-search/raw", destination: "/story-maps/raw.html" },
+        { source: "/cymatics-search", destination: "/story-maps/person.html" },
+        { source: "/cymatics-search/raw", destination: "/story-maps/raw.html" },
         // Literal Frequency — Vite static app (Source Library word-frequency viz)
         { source: "/literal-frequency", destination: "/literal-frequency/index.html" },
         // Hyperscale — Vite static app (data-center management sim)
@@ -243,6 +243,10 @@ const nextConfig: NextConfig = {
   // Generatives was formerly "Prism" at /prism — keep old links + embeds working.
   async redirects() {
     return [
+      // Cymatics Search was Cymatic Search at /cymatic-search until 2026-12-13.
+      // Temporary: the project is a draft and may move again.
+      { source: "/cymatic-search", destination: "/cymatics-search", permanent: false },
+      { source: "/cymatic-search/:page(film|raw)", destination: "/cymatics-search/:page", permanent: false },
       // Unlost City folded four pages into two on 2026-12-04. Temporary, not
       // permanent: the project is a draft and its pages may move again.
       // Unlost City moved from /already-known on 2026-12-04. Old pages first
