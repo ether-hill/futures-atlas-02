@@ -745,6 +745,14 @@ listing on 2026-12-12).
 - **Text is drawn at its device size with a 1e-4 rad tilt** (`drawText` in
   person.js). Chrome snaps level text to whole pixels, so during a slow zoom
   each line hopped a pixel at its own moment. Keep the tilt.
+- **The fold counts are Claude's, not a person's**, and the page says so
+  ("counted by Claude"). Never write "by eye" or "a person counted" in copy.
+  On 2026-12-12 every find was counted again blind, the disagreements a third
+  and fourth time at full size, and the majority kept: 197 corrections (the
+  user had spotted 12-pointed stars filed as 9-fold). They live in
+  `tools/story-maps/cymatic-search/harvest/fold-fixes.json` and `build_spec.py`
+  applies them, so a rebuild keeps them; where no count wins, the find goes to
+  Misc ("no clear count").
 
 ## Hypothetica Magnifica (`/magnifica`)
 
