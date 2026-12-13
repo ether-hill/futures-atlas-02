@@ -788,6 +788,160 @@ stay `/magnifica`, since the name still contains it and the project is live).
   fetched and checked, `image` hot-linked from the publisher's own og:image or
   video thumbnail. Three publish none and render as typographic cards.
 
+## Physaria (`/physaria`)
+
+A multi-species slime-mould studio. Draft. A **sibling of SMA Config, not a
+version of it**: don't add it to the SMA version row or fold V-numbers into it.
+
+- **Pages** (2026-12-13): `/physaria` is the overview (hero montage, rails
+  into the sections), the tool is `/physaria/studio`, plus `/gallery`,
+  `/manual`, `/developers`; tab row `PhySubNav`, data in `src/data/physaria/`.
+  The overview forwards any hash it has no element for to the studio, because
+  share links made before the move are `/physaria#s=…`.
+  **The manual's control reference is generated**: `node
+  scripts/physaria-manual-controls.mjs` reads the panel out of playground.ts
+  into `manual-controls.ts` and fails if a control has no tip; the page prints
+  each control's tips.ts text, so the ⓘ and the manual never disagree. Re-run
+  it after adding or renaming a control. **Gallery media** are web encodes in
+  `public/physaria/gallery/` (1080 px ≤30 s, 480 px 6 s loop, 800 px poster;
+  ~180 MB) of the 2 GB masters in `projects/Physaria/gallery/`; the hero is a
+  cut of twelve of them (`public/physaria/hero.mp4`). A card names the tool,
+  preset and seed only as the master's file name gives them: half the clips
+  are SMA Config renders and say so.
+- **Basic and Advanced** (2026-12-13): `/physaria/basic` is the beginner's
+  version, `/physaria/studio` (Advanced) the full tool. Basic runs the same
+  engine on a 640 px stage with 65K agents (`basic.ts`: `lite()` scales sensor
+  distance, step and food radius to the stage, raises deposit for the lower
+  density, caps steps per frame and turns the depth terms off), drops to 33K
+  after 3 s under 24 fps, and pauses off screen. Twelve presets, four sliders,
+  colour swatches, touch, save a picture. "Open this in Advanced" builds a
+  `#s=` snapshot ON CLICK: its seed is random, so putting it in the rendered
+  href broke hydration.
+- **Manual screenshots and the features grid**: `node
+  scripts/physaria-manual-shots.mjs` (dev server up, signed in) captures every
+  panel folder, the studio and the six looks into `public/physaria/manual/`;
+  sizes in `manual-shots.ts`. Re-run after changing the panel. `FeatureGrid`
+  (overview + manual) is CSS/SVG only (`.phyf-*`), still under reduced motion.
+  The hero is H.264 crf 19 / 9 Mbps (≈30 MB): AV1 at a third the size was
+  visibly softer on the filaments, which is the thing the clip is showing.
+- Own engine in `src/lib/physaria/` (`engine.ts`, `shaders.ts`, `genome.ts`,
+  `params.ts`); the studio (`playground.ts`) is SMA V7's playground minus the
+  algorithm chooser and older engines. `camera.ts`, `metronome.ts`,
+  `terrain.ts` and `tips.ts` are COPIES, so the two tools can drift apart;
+  `gl.ts`, `v2/render.ts`, the soundscape and the instruments are imported
+  from `src/lib/sma-config/` (shared and committed; never import from an
+  uncommitted SMA version folder). Styles are SMA's chrome copied into
+  `app/(atlas)/physaria/physaria.css` and scoped to `.physaria`.
+- Trail texture: RGB = three species, **A = food** (1 = untouched). Anything
+  that writes the trail must leave alpha alone (`fadeTrail` uses
+  `blendFuncSeparate`; the deposit writes alpha 0 additively).
+- Determinism is the contract, as in SMA: food sources (`setTime`), genome,
+  grain and pulses are pure functions of seed + run clock, so a render replays
+  the live run. Checked pixel-identical on replay; keep it that way: no
+  `Math.random()` inside a tick.
+- The behaviour map, food, sources, flux and wet relief are **ideas** from Enes
+  Altun's cuneus `physarum.wgsl`, which is **CC BY-NC-SA 4.0**. Reimplemented
+  from scratch, credited on the page; do not paste code from that file, or its
+  NC-SA terms attach to ours.
+- **Terrain** is V7's (heightmap, gravity, flow, orbit camera), but the 3D view
+  drapes the FINISHED picture (look + lens, vignette off) over the mesh rather
+  than a trail over a ground colour, and the flat view gets a hillshade
+  (`shade2D`). Defaults to off; a preset without `terrain` opens flat.
+- **Lifetime** (`lifetime.ts`): an envelope 0..1 over the run clock (birth
+  share, plateau, death share, each eased; a floor; "stay dead" or "start a new
+  life"). `pumped()` applies it to deposit + decay, intensity and step size; the
+  sound fades through a gain at the end of the drum bus and the soundscape's
+  master volume live, and by multiplying the rendered buffers in `exportAudio()`.
+  A rebirth re-spawns with `lifeSeed(seed, k)` from `applyLife()` in
+  stepParams, so an export is reborn identically. Saved in presets (`life`).
+- **Sound only** (top-right button, `soundOnly` in playground.ts) stops the
+  simulation and the drawing; the run clock, metronome, drums and soundscape
+  carry on, and the loop wakes every 50 ms just to move the clock and the beat.
+  The picture-lag shift drops to 0 while it is on (only `drums.sync` applies).
+  The picture resumes from the frame it froze at; the clock does not wait for
+  it. Not saved in presets.
+- **SMA Config V4's presets** (`smaPresets.ts`, 2026-12-13): its fifteen, in
+  their own "SMA Config V4" menu section, ids `v4-<id>`. Values are read from
+  the shared committed SMA files (engine/versions.ts, v2/presets.ts); V4's
+  own three (Blue Field, Starseed, Bubble Gum) are copied, as V4 does not
+  export them. `fromSma()` switches off every Physaria extra (mutation,
+  behaviour, flux, food, sources, jitter; `avoid` → negative affinities), at
+  which point the update shader IS SMA's, and draws with the two **classic
+  looks**, which are SMA's display shader (classic = rgb mode, ramp = palette:
+  bg → col1 → core), lens off and no highlight shoulder (`uTone`). Checked
+  side by side against /sma-config/v4. Registered in playground.ts, not
+  params.ts, because smaPresets imports params.
+- **Looks and styles.** Four looks in COMPOSE_FRAG: glow, wet relief,
+  microscope, and **volume** (matte and sculpted: occlusion from two rings of
+  heights, a cast shadow marched toward a low light, fibres from noise stretched
+  along four fixed directions and weighted by the vein's direction, so it stays
+  continuous where a vein turns, and light through the thin parts). The four depth
+  sliders work in every look and default to 0, so presets made before them render
+  unchanged. `STYLES` in params.ts are look + colours + depth with no sim
+  settings, applied from the Look panel's "style" menu; the `(depth)` presets
+  borrow a style's colours. Fibres are fixed in screen space (a static noise
+  field), so they shimmer slightly as the slime moves under them.
+- **Drum machine** (`drums.ts`): 808 / 909 / Juno voices are plain Web Audio
+  nodes built on whatever context they are handed, so one code path plays live
+  (a 25 ms lookahead scheduler) and renders offline into the export, mixed with
+  the soundscape by `mixBuffers`. Steps are counted on the RUN clock at the
+  metronome's bpm and bar length, and every hit, fill and chord is a pure
+  function of seed + step: same contract as the rest. The bus ends in a fixed
+  soft clipper, **not a DynamicsCompressor** — its make-up gain clipped the
+  render and its start-up state made the first kick 8 dB quieter than the rest.
+  The "kick pumps the slime" option feeds `kickLevel()` into deposit and
+  intensity per tick, so it is in exports too. **Live, sound is booked for when the
+  step's FRAME is on screen, not the step's run time**: the loop measures
+  `visLagMs` (tick run time → next rAF, smoothed; 30–150 ms here depending on
+  fps) and `drumTick` maps that through `getOutputTimestamp()`, which also
+  covers the audio side's latency. Booking at the run time made the picture
+  trail the beat. `drums.sync` (ms) is the hand offset on top, for the slime's
+  own response time, and it applies to the export and the pump too.
+- **Three independent switches**: soundscape (`soundState.on`), drums
+  (`drums.on`) and synth (`drums.synthOn`). The drum machine's scheduler runs
+  while either of its two is on (`machineOn()`); `play()` skips the hits or
+  the notes. The pump follows the drums' switch only.
+- **Drum machine panel**: Drums / Synth (Bass, Chords, Melody, Arpeggio) /
+  Effects, each with its own 🎲 (`drumRolls` in playground.ts). Synth sounds
+  are entries in `PATCHES` (drums.ts, keyed `part:name`); add one there and to
+  the type and the dropdown. The drum bus has its own low-pass
+  (`drumCutoff`/`drumReso`), separate from the synth's per-voice filter.
+  `bass` and `arp` were booleans: old saves go through `normalizeDrums()`. The
+  voices follow the published 808 / 909 / Juno circuits, but they are not
+  samples (the 909's hats were 6-bit samples on the original); don't call
+  them exact in copy. Part levels were balanced by offline render; re-check
+  peaks when adding a patch.
+- **Variety and sections** (drums.ts): `section` bars per section; at each one
+  the progression (`progression(st, seed, bar)`), the bass line (`bassLine`), the
+  acid line (`acidLine`), arp shape and the melody's motifs are drawn again,
+  as much as `variety` allows; phrase forms come from `FORMS`. Every other
+  section tends to return to the home progression. `sweep` is a slow filter
+  sine on the run clock (`sweepAt`, per note as `cut`). Acid bass slides
+  (`Note.slide`). "Minimal acid" / "Hypnotic dub" starting points
+  (`DRUM_STYLES`) are Plastikman-INSPIRED: patterns and lines are generated,
+  never taken from a record, and the copy must say "inspired by".
+- **Export sync, measured** (kick pump at full → brightness jump per kick vs
+  audio onsets in the same MP4): the AAC encoder primes the track with 2112
+  samples (44 ms) and mediabunny writes no edit list, so the sound played 44 ms
+  late; `aacDelay.ts` measures the priming through WebCodecs once and the
+  soundtrack is advanced by it (the first 44 ms of bar 0 are lost to it). And
+  render.ts showed each frame the END of its slot (a 30 fps change up to a
+  frame early); Physaria passes `frameAtStart`, which shows the slot's middle,
+  so a change lands on the nearest frame. Result: audio within 0.1 ms; picture
+  +0–16 ms at 60 fps, ±16 ms at 30. SMA Config has both offsets still (the
+  option is off for it).
+- **The music is generated, never written out**, and checked as data: on-beat
+  lead notes are always chord tones, held notes never rub a semitone, a minor
+  cadence's raised leading tone is followed by the melody. Sweep 4 scales × 12
+  keys × 39 seeds × 16 bars with `eventsAt()` in Node after any change there
+  (transpile drums.ts + genome.ts with tsc; it needs no Web Audio). The robot-
+  pop kit, patterns and patches are *in the manner of* Kraftwerk; keep them
+  original (no melodies or patterns lifted from records). Exported MP4s start with ~40 ms
+  of AAC priming silence (render.ts, shared with SMA), not a drum-timing bug.
+- Defaults are 262K agents (`agentTexW: 512`). On this Mac's Intel UHD 630, 1M
+  costs 2–3× the time for the same look; deposit is scaled to match (×2.8 of
+  SMA's), so switching to 1M in the panel brightens the trail.
+
 ## Deploy
 
 **This project is git-connected on Vercel and SHARED — push to `main` and Vercel

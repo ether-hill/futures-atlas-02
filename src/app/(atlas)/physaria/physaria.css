@@ -1,0 +1,421 @@
+/*
+  Physaria: the studio chrome, SMA Config's (app/(atlas)/sma-config/sma-config.css,
+  itself Frond Studio's StudioShell on Atlas tokens) copied and scoped to
+  .physaria, so the two tools can change apart and neither leaks into the
+  other on a client-side navigation. Colours are core's semantic tokens; the
+  visual's ground is black in both themes, its overlays mixes of black, their
+  text mixes of --paper (always light). See the SMA file for the mapping.
+*/
+.physaria {
+  --fg: var(--text);
+  --fg-dim: var(--muted);
+  --fg-faint: var(--faint);
+  --line: var(--hairline);
+  --font-body: var(--font-archivo), system-ui;
+  --font-display: var(--font-archivo), system-ui;
+  --phy-on: var(--paper);
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+.physaria .studio-root { font-family: var(--font-body), sans-serif; }
+
+/* header */
+.physaria .studio-head { padding: clamp(40px,6vw,88px) 0 clamp(26px,4vw,44px); }
+.physaria .studio-title { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: clamp(44px,7vw,108px); line-height: 0.94; letter-spacing: -0.035em; color: var(--fg); }
+.physaria .studio-intro { margin: clamp(18px,2.5vh,28px) 0 0; max-width: 60ch; font-size: clamp(14px,1.6vw,17px); line-height: 1.6; color: var(--fg-dim); }
+
+.physaria .studio-versions { display: flex; gap: 6px; margin-bottom: clamp(16px,2vw,24px); }
+.physaria .studio-versions a { font: 500 11px var(--font-mono); letter-spacing: 0.14em; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
+.physaria .studio-versions a:hover { color: var(--fg); border-color: var(--accent); }
+.physaria .studio-versions a[aria-current="page"] { color: var(--fg); border-color: var(--fg); }
+
+/* layout — visual + controls sidebar */
+.physaria .studio-wrap { padding: 0 0 clamp(72px, 11vh, 128px); }
+.physaria .studio-grid { display: grid; grid-template-columns: minmax(0,1fr) 304px; gap: clamp(20px,2.4vw,40px); align-items: start; }
+
+.physaria .studio-selectbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: clamp(16px,2vw,24px); }
+.physaria .studio-selectbar label { font: 700 10px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-faint); }
+.physaria .studio-selectbar select { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; font: 500 14px var(--font-body), sans-serif; cursor: pointer; min-width: min(460px, 84vw); }
+.physaria .studio-selectbar select:hover { border-color: var(--accent); }
+.physaria .studio-presetbar button { background: color-mix(in srgb, black 45%, transparent); color: var(--phy-on); border: 1px solid color-mix(in srgb, var(--phy-on) 24%, transparent); border-radius: 999px; width: 28px; height: 24px; padding: 0; font: 12px var(--font-mono); cursor: pointer; }
+.physaria .studio-presetbar button:hover { border-color: color-mix(in srgb, var(--phy-on) 60%, transparent); }
+
+/* the visual — the sim covers it via object-fit; pan-y keeps the page scrollable on touch */
+.physaria .studio-visual { position: relative; width: 100%; height: min(86vh, 1040px); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: black; touch-action: pan-y; }
+.physaria .studio-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; image-rendering: auto; touch-action: pan-y; }
+/* no overlay vignette: the Lens folder has its own, and it is in the export */
+
+/* action buttons — over the visual, top-right */
+.physaria .studio-topctl { position: absolute; top: 12px; right: 12px; z-index: 13; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
+.physaria .studio-topctl button { background: color-mix(in srgb, black 60%, transparent); color: color-mix(in srgb, var(--phy-on) 93%, transparent); border: 1px solid color-mix(in srgb, var(--phy-on) 22%, transparent); border-radius: 999px; padding: 8px 15px; font: 600 10px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s ease, background-color .2s ease; }
+.physaria .studio-topctl button:hover { border-color: color-mix(in srgb, var(--phy-on) 60%, transparent); background: color-mix(in srgb, black 82%, transparent); }
+.physaria .studio-topctl button:disabled { opacity: 0.5; cursor: default; }
+
+/* preset / algorithm picker — over the visual, top-left */
+.physaria .studio-presetbar { position: absolute; top: 12px; left: 12px; z-index: 11; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: color-mix(in srgb, black 60%, transparent); border: 1px solid color-mix(in srgb, var(--phy-on) 18%, transparent); border-radius: 999px; padding: 6px 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100% - 24px); }
+.physaria .studio-presetbar label { color: color-mix(in srgb, var(--phy-on) 60%, transparent); font: 700 9px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.physaria .studio-presetbar select { background: color-mix(in srgb, black 45%, transparent); color: var(--phy-on); border: 1px solid color-mix(in srgb, var(--phy-on) 24%, transparent); border-radius: 999px; padding: 4px 9px; font: 11px var(--font-mono); cursor: pointer; max-width: 52vw; }
+.physaria .studio-hide { display: none !important; }
+
+.physaria .studio-fps { position: absolute; left: 14px; bottom: 12px; z-index: 11; color: color-mix(in srgb, var(--phy-on) 55%, transparent); font: 11px var(--font-mono); pointer-events: none; }
+.physaria .studio-fatal { position: absolute; inset: 0; display: none; place-items: center; padding: 2rem; color: color-mix(in srgb, red 40%, var(--phy-on)); text-align: center; line-height: 1.6; z-index: 14; }
+
+/* sidebar — controls, sticky under the site bar while it is on screen */
+.physaria .studio-side { display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--fa-nav-now, 0px) + 24px); }
+.physaria .studio-ctrltoggle { display: none; align-items: center; gap: 8px; align-self: flex-start; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.physaria .studio-ctrltoggle:hover { color: var(--fg); border-color: var(--accent); }
+.physaria .studio-controls { width: 100%; }
+.physaria .studio-controls .lil-gui { --background-color: color-mix(in srgb, black 92%, transparent); --widget-color: color-mix(in srgb, black 89%, var(--phy-on)); --title-background-color: color-mix(in srgb, black 95%, var(--phy-on)); max-height: calc(100svh - 150px); overflow-y: auto; }
+.physaria .studio-controls .lil-gui.root { width: 100% !important; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.physaria .studio-controls .tp-dfwv { width: 100%; }
+
+/* About — a wide, readable section below the studio */
+.physaria .studio-about { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line); padding-top: clamp(26px, 3vw, 40px); color: var(--fg-dim); }
+.physaria .studio-paneltoggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: transparent; border: 0; color: var(--fg); cursor: pointer; font: 500 12px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; padding: 0; }
+.physaria .studio-paneltoggle .caret { color: var(--fg-dim); }
+.physaria .studio-panelbody { margin-top: clamp(18px, 2.4vw, 30px); }
+.physaria .studio-panelbody.hidden { display: none; }
+.physaria .studio-about-body { color: var(--fg-dim); font-size: clamp(13px, 1vw, 15px); line-height: 1.65; overflow-wrap: anywhere; word-break: break-word; }
+.physaria .studio-about-cols > * { min-width: 0; }
+.physaria .studio-about-lead { max-width: 72ch; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; color: var(--fg); margin: 0 0 clamp(22px, 3vw, 36px); }
+.physaria .studio-about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 80px); max-width: 90ch; }
+.physaria .studio-about-body h4 { color: var(--fg); font: 700 10px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 13px; }
+.physaria .studio-about-body ul { margin: 0; padding-left: 17px; list-style: disc; }
+.physaria .studio-about-body li { margin: 0 0 11px; }
+.physaria .studio-about-body b { color: var(--fg); font-weight: 600; }
+.physaria .studio-about-credit { margin: clamp(22px, 3vw, 36px) 0 0; max-width: 72ch; }
+.physaria .studio-about-body a { color: var(--fg); }
+.physaria .studio-about-body i { color: var(--fg); font-style: italic; }
+
+@media (max-width: 860px) {
+  .physaria .studio-grid { grid-template-columns: 1fr; gap: 16px; }
+  .physaria .studio-visual { height: min(58vh, 520px); }
+  .physaria .studio-side { position: static; top: auto; }
+  .physaria .studio-ctrltoggle { display: inline-flex; }
+  .physaria .studio-about-cols { grid-template-columns: 1fr; gap: clamp(20px, 5vw, 32px); }
+  .physaria .studio-selectbar select { min-width: 0; width: 100%; }
+}
+
+/* the export folder's note on how the video is made */
+.physaria .studio-exportnote { padding: 6px 8px 8px; color: color-mix(in srgb, var(--phy-on) 55%, transparent); font: 10px/1.45 var(--font-mono); }
+
+/* the whole stage is shown (contain, not cover), so its shape reads; the
+   letterbox around it is the visual's own black */
+.physaria .studio-root .studio-visual canvas { object-fit: contain; }
+
+/* an ⓘ on every control (lib/physaria/tips.ts) and its tooltip */
+.physaria .lil-gui .controller.has-tip { position: relative; padding-right: 26px; }
+.physaria .studio-info { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--phy-on) 35%, transparent); background: transparent; color: color-mix(in srgb, var(--phy-on) 70%, transparent); font: italic 600 9px/13px var(--font-display); text-align: center; cursor: help; }
+
+/* lil-gui sizes every button (height, radius): hold the ⓘ to a true circle */
+.physaria .lil-gui button.studio-info { width: 15px; height: 15px; min-width: 15px; min-height: 15px; max-height: 15px; flex: none; aspect-ratio: 1; border-radius: 50%; line-height: 13px; }
+.physaria .studio-info:hover, .physaria .studio-info:focus-visible { border-color: var(--phy-on); color: var(--phy-on); outline: none; }
+.physaria .studio-tip { position: fixed; z-index: 60; padding: 10px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--phy-on) 22%, transparent); background: color-mix(in srgb, black 92%, transparent); color: color-mix(in srgb, var(--phy-on) 92%, transparent); font: 11.5px/1.5 var(--font-body); box-shadow: 0 8px 28px color-mix(in srgb, black 50%, transparent); pointer-events: none; }
+.physaria .studio-tip[hidden] { display: none; }
+
+/* per-row toggles, 🎲 (RANDOMISE may change it) and ♩ (the metronome remixes it), left of the ⓘ */
+.physaria .lil-gui .controller.has-flags { position: relative; padding-right: 72px; }
+.physaria .studio-flags { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: flex; gap: 3px; }
+.physaria .studio-flag, .physaria .studio-flag-gap { width: 19px; height: 16px; }
+.physaria .studio-flag { padding: 0; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--phy-on) 22%, transparent); background: transparent; color: color-mix(in srgb, var(--phy-on) 45%, transparent); font: 10px/14px var(--font-mono); text-align: center; cursor: pointer; filter: grayscale(1); opacity: 0.55; }
+.physaria .studio-flag[aria-pressed="true"] { opacity: 1; color: var(--phy-on); border-color: color-mix(in srgb, var(--phy-on) 60%, transparent); background: color-mix(in srgb, var(--phy-on) 14%, transparent); }
+.physaria .studio-flag:hover, .physaria .studio-flag:focus-visible { opacity: 1; outline: none; border-color: var(--phy-on); }
+.physaria .studio-beat { position: absolute; left: 14px; bottom: 32px; z-index: 11; display: flex; align-items: center; gap: 10px; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, black 60%, transparent); border: 1px solid color-mix(in srgb, var(--phy-on) 18%, transparent); color: color-mix(in srgb, var(--phy-on) 75%, transparent); font: 10px var(--font-mono); letter-spacing: 0.08em; pointer-events: none; }
+.physaria .studio-beat[hidden] { display: none; }
+.physaria .studio-topctl button[aria-pressed="true"]#p3-soundonly { color: var(--phy-on); border-color: color-mix(in srgb, var(--phy-on) 70%, transparent); background: color-mix(in srgb, var(--phy-on) 16%, black); }
+.physaria .studio-soundonly { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; color: color-mix(in srgb, var(--phy-on) 80%, transparent); font: 11px/1.6 var(--font-mono); letter-spacing: 0.06em; pointer-events: none; }
+.physaria .studio-soundonly strong { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--phy-on); }
+.physaria .studio-soundonly span { max-width: 34ch; }
+.physaria .studio-soundonly[hidden] { display: none; }
+.physaria .studio-lifecurve { display: block; width: calc(100% - 16px); height: auto; aspect-ratio: 560 / 150; margin: 6px 8px 2px; border-radius: 6px; background: color-mix(in srgb, black 40%, transparent); border: 1px solid color-mix(in srgb, var(--phy-on) 12%, transparent); }
+.physaria .studio-beat .dots { display: flex; gap: 4px; }
+.physaria .studio-beat i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--phy-on) 22%, transparent); }
+.physaria .studio-beat i.down { outline: 1px solid color-mix(in srgb, var(--phy-on) 40%, transparent); }
+.physaria .studio-beat i.now { background: var(--phy-on); }
+
+/* the panel: a static CONTROLS heading, and folder headers that read as sections */
+.physaria .studio-root .lil-gui.root > .title { pointer-events: none; cursor: default; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 10px; }
+.physaria .studio-root .lil-gui.root > .title::before { display: none; }
+.physaria .studio-root .lil-gui .lil-gui > .title { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; height: auto; padding-top: 9px; padding-bottom: 9px; line-height: 1.3; }
+.physaria .studio-root .lil-gui .lil-gui:not(:first-child) { margin-top: 10px; }
+
+/* =====================================================================
+   Physaria's own pages: overview, gallery, manual, developers.
+   Core tokens only (type, space, colour). The hero's video ground is black in
+   both themes, so its text is --paper (--phy-on) on a black scrim.
+   ===================================================================== */
+
+/* sub-nav, pinned under the site bar (as Unlost City's) */
+.phy-subnav-bar { position: sticky; top: var(--fa-nav-now, var(--fa-nav-h, 64px)); z-index: 40; background: var(--bg); border-bottom: var(--border-hairline) solid var(--hairline); }
+.phy-subnav { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; }
+.phy-subnav__row { display: flex; gap: 1.25rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin: 0; padding: 0; list-style: none; }
+.phy-subnav__row::-webkit-scrollbar { display: none; }
+.phy-subnav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+.phy-subnav a:hover { color: var(--text); }
+.phy-subnav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+
+/* type */
+.physaria .phy-kicker { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label-wide); text-transform: uppercase; color: var(--muted); }
+.physaria .phy-kicker--on { color: color-mix(in srgb, var(--phy-on) 78%, transparent); }
+.physaria .phy-h1 { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-display-m); line-height: 0.98; letter-spacing: -0.03em; color: var(--text); }
+.physaria .phy-h2 { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-title); line-height: 1.1; letter-spacing: -0.02em; color: var(--text); }
+.physaria .phy-h3 { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-title-s); line-height: 1.2; color: var(--text); }
+.physaria .phy-lead { margin: 1.25rem 0 0; max-width: 62ch; font-size: var(--text-lead); line-height: 1.6; color: var(--muted); }
+
+/* buttons */
+.physaria .phy-button { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; padding: 0 1.4rem; border-radius: 999px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; text-decoration: none; border: 1.5px solid transparent; transition: background-color .2s ease, color .2s ease, border-color .2s ease; white-space: nowrap; }
+.physaria .phy-button--solid { background: var(--text); color: var(--bg); }
+.physaria .phy-button--solid:hover { background: var(--accent); color: var(--bg); }
+.physaria .phy-hero .phy-button--solid { background: var(--phy-on); color: black; }
+.physaria .phy-hero .phy-button--solid:hover { background: var(--accent); }
+.physaria .phy-button--ghost { border-color: var(--hairline); color: var(--text); }
+.physaria .phy-button--ghost:hover { border-color: var(--text); }
+.physaria .phy-button--on { border-color: color-mix(in srgb, var(--phy-on) 45%, transparent); color: var(--phy-on); }
+.physaria .phy-button--on:hover { border-color: var(--phy-on); }
+
+/* hero: full-bleed montage */
+.physaria .phy-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(88vh, 62.5vw + 160px); background: black; overflow: hidden; }
+.physaria .phy-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.physaria .phy-hero__scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, black 82%, transparent) 0%, color-mix(in srgb, black 35%, transparent) 45%, transparent 75%); }
+.physaria .phy-hero__content { padding-top: var(--space-hero); padding-bottom: clamp(48px, 8vh, 96px); }
+.physaria .phy-hero__title { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-display-xl); line-height: 0.92; letter-spacing: -0.04em; color: var(--phy-on); }
+.physaria .phy-hero__lead { margin: 1.25rem 0 0; max-width: 54ch; font-size: var(--text-lead); line-height: 1.55; color: color-mix(in srgb, var(--phy-on) 86%, transparent); }
+.physaria .phy-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.physaria .phy-hero__pause { position: absolute; right: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 28px); width: 44px; height: 44px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--phy-on) 35%, transparent); background: color-mix(in srgb, black 40%, transparent); color: var(--phy-on); font-size: var(--text-label); cursor: pointer; }
+.physaria .phy-hero__pause:hover { border-color: var(--phy-on); }
+.physaria .phy-hero__credit { position: absolute; right: calc(clamp(16px, 2vw, 28px) + 56px); bottom: clamp(16px, 2vw, 28px); margin: 0; line-height: 44px; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: var(--track-label); text-transform: uppercase; color: color-mix(in srgb, var(--phy-on) 55%, transparent); }
+@media (max-width: 680px) {
+  .physaria .phy-hero__credit { display: none; }
+  .physaria .phy-hero__scrim { background: linear-gradient(to top, color-mix(in srgb, black 85%, transparent) 0%, color-mix(in srgb, black 60%, transparent) 60%, color-mix(in srgb, black 20%, transparent) 100%); }
+}
+
+/* sections */
+.physaria .phy-section { padding-top: var(--space-section); }
+.physaria .phy-section--tight { padding-top: clamp(28px, 4vw, 48px); }
+.physaria .phy-section:last-child { padding-bottom: var(--space-section); }
+.physaria .phy-sechead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+.physaria .phy-pagehead { padding: var(--space-header) 0 0; display: grid; gap: 0; justify-items: start; }
+.physaria .phy-pagehead .phy-button { margin-top: 1.75rem; }
+
+.physaria .phy-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-gap-l) var(--space-gap-xl); margin: 0; padding: 0; list-style: none; }
+.physaria .phy-features h3 { margin: 0 0 0.6rem; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label-wide); text-transform: uppercase; color: var(--text); }
+.physaria .phy-features h3::before { content: ""; display: block; width: 28px; height: 2px; margin-bottom: 1rem; background: var(--accent); }
+.physaria .phy-features p { margin: 0; font-size: var(--text-body-size); line-height: 1.6; color: var(--muted); }
+
+.physaria .phy-cta { display: grid; justify-items: start; gap: 1rem; border-top: var(--border-hairline) solid var(--hairline); margin-top: var(--space-section); }
+.physaria .phy-cta p { margin: 0; max-width: 56ch; color: var(--muted); line-height: 1.6; }
+
+/* cards (rails, link grids) */
+.physaria .phy-card { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: var(--space-card); border: var(--border-hairline) solid var(--hairline); border-radius: 2px; color: var(--text); text-decoration: none; background: var(--bg); transition: border-color .2s ease; }
+.physaria .phy-card:hover { border-color: var(--text); }
+.physaria .phy-card__num { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
+.physaria .phy-card__title { font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-title-s); line-height: 1.2; }
+.physaria .phy-card__body { font-size: var(--text-body-size); line-height: 1.55; color: var(--muted); }
+.physaria .phy-card__meta { margin-top: auto; padding-top: 0.75rem; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
+.physaria .phy-card--media { padding: 0; gap: 0; overflow: hidden; }
+
+/* video tiles */
+.physaria .phy-tile__media { display: block; aspect-ratio: 1; background: black; overflow: hidden; }
+.physaria .phy-tile__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.physaria .phy-tile:hover .phy-tile__media video, .physaria .phy-card--media:hover .phy-tile__media video { transform: scale(1.04); }
+.physaria .phy-tile__body { display: grid; gap: 0.25rem; padding: 0.85rem 1rem 1rem; text-align: left; }
+.physaria .phy-tile__title { font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-body-size); color: var(--text); }
+.physaria .phy-tile__meta { font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; color: var(--muted); }
+
+.physaria .phy-gallery > li { scroll-margin-top: calc(var(--fa-nav-now, var(--fa-nav-h, 64px)) + 64px); }
+.physaria .phy-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.physaria .phy-tile { display: block; width: 100%; padding: 0; border: var(--border-hairline) solid var(--hairline); border-radius: 2px; background: var(--bg); cursor: pointer; overflow: hidden; font: inherit; transition: border-color .2s ease; }
+.physaria .phy-tile:hover, .physaria .phy-tile:focus-visible { border-color: var(--text); }
+
+/* lightbox */
+.physaria .phy-lightbox { position: fixed; inset: 0; margin: auto; width: min(92vw, calc(88vh - 90px)); max-width: none; max-height: 96vh; height: fit-content; padding: 0; border: 0; background: black; color: var(--phy-on); }
+.physaria .phy-lightbox::backdrop { background: color-mix(in srgb, black 88%, transparent); }
+.physaria .phy-lightbox__video { display: block; width: 100%; aspect-ratio: 1; background: black; }
+.physaria .phy-lightbox__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.9rem 1rem; }
+.physaria .phy-lightbox__title { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-title-s); }
+.physaria .phy-lightbox__meta { margin: 0.2rem 0 0; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; color: color-mix(in srgb, var(--phy-on) 65%, transparent); }
+.physaria .phy-lightbox__nav { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: var(--text-label); }
+.physaria .phy-lightbox__nav button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--phy-on) 30%, transparent); background: transparent; color: var(--phy-on); cursor: pointer; }
+.physaria .phy-lightbox__nav button:hover { border-color: var(--phy-on); }
+
+/* manual */
+.physaria .phy-manual { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-gap-xl); padding-top: clamp(28px, 4vw, 48px); padding-bottom: var(--space-section); }
+@media (min-width: 1024px) { .physaria .phy-manual { grid-template-columns: 240px minmax(0, 1fr); } }
+.physaria .phy-toc { align-self: start; font-size: var(--text-body-size); }
+@media (min-width: 1024px) { .physaria .phy-toc { position: sticky; top: calc(var(--fa-nav-now, var(--fa-nav-h, 64px)) + 64px); max-height: calc(100vh - 140px); overflow-y: auto; } }
+.physaria .phy-toc ol, .physaria .phy-toc ul { margin: 0; padding: 0; list-style: none; }
+.physaria .phy-toc > ol > li { margin: 0 0 0.7rem; }
+.physaria .phy-toc ul { margin: 0.3rem 0 0 0.9rem; }
+.physaria .phy-toc a { color: var(--text); text-decoration: none; line-height: 1.7; }
+.physaria .phy-toc ul a { color: var(--muted); font-size: 0.92em; }
+.physaria .phy-toc a:hover { color: var(--accent); }
+.physaria .phy-chapter { padding-top: 0.5rem; padding-bottom: var(--space-gap-l); border-top: var(--border-hairline) solid var(--hairline); scroll-margin-top: calc(var(--fa-nav-now, var(--fa-nav-h, 64px)) + 64px); }
+.physaria .phy-chapter > .phy-card__num { margin: 1.25rem 0 0.5rem; }
+.physaria .phy-prose { max-width: 68ch; }
+.physaria .phy-prose p { margin: 1rem 0 0; line-height: 1.65; color: var(--muted); }
+.physaria .phy-prose b { color: var(--text); font-weight: 600; }
+.physaria .phy-folder { margin-top: var(--space-gap-l); scroll-margin-top: calc(var(--fa-nav-now, var(--fa-nav-h, 64px)) + 64px); }
+.physaria .phy-controls { margin: 1rem 0 0; }
+.physaria .phy-controls > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 0.85rem 0; border-top: var(--border-hairline) solid var(--hairline); }
+@media (min-width: 760px) { .physaria .phy-controls > div { grid-template-columns: minmax(160px, 15rem) minmax(0, 1fr); } }
+.physaria .phy-controls dt { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.04em; color: var(--text); line-height: 1.6; overflow-wrap: anywhere; }
+.physaria .phy-controls dd { margin: 0; font-size: var(--text-body-size); line-height: 1.6; color: var(--muted); max-width: 72ch; }
+.physaria .phy-controls a { color: var(--text); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+.physaria .phy-controls a:hover { text-decoration-color: var(--accent); }
+.physaria .phy-recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.physaria .phy-recipe { padding: var(--space-card); border: var(--border-hairline) solid var(--hairline); border-radius: 2px; }
+.physaria .phy-recipe ol { margin: 0.9rem 0 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.6; font-size: var(--text-body-size); }
+.physaria .phy-recipe li + li { margin-top: 0.4rem; }
+
+/* developers */
+.physaria .phy-linkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.physaria .phy-pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-gap-l) var(--space-gap-xl); margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.physaria .phy-pipeline h3 { margin: 0.5rem 0 0.5rem; }
+.physaria .phy-pipeline p { margin: 0; line-height: 1.6; color: var(--muted); font-size: var(--text-body-size); }
+.physaria .phy-files { margin-top: 1.5rem; }
+.physaria .phy-setup { margin: 1.5rem 0 0; padding-left: 1.2rem; max-width: 76ch; }
+.physaria .phy-setup li { margin-bottom: 1.25rem; color: var(--muted); line-height: 1.6; }
+.physaria .phy-setup p { margin: 0; }
+.physaria .phy-setup pre { margin: 0.6rem 0 0; padding: 0.9rem 1rem; overflow-x: auto; border: var(--border-hairline) solid var(--hairline); border-radius: 2px; background: color-mix(in srgb, var(--text) 4%, var(--bg)); }
+.physaria .phy-setup code { font-family: var(--font-mono); font-size: var(--text-label); color: var(--text); white-space: pre; }
+
+/* ---- Physaria Basic (components/physaria/PhysariaBasic.tsx) ---- */
+.physaria .phyb-head a { color: var(--text); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+.physaria .phyb { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.4vw, 40px); align-items: start; padding-bottom: var(--space-section); }
+@media (min-width: 960px) { .physaria .phyb { grid-template-columns: minmax(0, 1fr) 340px; } }
+.physaria .phyb-stage { position: relative; }
+.physaria .phyb-canvas { display: block; width: 100%; max-width: min(100%, 78vh); aspect-ratio: 1; margin: 0 auto; background: black; border-radius: 2px; cursor: crosshair; }
+.physaria .phyb-fail { margin: 1rem 0 0; color: var(--muted); }
+.physaria .phyb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
+.physaria .phyb-btn { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1.5px solid var(--hairline); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; cursor: pointer; transition: border-color .2s ease; }
+.physaria .phyb-btn:hover, .physaria .phyb-btn:focus-visible { border-color: var(--text); }
+.physaria .phyb-btn[aria-pressed="true"] { border-color: var(--accent); }
+.physaria .phyb-fps { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; color: var(--muted); }
+.physaria .phyb-side { display: grid; gap: 1.75rem; }
+.physaria .phyb-h { margin: 0 0 0.8rem; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label-wide); text-transform: uppercase; color: var(--text); font-weight: 500; }
+.physaria .phyb-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.physaria .phyb-preset { display: grid; gap: 0.4rem; width: 100%; padding: 0.4rem; border: 1.5px solid var(--hairline); border-radius: 4px; background: var(--bg); color: var(--text); cursor: pointer; text-align: left; transition: border-color .2s ease; }
+.physaria .phyb-preset:hover { border-color: var(--muted); }
+.physaria .phyb-preset[aria-pressed="true"] { border-color: var(--accent); }
+.physaria .phyb-preset__label { font-size: var(--text-label); line-height: 1.25; }
+.physaria .phyb-swatch { display: block; aspect-ratio: 16 / 10; border-radius: 2px; }
+.physaria .phyb-blurb { margin: 0.7rem 0 0; font-size: var(--text-body-size); color: var(--muted); }
+.physaria .phyb-knob { display: grid; gap: 0.25rem; margin-bottom: 1rem; }
+.physaria .phyb-knob__label { font-size: var(--text-body-size); color: var(--text); }
+.physaria .phyb-knob input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--accent); }
+.physaria .phyb-knob__ends { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: var(--text-micro); color: var(--muted); letter-spacing: 0.06em; }
+.physaria .phyb-colours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.physaria .phyb-colour { display: grid; gap: 0.3rem; padding: 0.3rem; border: 1.5px solid var(--hairline); border-radius: 4px; background: var(--bg); color: var(--muted); font-size: var(--text-micro); cursor: pointer; text-align: center; }
+.physaria .phyb-colour[aria-checked="true"] { border-color: var(--accent); color: var(--text); }
+.physaria .phyb-swatch--own { background: repeating-linear-gradient(45deg, var(--hairline) 0 4px, transparent 4px 8px); }
+.physaria .phyb-toggle { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--text-body-size); color: var(--muted); line-height: 1.5; cursor: pointer; }
+.physaria .phyb-toggle input { margin-top: 0.3em; accent-color: var(--accent); width: 18px; height: 18px; }
+.physaria .phyb-adv { padding-top: 1.25rem; border-top: var(--border-hairline) solid var(--hairline); display: grid; gap: 0.8rem; justify-items: start; }
+.physaria .phyb-adv p { margin: 0; font-size: var(--text-body-size); color: var(--muted); line-height: 1.5; }
+
+/* ---- key features grid (components/physaria/FeatureGrid.tsx): small looping UI sketches ---- */
+.physaria .phyf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.physaria .phyf-card { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1rem 1rem 1.2rem; border: var(--border-hairline) solid var(--hairline); border-radius: 2px; color: var(--text); text-decoration: none; transition: border-color .2s ease; }
+.physaria .phyf-card:hover, .physaria .phyf-card:focus-visible { border-color: var(--text); }
+.physaria .phyf-art { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin-bottom: 0.5rem; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text) 5%, var(--bg)); }
+.physaria .phyf-title { font-family: var(--font-display), sans-serif; font-weight: 600; font-size: var(--text-body-size); }
+.physaria .phyf-body { font-size: var(--text-body-size); line-height: 1.5; color: var(--muted); }
+.physaria .phyf-svg { width: 100%; height: 100%; }
+.physaria { --phyf-1: var(--accent); --phyf-2: color-mix(in srgb, var(--accent) 35%, var(--text)); --phyf-3: var(--muted); }
+
+/* species: three trails drawing themselves */
+.physaria .phyf-path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; animation: phyf-draw 4.5s ease-in-out infinite; }
+.physaria .phyf-c1 { stroke: var(--phyf-1); }
+.physaria .phyf-c2 { stroke: var(--phyf-2); }
+.physaria .phyf-c3 { stroke: var(--phyf-3); }
+.physaria .phyf-d1 { animation-delay: .5s; }
+.physaria .phyf-d2 { animation-delay: 1s; }
+@keyframes phyf-draw { 0% { stroke-dashoffset: 260; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -260; } }
+
+/* looks: one orb, six treatments, the name under it */
+.physaria .phyf-looks { display: grid; justify-items: center; gap: 0.6rem; }
+.physaria .phyf-orb { width: 72px; height: 72px; border-radius: 50%; animation: phyf-looks 9s steps(1) infinite; }
+@keyframes phyf-looks {
+  0% { background: radial-gradient(circle, var(--phyf-1) 0 20%, color-mix(in srgb, var(--phyf-1) 30%, transparent) 45%, transparent 70%); }
+  16.66% { background: radial-gradient(circle at 35% 30%, var(--text) 0 6%, var(--phyf-1) 14%, color-mix(in srgb, var(--phyf-1) 40%, black) 70%); }
+  33.33% { background: radial-gradient(circle, color-mix(in srgb, var(--phyf-2) 60%, var(--bg)) 0 40%, var(--phyf-2) 60%, color-mix(in srgb, var(--text) 85%, var(--bg)) 62%); }
+  50% { background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--text) 90%, var(--bg)) 0 10%, color-mix(in srgb, var(--text) 55%, var(--bg)) 55%, color-mix(in srgb, var(--text) 15%, var(--bg)) 72%); }
+  66.66% { background: conic-gradient(var(--phyf-1), var(--phyf-2), var(--phyf-3), var(--phyf-1)); }
+  83.33% { background: radial-gradient(circle, var(--text) 0 15%, var(--phyf-1) 40%, var(--bg) 72%); }
+}
+.physaria .phyf-looklabels { position: relative; width: 8rem; height: 1.2em; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); text-align: center; }
+.physaria .phyf-looklabels span { position: absolute; inset: 0; opacity: 0; animation: phyf-label 9s steps(1) infinite; }
+.physaria .phyf-looklabels span:nth-child(2) { animation-delay: 1.5s; }
+.physaria .phyf-looklabels span:nth-child(3) { animation-delay: 3s; }
+.physaria .phyf-looklabels span:nth-child(4) { animation-delay: 4.5s; }
+.physaria .phyf-looklabels span:nth-child(5) { animation-delay: 6s; }
+.physaria .phyf-looklabels span:nth-child(6) { animation-delay: 7.5s; }
+.physaria .phyf-looklabels span:first-child { opacity: 1; animation-name: phyf-label-first; }
+@keyframes phyf-label { 0% { opacity: 1; } 16.66% { opacity: 0; } }
+@keyframes phyf-label-first { 0% { opacity: 1; } 16.66%, 100% { opacity: 0; } }
+
+/* presets: a menu whose highlight walks down */
+.physaria .phyf-menu { position: relative; display: grid; width: 70%; padding: 0.3rem 0; border: var(--border-hairline) solid var(--hairline); border-radius: 4px; background: var(--bg); font-size: var(--text-label); }
+.physaria .phyf-menu__row { position: relative; z-index: 1; padding: 0 0.7rem; line-height: 1.9; color: var(--text); }
+.physaria .phyf-menu__hl { position: absolute; left: 0.2rem; right: 0.2rem; top: 0.3rem; height: 1.9em; border-radius: 2px; background: color-mix(in srgb, var(--accent) 35%, transparent); font-size: var(--text-label); animation: phyf-menu 6s ease-in-out infinite; }
+@keyframes phyf-menu { 0%, 18% { transform: translateY(0); } 25%, 43% { transform: translateY(100%); } 50%, 68% { transform: translateY(200%); } 75%, 93% { transform: translateY(300%); } 100% { transform: translateY(0); } }
+
+/* sliders: three thumbs on the move */
+.physaria .phyf-sliders { display: grid; gap: 0.8rem; width: 78%; }
+.physaria .phyf-slider { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: var(--text-micro); color: var(--muted); }
+.physaria .phyf-slider__track { position: relative; height: 4px; border-radius: 2px; background: var(--hairline); }
+.physaria .phyf-slider__thumb { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); animation: phyf-slide 3.2s ease-in-out infinite alternate; }
+.physaria .phyf-t1 { animation-duration: 2.4s; animation-delay: -1s; }
+.physaria .phyf-t2 { animation-duration: 4s; animation-delay: -2s; }
+@keyframes phyf-slide { from { left: 12%; } to { left: 88%; } }
+
+/* touch: a cursor drags a trail */
+.physaria .phyf-touchpath { animation: phyf-touch 4s linear infinite; }
+.physaria .phyf-cursor { fill: var(--text); offset-path: path("M20 80 C 50 20, 90 90, 140 24"); offset-rotate: 0deg; animation: phyf-cursor 4s linear infinite; }
+@keyframes phyf-touch { 0% { stroke-dashoffset: 260; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes phyf-cursor { 0% { offset-distance: 0%; } 70%, 100% { offset-distance: 100%; } }
+
+/* sound: an 8-step sequencer with a playhead */
+.physaria .phyf-steps { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; width: 78%; }
+.physaria .phyf-step { aspect-ratio: 1; border-radius: 2px; background: var(--hairline); }
+.physaria .phyf-step--on { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); animation: phyf-hit 2s steps(1) infinite; }
+@keyframes phyf-hit { 0% { background: var(--accent); } 12.5% { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); } }
+.physaria .phyf-steps__head { position: absolute; top: -4px; bottom: -4px; left: 0; width: calc((100% - 28px) / 8); border: 1.5px solid var(--text); border-radius: 3px; animation: phyf-head 2s steps(8) infinite; }
+@keyframes phyf-head { from { transform: translateX(0); } to { transform: translateX(calc(800% + 32px)); } }
+
+/* lifetime: a dot riding the birth-and-death curve */
+.physaria .phyf-axis { stroke: var(--hairline); stroke-width: 1; }
+.physaria .phyf-curve { fill: none; stroke: var(--muted); stroke-width: 2; }
+.physaria .phyf-lifedot { fill: var(--accent); offset-path: path("M8 88 C 30 88, 34 18, 56 18 L 104 18 C 126 18, 132 88, 152 88"); animation: phyf-life 4s linear infinite; }
+@keyframes phyf-life { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+/* video: render, progress, file */
+.physaria .phyf-render { display: grid; gap: 0.6rem; width: 74%; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; }
+.physaria .phyf-render__btn { padding: 0.45rem 0.6rem; border-radius: 2px; background: color-mix(in srgb, var(--text) 10%, var(--bg)); color: var(--text); text-align: center; }
+.physaria .phyf-render__bar { height: 6px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
+.physaria .phyf-render__bar span { display: block; height: 100%; width: 0; background: var(--accent); animation: phyf-bar 4s ease-in infinite; }
+.physaria .phyf-render__done { color: var(--accent); text-align: center; opacity: 0; animation: phyf-done 4s steps(1) infinite; }
+@keyframes phyf-bar { 0% { width: 0; } 75%, 100% { width: 100%; } }
+@keyframes phyf-done { 0% { opacity: 0; } 75% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .physaria .phyf-art * { animation: none !important; }
+  .physaria .phyf-path { stroke-dashoffset: 0; }
+  .physaria .phyf-orb { background: radial-gradient(circle, var(--phyf-1) 0 20%, color-mix(in srgb, var(--phyf-1) 30%, transparent) 45%, transparent 70%); }
+  .physaria .phyf-looklabels span:first-child, .physaria .phyf-render__done { opacity: 1; }
+  .physaria .phyf-render__bar span { width: 100%; }
+  .physaria .phyf-cursor { offset-distance: 100%; }
+  .physaria .phyf-lifedot { offset-distance: 50%; }
+}
+
+/* manual screenshots */
+.physaria .phy-shot { margin: 1.25rem 0 0; }
+.physaria .phy-shot img { display: block; max-width: 100%; height: auto; border: var(--border-hairline) solid var(--hairline); border-radius: 2px; background: black; }
+.physaria .phy-shot figcaption { margin-top: 0.5rem; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: 0.06em; color: var(--muted); }
+.physaria .phy-folderrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 2rem; align-items: start; }
+@media (min-width: 1180px) { .physaria .phy-folderrow { grid-template-columns: minmax(0, 1fr) 260px; } .physaria .phy-folderrow .phy-shot { position: sticky; top: calc(var(--fa-nav-now, var(--fa-nav-h, 64px)) + 64px); margin-top: 1rem; order: 2; } }
+@media (max-width: 1179px) { .physaria .phy-folderrow .phy-shot img { max-width: 260px; } }
+.physaria .phy-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.physaria .phy-looks figure { margin: 0; }
+.physaria .phy-looks img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 2px; }
+.physaria .phy-looks figcaption { margin-top: 0.35rem; font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }

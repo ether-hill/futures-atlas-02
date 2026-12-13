@@ -77,6 +77,15 @@ export interface RenderHooks {
   pace?: (frameMs: number) => Promise<void>;
   /** Awaited before each frame: resolves at once, or when a paused render is resumed. */
   hold?: () => Promise<void>;
+  /**
+   * Opt-in (Physaria): frame i shows the run at the middle of its own time
+   * slot ((i + ½)/fps, to the tick), rather than at the end of its interval, so
+   * a change lands on the NEAREST frame to its moment on the clock the
+   * soundtrack is timed to: within half a frame either way. Without it a 30 fps
+   * frame carries the tick just before the next frame and every change shows
+   * up early. Off by default, so SMA Config's exports stay exactly as they were.
+   */
+  frameAtStart?: boolean;
   signal?: AbortSignal;
 }
 
@@ -134,7 +143,7 @@ export async function renderSequence(spec: RenderSpec, hooks: RenderHooks): Prom
       const f0 = performance.now();
       if (hooks.signal?.aborted) throw new DOMException("Render cancelled", "AbortError");
       // run the live frames that fall inside this output frame
-      const until = Math.round(((i + 1) * SIM_HZ) / spec.fps);
+      const until = hooks.frameAtStart ? Math.floor(((i + 0.5) * SIM_HZ) / spec.fps + 1e-9) + 1 : Math.round(((i + 1) * SIM_HZ) / spec.fps);
       while (ticks < until) { hooks.tick(ticks / SIM_HZ); ticks++; }
       hooks.present?.();
       draw();

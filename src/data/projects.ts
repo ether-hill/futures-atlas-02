@@ -224,6 +224,28 @@ export const projects: Project[] = [
     cta: "Open the studio",
   },
   /*
+   * Physaria: a multi-species slime-mould studio, a sibling of SMA Config (its
+   * own engine in src/lib/physaria/, SMA's studio shell around it). Species
+   * mutate, steer by their own behaviour maps, attract or avoid each other and
+   * eat the ground they grow on. The card image is a still from its own render.
+   */
+  {
+    id: "physaria",
+    title: "Physaria",
+    tagline:
+      "A slime-mould studio for several species at once: each mutates and steers by its own rule, they attract or avoid each other, and they eat the ground they grow on. Glow, wet relief or microscope, with motion, metronome and video render.",
+    year: "2026",
+    date: "2026-12-11",
+    field: "Generative form",
+    topics: [],
+    kind: "tool",
+    status: "in-progress",
+    visibility: "draft",
+    path: "/physaria",
+    image: "/projects/physaria.jpg",
+    cta: "Open the project",
+  },
+  /*
    * A replica of the cymatics site's V2 simulator page: the same engine and
    * copy (src/lib/cymatics/, ported from the cymatics repo), on Atlas tokens.
    */
