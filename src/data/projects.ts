@@ -136,7 +136,7 @@ export const projects: Project[] = [
     id: "cymatics-search",
     title: "Cymatics Search",
     tagline:
-      "More than 30,000 images from the Source Library, the Internet Archive and Wikimedia Commons, searched for the figures sound draws on a vibrating plate. A thousand favourites on one map, grouped by symmetry and by kind: manuscripts, nature, architecture.",
+      "We searched more than 30,000 images from the Source Library, the Internet Archive and Wikimedia Commons for the symmetries found in cymatic patterns. Here are our 1,000 favourites, grouped by symmetry (3-fold, 4-fold, 6-fold…) and by type: manuscripts, nature, architecture and more.",
     year: "2026",
     date: "2026-12-12",
     field: "Visual research",
