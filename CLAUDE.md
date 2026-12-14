@@ -719,7 +719,7 @@ name: they are not URLs.
 ## Cymatics Search (`/cymatics-search`)
 
 1,011 images from the Source Library, the Internet Archive and Wikimedia
-Commons, sorted by the symmetries cymatic figures make. Draft. It runs on the
+Commons, sorted by the symmetries cymatic figures make. Live since 2026-12-14 (on the homepage strip). It runs on the
 **Story Maps engine** but is its own project (moved out of the Story Maps
 listing on 2026-12-12).
 
