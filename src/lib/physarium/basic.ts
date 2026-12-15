@@ -40,6 +40,61 @@ export function lite(p: Params, agentTexW = BASIC_AGENTS): Params {
   };
 }
 
+/**
+ * A preset fitted to a stage of w×h with `agentTexW`² agents. `k` scales the
+ * pixel distances (sensor, step, food), so a pattern keeps its size RELATIVE
+ * TO THE FRAME: 1 at a 1080 px short side (the HD export, where presets are
+ * used as tuned), less on Basic's smaller live stage. The deposit is rescaled
+ * by the change in agents per pixel, so a vein is as bright either way.
+ */
+export function fitStage(p: Params, agentTexW: number, w: number, h: number, k: number): Params {
+  const before = (p.agentTexW * p.agentTexW) / (REF_SIDE * REF_SIDE);
+  const after = (agentTexW * agentTexW) / (w * h);
+  return { ...p, agentTexW, sensorDist: p.sensorDist * k, stepSize: p.stepSize * k, foodRadius: p.foodRadius * k, deposit: p.deposit * (before / after) };
+}
+/** What Basic's live view drops to stay light (the export keeps them). */
+export function liteLook(p: Params): Params {
+  return { ...p, stepsPerFrame: Math.min(3, p.stepsPerFrame), look: p.look === "volume" ? "relief" : p.look, occlusion: 0, shadow: 0, fuzz: 0, subsurface: 0, dof: 0 };
+}
+
+/** The video shapes, all HD, and the live stage that previews each (about the same pixel count). */
+export const BASIC_SHAPES = {
+  portrait: { label: "portrait 1080×1920", w: 1080, h: 1920, lw: 450, lh: 800 },
+  square: { label: "square 1080×1080", w: 1080, h: 1080, lw: 640, lh: 640 },
+  wide: { label: "wide 1920×1080", w: 1920, h: 1080, lw: 800, lh: 450 },
+} as const;
+export type BasicShape = keyof typeof BASIC_SHAPES;
+
+/**
+ * "Random life": the slime's rules wander, slowly and differently per run.
+ * Each setting drifts toward a point that moves on two slow sines seeded from
+ * the run's seed and the setting's name, so a video export replays it exactly.
+ * `amount` 0 = the preset as set, 1 = all the way to the wandering point.
+ */
+const DRIFT: { k: keyof Params; min: number; max: number }[] = [
+  { k: "sensorAngle", min: 8, max: 65 }, { k: "sensorDist", min: 4, max: 26 }, { k: "turnSpeed", min: 8, max: 60 },
+  { k: "stepSize", min: 0.5, max: 2 }, { k: "behaviour", min: 0, max: 0.85 }, { k: "decay", min: 0.87, max: 0.98 },
+  { k: "affAB", min: -1, max: 1 }, { k: "affBC", min: -1, max: 1 }, { k: "affCA", min: -1, max: 1 },
+];
+const hashKey = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+function wander(seed: number, t: number): number {
+  const TAU = Math.PI * 2, ph = ((seed % 1000) / 1000) * TAU;
+  const fa = 0.11 + (seed % 7) * 0.017, fb = 0.05 + (seed % 5) * 0.013;
+  const n = 0.6 * Math.sin(t * fa * TAU + ph) + 0.4 * Math.sin(t * fb * TAU + ph * 1.7);
+  return 0.5 + 0.5 * Math.max(-1, Math.min(1, n));
+}
+export function randomLife(p: Params, seed: number, t: number, amount: number): Params {
+  if (amount <= 0) return p;
+  const out = { ...p } as Record<string, unknown>;
+  for (const d of DRIFT) {
+    const base = p[d.k] as unknown as number;
+    if (typeof base !== "number") continue;
+    const target = d.min + wander((hashKey(d.k) ^ seed) >>> 0, t * 0.5) * (d.max - d.min);
+    out[d.k] = base + amount * (target - base);
+  }
+  return out as unknown as Params;
+}
+
 export interface BasicPreset { id: string; label: string; blurb: string; preset: Preset }
 
 const smaById = Object.fromEntries(SMA_PRESETS.map((p) => [p.id, p]));

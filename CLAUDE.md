@@ -844,8 +844,17 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   after 3 s under 24 fps, and pauses off screen. **It looks like Advanced**
   (2026-12-15): `basicStudio.ts` mounts into the same studio scaffold, CSS and
   lil-gui "Controls" panel with ⓘ tips (`Shape it/…` etc. in tips.ts), with
-  Basic's controls only: preset menu, four sliders, colours, draw, save a
-  picture. "Open this in Advanced" builds a
+  Basic's controls only: preset menu, four sliders, colours + texture,
+  species, random life (`randomLife()` in basic.ts: seeded slow drift of the
+  rules, a pure function of seed + run time), music (the drum machine's five
+  `DRUM_STYLES`, tempo, volume, pump), video, save a picture. The live stage
+  takes the video's shape (`BASIC_SHAPES`, ~640² of pixels). **The video is a
+  second engine at the HD size** (1080×1920 / 1080² / 1920×1080, 262K agents,
+  depth effects on), not an upscale of the live view, through
+  `renderSequence` with `renderDrumsOffline` + `aacDelay`; the pump is
+  `kickLevel()` on the run clock there and on the AUDIO clock live (so a slow
+  machine's late frames do not put the pump off the beat). Checked: brightness
+  jumps every 14.75 frames at 122 bpm in the MP4, audio at −14 dB mean. "Open this in Advanced" builds a
   `#s=` snapshot ON CLICK: its seed is random, so putting it in the rendered
   href broke hydration.
 - **Manual screenshots and the features grid**: `node
