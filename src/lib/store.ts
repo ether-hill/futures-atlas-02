@@ -301,3 +301,58 @@ export async function deleteSpecimenPin(id: string): Promise<boolean> {
     return false;
   }
 }
+
+// ---- Physarium's published presets ----
+
+/**
+ * Presets an editor published from the Physarium studio, for every visitor.
+ * One hash, one field per preset, value = PublishedPreset JSON. Like the
+ * mock-ups this is the only copy of somebody's decision, so it is not under
+ * `fa:cache`.
+ */
+const PKEY = "fa:physarium-presets";
+
+export interface PublishedPreset {
+  id: string;
+  name: string;
+  /** Editor id of whoever published it. */
+  by: string;
+  at: number;
+  snap: Record<string, unknown>;
+}
+
+export async function readPublishedPresets(): Promise<PublishedPreset[] | null> {
+  const s = getStore();
+  if (!s) return null;
+  try {
+    const all = await s.hgetall(PKEY);
+    return Object.values(all)
+      .map((raw) => (typeof raw === "string" ? JSON.parse(raw) : raw) as PublishedPreset)
+      .filter((p) => p && typeof p.id === "string" && p.snap)
+      .sort((a, b) => a.at - b.at);
+  } catch {
+    return null;
+  }
+}
+
+export async function writePublishedPreset(p: PublishedPreset): Promise<boolean> {
+  const s = getStore();
+  if (!s) return false;
+  try {
+    await s.hset(PKEY, p.id, JSON.stringify(p));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function deletePublishedPreset(id: string): Promise<boolean> {
+  const s = getStore();
+  if (!s) return false;
+  try {
+    await s.hdel(PKEY, id);
+    return true;
+  } catch {
+    return false;
+  }
+}

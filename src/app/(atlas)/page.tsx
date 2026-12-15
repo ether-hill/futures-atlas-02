@@ -8,7 +8,8 @@ import { homepageProjects } from "@/data/projects";
 import { FeedMasonry } from "@/components/FeedMasonry";
 import { editorPosts, livePosts } from "@/data/posts";
 import { prototypesFor } from "@/data/prototypes";
-import { getListingEditor } from "@/lib/editor";
+import { draftsVisible, getListingEditor } from "@/lib/editor";
+import { HeroMontage } from "@/components/physarium/HeroMontage";
 import { StackBanner } from "@/components/StackBanner";
 import { loadMarks } from "@/app/mocks/stack-games/marks";
 import { OG_IMAGES } from "@/lib/og";
@@ -62,7 +63,21 @@ export default async function Home() {
            clears the bar, so nothing lands underneath it. */
         className="relative mt-[calc(-1*var(--fa-nav-h))] flex min-h-[100svh] items-end overflow-hidden border-b border-ink bg-black"
       >
-        <HeroField />
+        {/* Staging and local only (2026-12-15): the Physarium montage in place of
+            Field Dynamics. Production keeps HeroField until this is decided. */}
+        {draftsVisible() ? (
+          <>
+            <HeroMontage
+              src="/physarium/hero.mp4?v=2"
+              poster="/physarium/hero.jpg?v=2"
+              videoClass="absolute inset-0 h-full w-full object-cover"
+              pauseClass="absolute bottom-[clamp(16px,2vw,28px)] right-[clamp(16px,2vw,28px)] z-[2] grid h-11 w-11 place-items-center rounded-full border border-paper/35 bg-black/45 font-mono text-[12px] text-paper backdrop-blur-sm transition-colors hover:border-paper"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+          </>
+        ) : (
+          <HeroField />
+        )}
         <Container className="relative z-[1] pt-[clamp(96px,16vh,200px)] pb-[clamp(44px,7vh,84px)]">
           <Reveal>
             <h1 className="max-w-[16ch] text-[clamp(40px,8vw,120px)] font-extrabold leading-[0.92] tracking-[-0.03em] !text-paper text-balance">

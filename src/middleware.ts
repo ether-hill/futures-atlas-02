@@ -145,6 +145,7 @@ const DRAFT_PROJECT_APIS: Record<string, string> = {
   "/api/dramaturge": "/dramaturge",
   "/api/magnifica": "/magnifica",
   "/api/manipulate": "/manipulate-the-data",
+  "/api/physarium": "/physarium",
   "/api/sl": "/literal-frequency",
   "/api/social-composer": "/social-composer",
 };

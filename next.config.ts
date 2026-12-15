@@ -243,6 +243,11 @@ const nextConfig: NextConfig = {
   // Generatives was formerly "Prism" at /prism — keep old links + embeds working.
   async redirects() {
     return [
+      // Physarium was Physaria (/physaria) until 2026-12-15. Every old page and
+      // file redirects; the browser keeps the #s=… of an old share link.
+      { source: "/physaria", destination: "/physarium", permanent: true },
+      { source: "/physaria/:path*", destination: "/physarium/:path*", permanent: true },
+      { source: "/projects/physaria.jpg", destination: "/projects/physarium.jpg", permanent: true },
       // Cymatics Search was Cymatic Search at /cymatic-search until 2026-12-13.
       // Temporary: the project is a draft and may move again.
       { source: "/cymatic-search", destination: "/cymatics-search", permanent: false },

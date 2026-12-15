@@ -78,7 +78,7 @@ export interface RenderHooks {
   /** Awaited before each frame: resolves at once, or when a paused render is resumed. */
   hold?: () => Promise<void>;
   /**
-   * Opt-in (Physaria): frame i shows the run at the middle of its own time
+   * Opt-in (Physarium): frame i shows the run at the middle of its own time
    * slot ((i + ½)/fps, to the tick), rather than at the end of its interval, so
    * a change lands on the NEAREST frame to its moment on the clock the
    * soundtrack is timed to: within half a frame either way. Without it a 30 fps

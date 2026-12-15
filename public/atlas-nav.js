@@ -194,7 +194,7 @@
     { name: "Generatives", path: "/generatives" },
     { name: "Specimens", path: "/specimens", draft: true },
     { name: "SMA Config", path: "/sma-config", draft: true },
-    { name: "Physaria", path: "/physaria", draft: true },
+    { name: "Physarium", path: "/physarium", draft: true },
     { name: "Cymatics Search", path: "/cymatics-search" },
     { name: "Standing Waves", path: "/standing-waves", draft: true, pages: [
       { name: "Overview", path: "/standing-waves" },

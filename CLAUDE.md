@@ -788,50 +788,81 @@ stay `/magnifica`, since the name still contains it and the project is live).
   fetched and checked, `image` hot-linked from the publisher's own og:image or
   video thumbnail. Three publish none and render as typographic cards.
 
-## Physaria (`/physaria`)
+## Physarium (`/physarium`)
 
 A multi-species slime-mould studio. Draft. A **sibling of SMA Config, not a
 version of it**: don't add it to the SMA version row or fold V-numbers into it.
 
-- **Pages** (2026-12-13): `/physaria` is the overview (hero montage, rails
-  into the sections), the tool is `/physaria/studio`, plus `/gallery`,
-  `/manual`, `/developers`; tab row `PhySubNav`, data in `src/data/physaria/`.
+- **Renamed from Physaria on 2026-12-15**, URL and all: `/physaria/*` (and
+  `/projects/physaria.jpg`) 308 to `/physarium/*` in `next.config.ts`, and
+  the browser keeps an old share link's `#s=`. Code folders, classes, the KV
+  key and the API moved too. Deliberately NOT renamed: the four localStorage
+  keys (`physaria-saved`, `-preset`, `-gpu`, `-big-stage`), which would
+  empty everyone's saved presets; `app: "physaria"` is still accepted in old
+  snapshots and .json presets; and the masters folder `projects/Physaria/`.
+  Videos rendered before the rename (the reels) still say Physaria.
+- **Homepage hero (staging and local only)**: `(atlas)/page.tsx` shows the
+  Physarium montage (`HeroMontage`) behind "Mapping foresight" when
+  `draftsVisible()`; production keeps `HeroField`.
+
+- **Pages** (2026-12-13): `/physarium` is the overview (hero montage, rails
+  into the sections), the tool is `/physarium/studio`, plus `/gallery`,
+  `/manual`, `/developers`; tab row `PhySubNav`, data in `src/data/physarium/`.
   The overview forwards any hash it has no element for to the studio, because
-  share links made before the move are `/physaria#s=…`.
+  share links made before the move are `/physarium#s=…`.
   **The manual's control reference is generated**: `node
-  scripts/physaria-manual-controls.mjs` reads the panel out of playground.ts
+  scripts/physarium-manual-controls.mjs` reads the panel out of playground.ts
   into `manual-controls.ts` and fails if a control has no tip; the page prints
   each control's tips.ts text, so the ⓘ and the manual never disagree. Re-run
   it after adding or renaming a control. **Gallery media** are web encodes in
-  `public/physaria/gallery/` (1080 px ≤30 s, 480 px 6 s loop, 800 px poster;
-  ~180 MB) of the 2 GB masters in `projects/Physaria/gallery/`; the hero is a
-  cut of twelve of them (`public/physaria/hero.mp4`). A card names the tool,
-  preset and seed only as the master's file name gives them: half the clips
-  are SMA Config renders and say so.
-- **Basic and Advanced** (2026-12-13): `/physaria/basic` is the beginner's
-  version, `/physaria/studio` (Advanced) the full tool. Basic runs the same
+  `public/physarium/gallery/` of the 2 GB masters in `projects/Physaria/gallery/`:
+  the WHOLE clip with its own soundtrack (audio stream-copied; the sound is
+  the point, never encode with `-an` or trim), 1080 px on the short side with
+  the aspect kept, plus a silent 480 px 6 s loop and an 800 px poster for the
+  card. The lightbox plays with sound. The hero is a cut of twelve of them
+  (`public/physarium/hero.mp4`). A card gives preset and seed only as the
+  master's file name gives them, and does NOT say which tool made it. "About N
+  to render" is the clip's frames × seconds-per-frame timed with the studio's
+  own exporter at that size on the 2019 MacBook Pro (`spf` in gallery.ts).
+- **Presets for everyone** (2026-12-13). The studio's "Saved" presets are
+  localStorage, this browser only. Two ways a preset reaches every visitor,
+  both listed under **Featured**: (1) built in, `src/lib/physarium/featured.ts`
+  (ids `f-`), each a snapshot copied verbatim from an editor's saved list,
+  versioned with the code; (2) **published**: a signed-in editor's "publish
+  for everyone…" in the Save preset folder POSTs the snapshot to
+  `/api/physarium/presets`, stored in KV hash `fa:physarium-presets` (ids `p-`,
+  `unpublish` removes). Dev, preview and production share ONE `REDIS_URL`, so
+  publishing from localhost publishes everywhere. The buttons show on the
+  readable `fa_editor` flag; the route checks the signed cookie on every
+  write, and `/api/physarium` is in `DRAFT_PROJECT_APIS`, so it is closed with
+  the project while it is a draft. `#f-…` / `#p-…` links open one.
+- **Basic and Advanced** (2026-12-13): `/physarium/basic` is the beginner's
+  version, `/physarium/studio` (Advanced) the full tool. Basic runs the same
   engine on a 640 px stage with 65K agents (`basic.ts`: `lite()` scales sensor
   distance, step and food radius to the stage, raises deposit for the lower
   density, caps steps per frame and turns the depth terms off), drops to 33K
-  after 3 s under 24 fps, and pauses off screen. Twelve presets, four sliders,
-  colour swatches, touch, save a picture. "Open this in Advanced" builds a
+  after 3 s under 24 fps, and pauses off screen. **It looks like Advanced**
+  (2026-12-15): `basicStudio.ts` mounts into the same studio scaffold, CSS and
+  lil-gui "Controls" panel with ⓘ tips (`Shape it/…` etc. in tips.ts), with
+  Basic's controls only: preset menu, four sliders, colours, draw, save a
+  picture. "Open this in Advanced" builds a
   `#s=` snapshot ON CLICK: its seed is random, so putting it in the rendered
   href broke hydration.
 - **Manual screenshots and the features grid**: `node
-  scripts/physaria-manual-shots.mjs` (dev server up, signed in) captures every
-  panel folder, the studio and the six looks into `public/physaria/manual/`;
+  scripts/physarium-manual-shots.mjs` (dev server up, signed in) captures every
+  panel folder, the studio and the six looks into `public/physarium/manual/`;
   sizes in `manual-shots.ts`. Re-run after changing the panel. `FeatureGrid`
   (overview + manual) is CSS/SVG only (`.phyf-*`), still under reduced motion.
   The hero is H.264 crf 19 / 9 Mbps (≈30 MB): AV1 at a third the size was
   visibly softer on the filaments, which is the thing the clip is showing.
-- Own engine in `src/lib/physaria/` (`engine.ts`, `shaders.ts`, `genome.ts`,
+- Own engine in `src/lib/physarium/` (`engine.ts`, `shaders.ts`, `genome.ts`,
   `params.ts`); the studio (`playground.ts`) is SMA V7's playground minus the
   algorithm chooser and older engines. `camera.ts`, `metronome.ts`,
   `terrain.ts` and `tips.ts` are COPIES, so the two tools can drift apart;
   `gl.ts`, `v2/render.ts`, the soundscape and the instruments are imported
   from `src/lib/sma-config/` (shared and committed; never import from an
   uncommitted SMA version folder). Styles are SMA's chrome copied into
-  `app/(atlas)/physaria/physaria.css` and scoped to `.physaria`.
+  `app/(atlas)/physarium/physarium.css` and scoped to `.physarium`.
 - Trail texture: RGB = three species, **A = food** (1 = untouched). Anything
   that writes the trail must leave alpha alone (`fadeTrail` uses
   `blendFuncSeparate`; the deposit writes alpha 0 additively).
@@ -864,7 +895,7 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   their own "SMA Config V4" menu section, ids `v4-<id>`. Values are read from
   the shared committed SMA files (engine/versions.ts, v2/presets.ts); V4's
   own three (Blue Field, Starseed, Bubble Gum) are copied, as V4 does not
-  export them. `fromSma()` switches off every Physaria extra (mutation,
+  export them. `fromSma()` switches off every Physarium extra (mutation,
   behaviour, flux, food, sources, jitter; `avoid` → negative affinities), at
   which point the update shader IS SMA's, and draws with the two **classic
   looks**, which are SMA's display shader (classic = rgb mode, ramp = palette:
@@ -926,7 +957,7 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   late; `aacDelay.ts` measures the priming through WebCodecs once and the
   soundtrack is advanced by it (the first 44 ms of bar 0 are lost to it). And
   render.ts showed each frame the END of its slot (a 30 fps change up to a
-  frame early); Physaria passes `frameAtStart`, which shows the slot's middle,
+  frame early); Physarium passes `frameAtStart`, which shows the slot's middle,
   so a change lands on the nearest frame. Result: audio within 0.1 ms; picture
   +0–16 ms at 60 fps, ±16 ms at 30. SMA Config has both offsets still (the
   option is off for it).
