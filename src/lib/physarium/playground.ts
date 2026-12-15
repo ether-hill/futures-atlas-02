@@ -23,6 +23,7 @@ import { renderSequence, bitrateFor, fitPlayable, MAX_SIDE, SIM_HZ } from "../sm
 import { renderSoundOffline, soundConfigOf, soundForBar, type SoundConfig, type SoundChange } from "../sma-config/biomeOffline";
 import { Biome, randomConfig } from "@/lib/sma-config/instruments/biomeEngine";
 import { ensureAudio, suspendAudio } from "@/lib/sma-config/instruments/shared";
+import { preferLatency } from "@/lib/sma-config/audioCtx";
 import { attachTips } from "./tips";
 import { MOTION_DEFAULTS, motionActive, cameraAt, viewToFrame, type MotionState, type Camera } from "./camera";
 import { applyRemix, REMIX, REMIX_KEYS, DEFAULT_KEYS, barSeconds, type MetroState, type BeatInfo } from "./metronome";
@@ -38,6 +39,10 @@ for (const p of SMA_PRESETS) if (!PRESET_BY_ID[p.id]) { PRESETS.push(p); PRESET_
 
 export function mount(): () => void {
   let __rafId = 0, __stopped = false, __timer = 0;
+  // the studio's sound is scheduled ahead, never played from a key: a bigger
+  // audio buffer (21 ms, not 5) keeps it whole while the GPU is busy; the
+  // drum scheduler books by the output timestamp, so the beat stays on the picture
+  preferLatency("playback");
 const rootEl = document.getElementById("root") as HTMLElement;
 
 const canvas = document.getElementById("gl") as HTMLCanvasElement;

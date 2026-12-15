@@ -607,8 +607,20 @@ function noiseSrc(ctx: BaseAudioContext, t: number, dur: number, to: AudioNode, 
   s.connect(to);
   s.start(t, offset % 1.0, dur);
 }
-function filter(ctx: BaseAudioContext, type: BiquadFilterType, f: number, q: number, to: AudioNode): BiquadFilterNode {
+/**
+ * A biquad whose parameters are worked out once per 128-sample block (k-rate)
+ * rather than for every sample. An automated cutoff at a-rate makes the
+ * browser recompute the filter 48,000 times a second per voice, which is most
+ * of what made the live music break up on a slower machine; at k-rate it is
+ * 375 times, steps of 2.7 ms, well inside the shortest envelope here (17 ms).
+ */
+function biquad(ctx: BaseAudioContext): BiquadFilterNode {
   const b = ctx.createBiquadFilter();
+  try { for (const p of [b.frequency, b.Q, b.detune, b.gain]) p.automationRate = "k-rate"; } catch { /* a browser without automationRate */ }
+  return b;
+}
+function filter(ctx: BaseAudioContext, type: BiquadFilterType, f: number, q: number, to: AudioNode): BiquadFilterNode {
+  const b = biquad(ctx);
   b.type = type; b.frequency.value = f; b.Q.value = q;
   b.connect(to);
   return b;
@@ -930,18 +942,18 @@ function juno(ctx: BaseAudioContext, out: AudioNode, part: Note["part"], midi: n
     const F = [[800, 580, 1], [1150, 900, 0.6], [2900, 2600, 0.25]];
     const mix = ctx.createGain();
     for (const [a0, a1, g] of F) {
-      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 7;
+      const bp = biquad(ctx); bp.type = "bandpass"; bp.Q.value = 7;
       bp.frequency.setValueAtTime(a0, t); bp.frequency.linearRampToValueAtTime(a1, end);
       const gg = ctx.createGain(); gg.gain.value = g * 2.2;
       mix.connect(bp); bp.connect(gg); gg.connect(sum);
     }
-    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = Math.min(16000, cut * sh.cut); lp.connect(mix);
+    const lp = biquad(ctx); lp.type = "lowpass"; lp.frequency.value = Math.min(16000, cut * sh.cut); lp.connect(mix);
     into = lp;
   } else {
     const base = Math.min(16000, cut * sh.cut);
     const top = Math.min(18000, base * (1 + sh.fenv * accent));
     const mk = (q: number, to: AudioNode) => {
-      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = q;
+      const lp = biquad(ctx); lp.type = "lowpass"; lp.Q.value = q;
       lp.frequency.setValueAtTime(top, t);
       lp.frequency.setTargetAtTime(base, t + 0.002, sh.fdec / 3);
       lp.connect(to);
@@ -991,6 +1003,11 @@ function juno(ctx: BaseAudioContext, out: AudioNode, part: Note["part"], midi: n
     for (const o of oscs) depth.connect(o.detune);
     lfo.start(t); lfo.stop(stop);
   }
+  // let go of the voice as soon as it has stopped: a finished voice otherwise
+  // stays wired into the graph until the page's garbage collector gets to it,
+  // which a busy page (the simulation) can put off for a long time
+  const last = oscs[0];
+  if (last) last.onended = () => amp.disconnect();
 }
 
 /**
@@ -1071,7 +1088,7 @@ export class DrumMachine {
     this.lifeGain.connect(dest);
     comp.connect(this.master);
     this.drums = ctx.createGain(); this.drums.connect(trim);
-    this.drumLp = ctx.createBiquadFilter(); this.drumLp.type = "lowpass"; this.drumLp.frequency.value = 20000; this.drumLp.Q.value = 0.7;
+    this.drumLp = biquad(ctx); this.drumLp.type = "lowpass"; this.drumLp.frequency.value = 20000; this.drumLp.Q.value = 0.7;
     this.drumLp.connect(this.drums);
     this.drumsIn = ctx.createGain(); this.drumsIn.connect(this.drumLp);
     this.synth = ctx.createGain(); this.synth.connect(trim);

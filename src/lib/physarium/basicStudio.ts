@@ -27,6 +27,7 @@ import { DRUM_DEFAULTS, DRUM_STYLES, DrumMachine, kickLevel, renderDrumsOffline,
 import { aacDelay, advance } from "./aacDelay";
 import { renderSequence } from "../sma-config/v2/render";
 import { ensureAudio } from "@/lib/sma-config/instruments/shared";
+import { preferLatency } from "@/lib/sma-config/audioCtx";
 
 const SIM_HZ = 60;
 const BEATS = 4;
@@ -72,6 +73,7 @@ function advancedLink(base: string, presetId: string, p: Params, seed: number, s
 }
 
 export function mountBasic(root: HTMLElement, studioHref: string): () => void {
+  preferLatency("playback"); // scheduled music only: a bigger buffer, so the sound does not break up
   root.innerHTML = SCAFFOLD;
   const $ = <T extends HTMLElement>(k: string) => root.querySelector(`[data-b="${k}"]`) as T;
   const canvas = $<HTMLCanvasElement>("canvas");
@@ -192,7 +194,13 @@ export function mountBasic(root: HTMLElement, studioHref: string): () => void {
   const liveKick = () => {
     const st = drumState();
     if (!ac || !dm || !st) return 0;
-    const t = ac.currentTime - (ac.outputLatency || ac.baseLatency || 0) - mT0 + 0.03;
+    // what is coming out of the speakers now, on the context's clock (smooth, where
+    // currentTime moves in whole buffers); a frame (~16 ms) ahead, for the draw
+    const o = ac.getOutputTimestamp?.();
+    const heard = o && o.contextTime !== undefined && o.performanceTime
+      ? o.contextTime + (performance.now() - o.performanceTime) / 1000
+      : ac.currentTime - (ac.outputLatency || ac.baseLatency || 0);
+    const t = heard - mT0 + 0.016;
     return kickLevel(t, st, seed, music.tempo, BEATS) * music.pump;
   };
 

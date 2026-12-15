@@ -938,6 +938,14 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   covers the audio side's latency. Booking at the run time made the picture
   trail the beat. `drums.sync` (ms) is the hand offset on top, for the slime's
   own response time, and it applies to the export and the pump too.
+- **Live audio cost** (2026-12-15): the music took 25-65% of a core here and
+  broke up under GPU load at the default 5 ms buffer. Physarium asks for
+  `preferLatency("playback")` (sma-config/audioCtx.ts, 21 ms; SMA's playable
+  instruments keep the default), voice filters are k-rate (`biquad()` in
+  drums.ts: spectra within 0.5 dB per octave of a-rate, the waveform differs
+  only in phase), and a voice disconnects on its oscillator's `onended`. The
+  reverb (a convolver, long in the dub styles) is now the largest cost; making
+  it cheaper changes the sound of every export, so it was left.
 - **Three independent switches**: soundscape (`soundState.on`), drums
   (`drums.on`) and synth (`drums.synthOn`). The drum machine's scheduler runs
   while either of its two is on (`machineOn()`); `play()` skips the hits or
