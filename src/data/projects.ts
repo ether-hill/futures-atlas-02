@@ -240,7 +240,7 @@ export const projects: Project[] = [
     topics: [],
     kind: "tool",
     status: "in-progress",
-    visibility: "draft",
+    visibility: "live",
     path: "/physarium",
     image: "/projects/physarium.jpg",
     cta: "Open the project",

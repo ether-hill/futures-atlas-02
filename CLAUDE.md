@@ -790,7 +790,7 @@ stay `/magnifica`, since the name still contains it and the project is live).
 
 ## Physarium (`/physarium`)
 
-A multi-species slime-mould studio. Draft. A **sibling of SMA Config, not a
+A multi-species slime-mould studio. Live since 2026-12-15 (and the homepage hero). A **sibling of SMA Config, not a
 version of it**: don't add it to the SMA version row or fold V-numbers into it.
 
 - **Renamed from Physaria on 2026-12-15**, URL and all: `/physaria/*` (and
@@ -801,9 +801,10 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   empty everyone's saved presets; `app: "physaria"` is still accepted in old
   snapshots and .json presets; and the masters folder `projects/Physaria/`.
   Videos rendered before the rename (the reels) still say Physaria.
-- **Homepage hero (staging and local only)**: `(atlas)/page.tsx` shows the
-  Physarium montage (`HeroMontage`) behind "Mapping foresight" when
-  `draftsVisible()`; production keeps `HeroField`.
+- **Homepage hero (everywhere since 2026-12-15)**: `(atlas)/page.tsx` shows
+  the Physarium montage (`HeroMontage`) with the Physarium title, tagline and
+  Basic / Advanced buttons. `PHYSARIUM_HERO = false` there brings back
+  `HeroField` and "Mapping foresight".
 
 - **Pages** (2026-12-13): `/physarium` is the overview (hero montage, rails
   into the sections), the tool is `/physarium/studio`, plus `/gallery`,
@@ -834,8 +835,8 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   `unpublish` removes). Dev, preview and production share ONE `REDIS_URL`, so
   publishing from localhost publishes everywhere. The buttons show on the
   readable `fa_editor` flag; the route checks the signed cookie on every
-  write, and `/api/physarium` is in `DRAFT_PROJECT_APIS`, so it is closed with
-  the project while it is a draft. `#f-…` / `#p-…` links open one.
+  write, and `/api/physarium` is in `DRAFT_PROJECT_APIS`, so it would close
+  with the project if it went back to draft. `#f-…` / `#p-…` links open one.
 - **Basic and Advanced** (2026-12-13): `/physarium/basic` is the beginner's
   version, `/physarium/studio` (Advanced) the full tool. Basic runs the same
   engine on a 640 px stage with 65K agents (`basic.ts`: `lite()` scales sensor

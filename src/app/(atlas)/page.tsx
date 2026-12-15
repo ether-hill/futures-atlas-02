@@ -8,7 +8,7 @@ import { homepageProjects } from "@/data/projects";
 import { FeedMasonry } from "@/components/FeedMasonry";
 import { editorPosts, livePosts } from "@/data/posts";
 import { prototypesFor } from "@/data/prototypes";
-import { draftsVisible, getListingEditor } from "@/lib/editor";
+import { getListingEditor } from "@/lib/editor";
 import { HeroMontage } from "@/components/physarium/HeroMontage";
 import {
   PHY_BASIC,
@@ -28,6 +28,9 @@ export const metadata: Metadata = {
 // The stack banner plays the About page's inventory as a game of falling
 // blocks; marks are inlined server-side so each brick carries its brand colour.
 const marks = loadMarks();
+
+/** The homepage hero: the Physarium montage (true) or Field Dynamics with "Mapping foresight" (false). */
+const PHYSARIUM_HERO = true;
 
 export default async function Home() {
   // The homepage strip is public-facing: always live projects only, even for a
@@ -69,9 +72,9 @@ export default async function Home() {
            clears the bar, so nothing lands underneath it. */
         className="relative mt-[calc(-1*var(--fa-nav-h))] flex min-h-[100svh] items-end overflow-hidden border-b border-ink bg-black"
       >
-        {/* Staging and local only (2026-12-15): the Physarium montage in place of
-            Field Dynamics. Production keeps HeroField until this is decided. */}
-        {draftsVisible() ? (
+        {/* Since 2026-12-15 the Physarium montage, everywhere, in place of Field
+            Dynamics. Set PHYSARIUM_HERO to false to bring "Mapping foresight" back. */}
+        {PHYSARIUM_HERO ? (
           <>
             <HeroMontage
               src="/physarium/hero.mp4?v=2"
@@ -88,7 +91,7 @@ export default async function Home() {
           <HeroField />
         )}
         <Container className="relative z-[1] pt-[clamp(96px,16vh,200px)] pb-[clamp(44px,7vh,84px)]">
-          {draftsVisible() ? (
+          {PHYSARIUM_HERO ? (
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/70">
                 A slime-mould studio
