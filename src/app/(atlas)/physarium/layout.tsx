@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
+import { projectShare } from "@/lib/og";
 import { Container } from "@/components/Container";
 import { PhySubNav } from "@/components/physarium/PhySubNav";
 import "./physarium.css";
+
+/** Share card for every page of the project (pages may override). */
+export const metadata: Metadata = projectShare("physarium");
 
 /**
  * Physarium: a multi-species slime-mould studio. Draft: `visibility` in

@@ -18,8 +18,6 @@
 <meta property="og:title" content="What happens when AI gets smarter than us?" />
 <meta property="og:description" content="Draw a card from MIT physicist Max Tegmark's AI futures for life with AI. Three of them end without us." />
 <meta property="og:url" content="https://futures-atlas.com/max-tegmark-ai-futures" />
-<meta property="og:image" content="https://futures-atlas.com/og/max-tegmark.png" />
-<meta name="twitter:image" content="https://futures-atlas.com/og/max-tegmark.png" />
 <link rel="canonical" href="https://futures-atlas.com/max-tegmark-ai-futures" />
 <!-- OD:ROUTE-META:END -->
 <base href="/odds-of-surviving-ai/">
@@ -51,7 +49,17 @@ body{padding-top:var(--fa-nav-h)!important}
     addEventListener('DOMContentLoaded', faForceDark);
     addEventListener('load', faForceDark);
   })();
-</script></head>
+</script>
+  <!-- fa:og (scripts/inject-og.mjs: edit projects.ts, not this) -->
+  <meta property="og:image" content="https://futures-atlas.com/og/max-tegmark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Max Tegmark's AI futures">
+  <meta name="twitter:title" content="Max Tegmark's AI futures">
+  <meta name="twitter:description" content="What happens when AI gets smarter than us? The MIT physicist Max Tegmark sketched twelve futures. Draw one. Three of them end without us.">
+  <meta name="twitter:image" content="https://futures-atlas.com/og/max-tegmark.png">
+  <!-- /fa:og -->
+</head>
 <body>
 <x-dc>
 <helmet>

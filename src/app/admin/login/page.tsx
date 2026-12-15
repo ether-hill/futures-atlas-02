@@ -17,8 +17,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
     title: "Sign in. Futures Atlas",
     robots: { index: false, follow: false },
     ...(card && {
-      openGraph: { title: card.title, images: [card.image] },
-      twitter: { card: "summary_large_image", images: [card.image] },
+      openGraph: { title: card.title, description: card.description, images: [{ url: card.image, width: 1200, height: 630 }] },
+      twitter: { card: "summary_large_image", title: card.title, description: card.description, images: [card.image] },
     }),
   };
 }

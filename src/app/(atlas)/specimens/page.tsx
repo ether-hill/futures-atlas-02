@@ -5,6 +5,7 @@ import { SketchPlate } from "@/components/specimens/SketchPlate";
 import { SKETCHES, sketchById } from "@/lib/specimens";
 import { editorName } from "@/lib/editors";
 import { listSpecimenPins, storeConfigured } from "@/lib/store";
+import { projectShare } from "@/lib/og";
 
 /**
  * Specimens — a bench for growing forms from equations, and the gallery of
@@ -18,6 +19,7 @@ import { listSpecimenPins, storeConfigured } from "@/lib/store";
  * everything under it, mirrored in public/atlas-nav.js.
  */
 export const metadata: Metadata = {
+  ...projectShare("specimens"),
   title: "Specimens. Futures Atlas",
   description: "Organic forms grown from equations: lattice shells, minimal surfaces and reaction–diffusion, each with its dials exposed.",
   robots: { index: false },

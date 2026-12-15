@@ -105,7 +105,8 @@ const nextConfig: NextConfig = {
         // Cymatics Search: runs on the Story Maps engine but is its own project. Its
         // files live in public/story-maps/ (the pages' <base>); the dossier's ownPath
         // points its links here. The map's slug is read from the path.
-        { source: "/cymatics-search", destination: "/story-maps/person.html" },
+        // its own copy of person.html, carrying its share card (scripts/inject-og.mjs)
+        { source: "/cymatics-search", destination: "/story-maps/cymatics-search.html" },
         { source: "/cymatics-search/raw", destination: "/story-maps/raw.html" },
         // Literal Frequency — Vite static app (Source Library word-frequency viz)
         { source: "/literal-frequency", destination: "/literal-frequency/index.html" },

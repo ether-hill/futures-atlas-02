@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Store } from "./Store";
+import { projectShare } from "@/lib/og";
 
 export const metadata: Metadata = {
+  ...projectShare("shelflife"),
   title: "Shop. Futures Atlas",
   description:
     "A mocked-up online store stocked with products that do not exist yet — and the configurator that writes the prompts to make the next one.",

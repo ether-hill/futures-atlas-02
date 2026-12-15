@@ -973,6 +973,31 @@ version of it**: don't add it to the SMA version row or fold V-numbers into it.
   costs 2–3× the time for the same look; deposit is scaled to match (×2.8 of
   SMA's), so switching to 1M in the panel brightens the trail.
 
+## Share cards (Open Graph) — every project has one
+
+Every project in `projects.ts` previews as ITSELF when its link is shared: its
+title, its `tagline` as the description, and a **1200×630** card in
+`public/og/projects/<id>.jpg` (cropped from its card image, or a 2× screengrab
+of its page where it has none; added 2026-12-15). Three made their own first
+and keep them (`PROJECT_OG_OVERRIDE` in `src/lib/og.ts`).
+
+- **Next pages**: `projectShare("<id>")` from `src/lib/og.ts`, in the
+  project's layout where it has sub-pages (so they share as the project, not
+  the homepage) or spread into the page's metadata. Without it a page inherits
+  the ROOT layout's openGraph: the homepage's title and card.
+- **Static bundles** (a rewrite onto `public/<slug>/index.html`):
+  `scripts/inject-og.mjs` writes the tags between `<!-- fa:og -->` markers.
+  It runs in `npm run build` after the sub-apps, so rebuilt and re-synced
+  bundles get them back on every deploy; idempotent, keeps a bundle's own
+  og:title/description, replaces its image tags.
+- **Drafts**: an anonymous unfurler gets the sign-in form, which takes its card
+  from `ogFor(next)`, which falls back to the project's card.
+- A project whose page is a SHARED file gets a copy: Cymatics Search is served
+  from `public/story-maps/cymatics-search.html`, refreshed from `person.html`
+  by the same script. Story Maps itself has no card yet (its engine is shared).
+- **New project**: add `public/og/projects/<id>.jpg` (1200×630) and either
+  `projectShare` (Next) or nothing (static: the build injects it).
+
 ## Deploy
 
 **This project is git-connected on Vercel and SHARED — push to `main` and Vercel

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { clips } from "@/data/dramaturge";
 import "@/components/dramaturge/dramaturge.css";
+import { projectShare } from "@/lib/og";
 
 export const metadata: Metadata = {
+  ...projectShare("dramaturge"),
   title: "Dramaturge. Futures Atlas",
   description:
     "Short films cut from photographs of the pages of historical books, where every caption is a verbatim sentence carrying its citation.",

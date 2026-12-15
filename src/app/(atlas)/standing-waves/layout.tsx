@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+import { projectShare } from "@/lib/og";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { SwSubNav } from "@/components/standing-waves/SwSubNav";
 import { SW_BASE, SW_TITLE } from "@/data/standing-waves/meta";
 import { assertIntegrity } from "@/lib/standing-waves/integrity";
 import "./standing-waves.css";
+
+/** Share card for every page of the project (pages may override). */
+export const metadata: Metadata = projectShare("standing-waves");
 
 /**
  * Standing Waves — cymatics and quantum mechanics: the shared maths, the

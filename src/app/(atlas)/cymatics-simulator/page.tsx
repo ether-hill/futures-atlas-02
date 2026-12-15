@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { CymaticsMount } from "@/components/cymatics/CymaticsMount";
 import "./cymatics.css";
+import { projectShare } from "@/lib/og";
 
 /**
  * Cymatics Simulator — a replica of the cymatics site's V2 page
@@ -15,6 +16,7 @@ import "./cymatics.css";
  * public/atlas-nav.js).
  */
 export const metadata: Metadata = {
+  ...projectShare("cymatics-simulator"),
   title: "Cymatics Simulator. Futures Atlas",
   description:
     "The dish, in code: Faraday waves on a circular dish of water, computed from the water's dispersion relation and the dish's own modes, lit by a ring of LEDs and drawn as the camera sees its reflection. Dial the frequency, the dish and the light; hear the drive tone.",

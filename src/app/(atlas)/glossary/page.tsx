@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GlossaryBrowser } from "./GlossaryBrowser";
 import { GLOSSARY } from "@/data/glossary";
+import { projectShare } from "@/lib/og";
 
 const GLOSSARY_TITLE = "Glossary, Futures Atlas";
 const GLOSSARY_DESC =
@@ -11,8 +12,7 @@ export const metadata: Metadata = {
   description: GLOSSARY_DESC,
   // Without these the page inherits the root layout's Open Graph title and
   // description, so every hub page unfurled as the home page.
-  openGraph: { title: GLOSSARY_TITLE, description: GLOSSARY_DESC },
-  twitter: { title: GLOSSARY_TITLE, description: GLOSSARY_DESC },
+  ...projectShare("glossary", { title: GLOSSARY_TITLE, description: GLOSSARY_DESC }),
 };
 
 export default function GlossaryPage() {

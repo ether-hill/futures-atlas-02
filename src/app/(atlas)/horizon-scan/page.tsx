@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { getScan } from "@/lib/horizon-scan/cache";
 import type { ScanResult } from "@/lib/horizon-scan/types";
 import { HorizonScanBrowser } from "./HorizonScanBrowser";
+import { projectShare } from "@/lib/og";
 
 export const metadata: Metadata = {
+  ...projectShare("horizon-scan"),
   title: "Horizon Scan — Futures Atlas",
   description:
     "A standing search across open research: quantum, machine intelligence, compute, power, foresight, society, land, living systems and evidence. Nothing on it is chosen by hand.",

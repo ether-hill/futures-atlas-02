@@ -3,6 +3,7 @@ import "../../mocks/stack-games/games.css";
 import "./_kit/v2.css";
 import { loadMarks } from "../../mocks/stack-games/marks";
 import { Intro } from "./_kit/Intro";
+import { projectShare } from "@/lib/og";
 
 /**
  * The stack, as four games: the playable version. The self-playing reels it
@@ -14,6 +15,7 @@ import { Intro } from "./_kit/Intro";
  * rules are visible before a word is read.
  */
 export const metadata: Metadata = {
+  ...projectShare("stack-games"),
   title: "The stack, as four games. Futures Atlas",
   description: "Four small games built out of one inventory: every tool this studio works with.",
   robots: { index: false },

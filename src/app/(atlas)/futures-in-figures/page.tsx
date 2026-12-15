@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { FiguresChart } from "@/components/FiguresChart";
 import { FiguresReferences } from "@/components/FiguresReferences";
+import { projectShare } from "@/lib/og";
 
 const TITLE = "Futures in Figures. Futures Atlas";
 const DESC =
@@ -11,8 +12,7 @@ const DESC =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  openGraph: { title: TITLE, description: DESC, images: ["/projects/futures-in-figures.jpg"] },
-  twitter: { title: TITLE, description: DESC },
+  ...projectShare("futures-in-figures", { title: TITLE, description: DESC }),
 };
 
 /**

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { SmaConfig } from "@/components/sma-config/SmaConfig";
 import "./sma-config.css";
+import { projectShare } from "@/lib/og";
 
 /**
  * SMA Config — a replica of Frond Studio's /projects/sma-config: the same
@@ -15,6 +16,7 @@ import "./sma-config.css";
  * Draft (`visibility` in src/data/projects.ts, mirrored in public/atlas-nav.js).
  */
 export const metadata: Metadata = {
+  ...projectShare("sma-config"),
   title: "SMA Config. Futures Atlas",
   description:
     "An advanced real-time GPU studio for the Jones (2010) agent-based Physarum slime-mould model — sculpt the parameters live.",

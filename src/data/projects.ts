@@ -233,7 +233,7 @@ export const projects: Project[] = [
     id: "physarium",
     title: "Physarium",
     tagline:
-      "A slime-mould studio for several species at once: each mutates and steers by its own rule, they attract or avoid each other, and they eat the ground they grow on. Glow, wet relief or microscope, with motion, metronome and video render.",
+      "Use slime mold algorithms to grow and sequence artificial life. Breed species that mutate, compete, and braid together, then set them to a beat and render.",
     year: "2026",
     date: "2026-12-11",
     field: "Generative form",

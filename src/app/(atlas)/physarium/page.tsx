@@ -10,13 +10,13 @@ import { GALLERY, galleryMedia, galleryMeta } from "@/data/physarium/gallery";
 import { MANUAL, CONTROL_COUNT } from "@/data/physarium/manual";
 import { PANEL } from "@/data/physarium/manual-controls";
 import { LINEAGE, REPO_LINKS, STACK } from "@/data/physarium/developers";
-import { PHY_BASE, PHY_BASIC, PHY_STUDIO } from "@/data/physarium/meta";
+import { PHY_BASE, PHY_BASIC, PHY_STUDIO, PHY_TAGLINE } from "@/data/physarium/meta";
 
 /** Physarium's front door: the montage, what it is, and a rail into each section. */
 export const metadata: Metadata = {
   title: "Physarium. Futures Atlas",
   description:
-    "A slime-mould studio in the browser: several species that mutate, steer by their own rules and eat the ground they grow on, drawn live, set to a drum machine and synth, and rendered to video.",
+    PHY_TAGLINE,
   robots: { index: false },
 };
 
@@ -45,8 +45,7 @@ export default function PhysariumHome() {
           <p className="phy-kicker phy-kicker--on">A slime-mould studio</p>
           <h1 className="phy-hero__title">Physarium</h1>
           <p className="phy-hero__lead">
-            Grow living networks on your GPU. Several species mutate, steer by their own rules, fight or braid together and eat
-            the ground they grow on. Shape how they look, set them to a beat, and render what you made.
+            {PHY_TAGLINE}
           </p>
           <div className="phy-hero__ctas">
             <Link href={PHY_BASIC} className="phy-button phy-button--solid">Start with Basic →</Link>
