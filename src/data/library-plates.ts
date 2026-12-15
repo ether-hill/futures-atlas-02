@@ -354,7 +354,7 @@ export const SHELF_PLATES: Record<string, ShelfPlate[]> = {
       "aspect": 0.735,
       "page": 9,
       "kind": "engraving",
-      "caption": "A detailed 16th-century engraving titled 'PVLVIS PYRIVS' (Gunpowder) from the 'Nova Reperta' series, depicting a cannon foundry. In the foreground, craftsmen finish cannon barrels with hammers and chisels. In the center, molten metal flows from a brick furnace into a mold under the supervision of a master founder. An inset image above the furnace shows a laboratory with chemical apparatus. The background features a water wheel and a distant scene of a city under siege by artillery."
+      "caption": "A detailed 16th-century engraving titled 'PVLVIS PYRIVS' (Gunpowder) from the 'Nova Reperta' series, depicting a cannon foundry. In the foreground, craftsmen finish cannon barrels with hammers and chisels. In the center, molten metal flows from a brick furnace into a mould under the supervision of a master founder. An inset image above the furnace shows a laboratory with chemical apparatus. The background features a water wheel and a distant scene of a city under siege by artillery."
     },
     {
       "src": "https://images.sourcelibrary.org/gallery/69a5d8cda63a00aaae8aaae5/69a5d8cda63a00aaae8aab02-0.jpg?v=1789875095150",

@@ -5,7 +5,7 @@
 export const PHY_TITLE = "Physarium";
 /** The one-line pitch: the overview hero, the homepage hero (staging) and the project card (projects.ts, kept in step by hand). */
 export const PHY_TAGLINE =
-  "Use slime mold algorithms to grow and sequence artificial life. Breed species that mutate, compete, and braid together, then set them to a beat and render.";
+  "Use slime mould algorithms to grow and sequence artificial life. Breed species that mutate, compete, and braid together, then set them to a beat and render.";
 export const PHY_BASE = "/physarium";
 /** The full tool ("Advanced"); its URL predates Basic and is kept for share links. */
 export const PHY_STUDIO = `${PHY_BASE}/studio`;

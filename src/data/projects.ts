@@ -233,7 +233,7 @@ export const projects: Project[] = [
     id: "physarium",
     title: "Physarium",
     tagline:
-      "Use slime mold algorithms to grow and sequence artificial life. Breed species that mutate, compete, and braid together, then set them to a beat and render.",
+      "Use slime mould algorithms to grow and sequence artificial life. Breed species that mutate, compete, and braid together, then set them to a beat and render.",
     year: "2026",
     date: "2026-12-11",
     field: "Generative form",

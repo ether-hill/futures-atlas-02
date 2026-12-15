@@ -133,7 +133,7 @@ Grouped by tier. Each entry: concept (the beauty) → tech → key params → co
 ### Tier B — WebGL2 / GLSL (the headline visuals)
 - **`domainWarp`** — fbm domain-warped noise field, flowing like marbled ink/aurora. *complexity*=octaves; *chaos*=warp amount. Banner gold.
 - **`reactionDiffusion`** — Gray–Scott on ping-pong float FBOs; growing coral/labyrinth patterns. *complexity*=resolution; *chaos*=feed/kill jitter.
-- **`physarum`** — Physarum (slime-mold) agents on a WebGL2 trail map; emergent networks. *complexity*=agent count; *chaos*=sensor angle/turn noise.
+- **`physarum`** — Physarum (slime-mould) agents on a WebGL2 trail map; emergent networks. *complexity*=agent count; *chaos*=sensor angle/turn noise.
 - **`waveInterference`** — multi-source ripple-tank / double-slit interference; ties directly to the quantum theme. *complexity*=source count; *chaos*=phase noise.
 - **`phaseField`** — **domain coloring of an evolving complex field** (phase→hue, magnitude→density) — the explicit bridge to the quantum-sandbox visual language. *complexity*=field detail; *chaos*=perturbation.
 - **`plasma`** — classic/modern plasma & flow shaders, OKLCH-graded. *complexity*=harmonics; *chaos*=drift.
